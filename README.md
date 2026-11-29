@@ -1,27 +1,36 @@
 # MLSys graph scheduling project
 
 - [Evaluator](evaluator/README.md) for setup, schedule scoring and RL rewards.
+- [Synthetic graph generator](docs/synthetic-generator.md) for training data.
 - [RL experiment](rl_scheduler/reproducible_experiment.ipynb).
-- [Compiler workloads](scripts/hlo2mlsys/README.md) from JAX and XLA.
 - [Project PDFs](docs/) and [evaluator reports](docs/evaluator/).
 
 ## Synthetic workloads
 
-Run from the repository root with Python 3.10+, Git, CMake and a C++20 compiler.
+Run from the repository root with [uv](https://docs.astral.sh/uv/), Git, CMake
+and a C++20 compiler.
 
 ```sh
 python3 scripts/setup_vnrc.py --backend-only
-python3 -m scripts.generate_synthetic --seed 4930 --output build/synthetic
+uv run python -m generator --output build/synthetic
 bash scripts/check.sh
 ```
 
-The generator writes 80 training, 10 validation and 10 test problem files by
-default. Use `--train`, `--validation` and `--test` to set the counts. Each split
-draws from the same size ranges and graph building blocks, with each sequence of
-blocks sampled once across the dataset. The evaluator checks a feasible raster
-baseline for each graph before the dataset is published. `manifest.json` records
-the split paths, block sequences, seed and evaluator model. The official
-competition benchmarks remain in [benchmarks/](benchmarks/).
+The generator writes 800 training, 100 validation and 100 transfer graphs by
+default. The transfer split uses graph families that never appear in training.
+The official competition benchmarks in [benchmarks/](benchmarks/) are the final
+test set and are never generated or trained on. See
+[docs/synthetic-generator.md](docs/synthetic-generator.md) for the design.
+
+## RL notebook
+
+The notebook's dependencies are in the `rl` dependency group. Register its kernel
+once, then open the notebook:
+
+```sh
+uv run --group rl python -m ipykernel install --user --name cis4930-rl --display-name "CIS4930 RL (Python 3.12)"
+uv run --group rl --with jupyterlab jupyter lab rl_scheduler/reproducible_experiment.ipynb
+```
 
 # Important Dates
 

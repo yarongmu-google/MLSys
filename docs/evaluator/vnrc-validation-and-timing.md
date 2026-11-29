@@ -133,9 +133,7 @@ python3 scripts/assess_vnrc.py
 python3 scripts/benchmark_vnrc.py --repeats 9
 ```
 
-To include the optional compiler-archive comparison/timing, run the assessment
-with `--compare-compiler` using a Python environment containing NumPy before
-running the benchmark. The benchmark itself uses Python's standard library.
+The benchmark uses Python's standard library.
 
 Raw timing samples and aggregate statistics are in
 `build/vnrc-timing/results.json`; the checked-in snapshot is `vnrc-timing.json`.

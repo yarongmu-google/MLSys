@@ -1,7 +1,6 @@
 """Assess the unmodified VNRC CLI. Findings are data, not expected test failures.
 
 Exit 0 means the assessment completed, not that VNRC is safe as a reward oracle.
-Optional --compare-compiler needs NumPy to run scripts/hlo2mlsys/sim.py.
 """
 import argparse
 import copy
@@ -17,7 +16,6 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from evaluator import Evaluator
-from evaluator.problem import validate
 from scripts.setup_vnrc import REVISION
 
 
@@ -195,43 +193,11 @@ class Assessment:
             rows.append(row)
         return rows
 
-    def archive(self):
-        from scripts.hlo2mlsys import sim
-
-        directory = ROOT / "scripts/hlo2mlsys"
-        rows = []
-        for path in sorted((directory / "examples/solutions").glob("*.solution.json")):
-            stem = path.name.removesuffix(".solution.json")
-            p = json.loads((directory / "examples/problems" / f"{stem}.json").read_text())
-            s = json.loads(path.read_text())
-            try:
-                validate(p)
-                strict_valid = True
-            except ValueError:
-                strict_valid = False
-            total, errors = sim.evaluate_solution(sim.Problem(p), s)
-            row = self.evaluate(f"archive/{stem}", p, s)
-            row.update(strict_graph_valid=strict_valid, archive_total=total,
-                       archive_errors=errors)
-            actual = (row["result"] or {}).get("our_total")
-            row["relative_difference"] = abs(actual - total) / total if actual is not None and total else None
-            row["super_native_steps"] = sum(any(x > 128 for x in g) for g in s["granularities"])
-            normalized = self.evaluate(f"archive_explicit_raster/{stem}", p,
-                                       explicit_raster(p, s))
-            normalized_total = (normalized["result"] or {}).get("our_total")
-            row["explicit_raster_result"] = normalized
-            row["explicit_raster_relative_difference"] = (
-                abs(normalized_total - total) / total if normalized_total is not None and total else None)
-            rows.append(row)
-        return rows
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", type=Path, default=ROOT / "build/vnrc/evaluate")
     parser.add_argument("--output", type=Path, default=ROOT / "build/vnrc-assessment")
-    parser.add_argument("--compare-compiler", action="store_true",
-                        help="compare scripts/hlo2mlsys examples (requires NumPy)")
     args = parser.parse_args()
     actual_revision = subprocess.check_output(
         ["git", "-C", str(ROOT / "external/vnrc"), "rev-parse", "HEAD"], text=True).strip()
@@ -246,9 +212,6 @@ def main():
                          ("corpus", a.corpus)):
         report[name] = method()
         print(f"Completed {name}: {len(report[name])} cases", flush=True)
-    if args.compare_compiler:
-        report["archive"] = a.archive()
-        print(f"Completed archive: {len(report['archive'])} cases", flush=True)
     target = a.output / "summary.json"
     target.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     print(f"Assessment written to {target}")

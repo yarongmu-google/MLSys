@@ -1,2 +1,2 @@
-scripts/hlo2mlsys/examples/** linguist-generated=true
 docs/evaluator/*.json linguist-generated=true
+uv.lock linguist-generated=true

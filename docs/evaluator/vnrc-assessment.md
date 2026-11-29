@@ -141,13 +141,6 @@ ctest --test-dir build/vnrc -j2 --output-on-failure --timeout 120
 python3 scripts/assess_vnrc.py
 ```
 
-The optional compiler comparison runs `scripts/hlo2mlsys/sim.py` and
-requires NumPy. Use a Python environment containing NumPy (tested with 2.3.5):
-
-```sh
-python3 scripts/assess_vnrc.py --compare-compiler
-```
-
 The assessment writes inputs, schedules, stdout/stderr, and `summary.json` under
 `build/vnrc-assessment/`. Exit 0 means the assessment completed, not that the
 candidate evaluator passed every acceptance criterion. Inspect the recorded

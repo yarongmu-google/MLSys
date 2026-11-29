@@ -53,7 +53,6 @@ def main():
                     str(ROOT / "build/vnrc/libsolver_lib.a"), "-o", str(driver)], check=True)
     candidates = [("official_examples", r) for r in assessment["examples"]]
     candidates += [("official_benchmarks", r) for r in assessment["corpus"]]
-    candidates += [("compiler_archive", r) for r in assessment.get("archive", []) if r["accepted"]]
     rows = []
     for group, case in candidates:
         directory = fixtures / case["name"]
