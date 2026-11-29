@@ -295,28 +295,6 @@ class EvaluatorTests(unittest.TestCase):
                 self.assertTrue(ev.evaluate(baseline["schedule"], submission=True)["valid"])
                 self.assertEqual(ev.reward(baseline["schedule"])["reward"], 0.5)
 
-    def test_unpacked_compiler_examples_are_validated_without_relaxing_shapes(self):
-        from evaluator.problem import validate
-        directory = ROOT / "scripts/hlo2mlsys/examples/problems"
-        paths = [p for p in sorted(directory.glob("*.json")) if not p.name.endswith(".meta.json")]
-        self.assertEqual(len(paths), 24)
-        supported = 0
-        for path in paths:
-            problem = json.loads(path.read_text())
-            with self.subTest(path=path):
-                try:
-                    validate(problem)
-                except ValueError as error:
-                    self.assertIn("Pointwise shapes must match", str(error))
-                    with self.assertRaises(ValueError):
-                        Evaluator(problem)
-                    continue
-                supported += 1
-                with Evaluator(problem) as ev:
-                    baseline = ev.baseline()
-                    self.assertTrue(ev.evaluate(baseline["schedule"], submission=True)["valid"])
-        self.assertEqual(supported, 12)
-
     def test_mutated_actions_do_not_crash_or_emit_nonfinite_results(self):
         rng = random.Random(4930)
         mutations = [None, -1, True, {}, [], [1], [0, 0], [128, 128, 0], "invalid"]

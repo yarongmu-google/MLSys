@@ -27,9 +27,7 @@ are required for the Python wrapper. macOS arm64 is tested; Linux build support
 is provided by CMake but has not been exercised here.
 
 Graph schema and DAG validation live in `evaluator/problem.py`. The synthetic
-workload generator uses this evaluator to check each graph's baseline. To compare
-the compiler examples under `scripts/hlo2mlsys/`, run
-`python3 scripts/assess_vnrc.py --compare-compiler` (requires NumPy).
+graph generator in `generator/` uses this evaluator to check each graph's baseline.
 
 Upstream VNRC is Apache 2.0; nlohmann/json is MIT licensed. Their original licenses
 are kept with the downloaded sources in `external/`. Upstream remains unmodified.
@@ -172,10 +170,8 @@ bash scripts/check.sh
 python3 scripts/benchmark_evaluator.py
 ```
 
-The tests cover all 11 official example schedules, all 24 official workload baselines,
-and feasible baselines for the 12 compatible unpacked compiler graphs. The other
-12 compiler graphs are explicitly rejected for incompatible Pointwise shapes.
-The suite also covers
+The tests cover all 11 official example schedules and all 24 official workload
+baselines. The suite also covers
 the original invalid-schedule counterexamples, reported-label manipulation,
 nonfinite inputs, context cleanup, concurrent reuse, backend-fault handling,
 model identity checks, and reward behavior. The optional snake mode
