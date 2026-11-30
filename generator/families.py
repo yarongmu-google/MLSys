@@ -1,6 +1,6 @@
 from .costs import sample_costs
 from .graph import NATIVE, Graph
-from .hardware import sample_hardware
+from .hardware import SEEN_PRESSURE, sample_hardware
 
 ROWS = (128, 256, 512, 1024, 2048)
 MODEL_WIDTHS = (128, 256, 512, 1024)
@@ -140,8 +140,8 @@ FAMILIES = dict(
 )
 
 
-def generate_problem(family, target_operations, rng):
+def generate_problem(family, target_operations, rng, pressure_range=SEEN_PRESSURE):
     g = Graph(sample_costs(rng))
     FAMILIES[family](g, rng, target_operations)
-    capacity, bandwidth = sample_hardware(rng, g.operation_count(), g.largest_tensor())
+    capacity, bandwidth = sample_hardware(rng, g.operation_count(), g.largest_tensor(), pressure_range)
     return g.problem(capacity, bandwidth)

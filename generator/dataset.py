@@ -7,11 +7,14 @@ from tempfile import TemporaryDirectory
 from evaluator import Evaluator, MODEL_ID
 
 from .families import SIZE_TIERS, generate_problem
+from .hardware import HELD_OUT_PRESSURE, PRESSURE_LIMIT, SEEN_PRESSURE, memory_pressure
 
 ROOT = Path(__file__).resolve().parents[1]
 TRAINING_FAMILIES = ("residual_mlp", "gated_mlp", "fanout", "mixed")
 TRANSFER_FAMILIES = ("attention", "pointwise_dag")
-SPLIT_FAMILIES = dict(train=TRAINING_FAMILIES, validation=TRAINING_FAMILIES, transfer=TRANSFER_FAMILIES)
+SPLIT_FAMILIES = dict(train=TRAINING_FAMILIES, validation=TRAINING_FAMILIES, test=TRAINING_FAMILIES,
+                      transfer=TRANSFER_FAMILIES, hardware=TRAINING_FAMILIES)
+HELD_OUT_HARDWARE_SPLITS = ("hardware",)
 MAX_ATTEMPTS = 100
 HARDWARE_FIELDS = ("fast_memory_capacity", "slow_memory_bandwidth")
 
@@ -35,11 +38,13 @@ def _sample(seed, split, index, seen):
     families = SPLIT_FAMILIES[split]
     family = families[index % len(families)]
     low, high = SIZE_TIERS[(index // len(families)) % len(SIZE_TIERS)]
+    held_out = split in HELD_OUT_HARDWARE_SPLITS
     for attempt in range(MAX_ATTEMPTS):
         rng = _rng(seed, split, index, attempt)
-        problem = generate_problem(family, rng.randint(low, high), rng)
+        problem = generate_problem(family, rng.randint(low, high), rng,
+                                   HELD_OUT_PRESSURE if held_out else SEEN_PRESSURE)
         digest = fingerprint(problem)
-        if digest not in seen:
+        if digest not in seen and (memory_pressure(problem) > PRESSURE_LIMIT) == held_out:
             return family, problem, digest
     raise ValueError(f"{split}/{index}: no unique {family} graph after {MAX_ATTEMPTS} attempts")
 
@@ -77,5 +82,6 @@ def write_dataset(output, seed, counts):
                 rows.append(dict(path=path, family=family, operations=len(problem["op_types"]),
                                  graph_sha256=digest, baseline_latency=baseline))
         _write_json(root / "manifest.json", dict(
-            seed=seed, evaluator=MODEL_ID, families=SPLIT_FAMILIES, final_test="benchmarks/", splits=splits))
+            seed=seed, evaluator=MODEL_ID, families=SPLIT_FAMILIES, held_out_hardware=HELD_OUT_HARDWARE_SPLITS,
+            pressure_limit=PRESSURE_LIMIT, final_test="benchmarks/", splits=splits))
         root.rename(output)
