@@ -16,11 +16,36 @@ uv run python -m generator --output build/synthetic
 bash scripts/check.sh
 ```
 
-The generator writes 800 training, 100 validation and 100 transfer graphs by
-default. The transfer split uses graph families that never appear in training.
-The official competition benchmarks in [benchmarks/](benchmarks/) are the final
-test set and are never generated or trained on. See
+The generator writes 800 training, 100 validation, 100 test, 100 transfer and
+100 hardware graphs by default (seed 4930). Test graphs come from the training
+families; transfer graphs from families that never appear in training; hardware
+graphs from the training families under tighter memory than any training graph.
+The official competition benchmarks in [benchmarks/](benchmarks/) are never
+generated or trained on. See
 [docs/synthetic-generator.md](docs/synthetic-generator.md) for the design.
+
+## Experiments
+
+After generating the dataset, one command runs every method in
+[experiments/main.json](experiments/main.json) on the `test`, `transfer` and
+`hardware` splits and regenerates the tables:
+
+```sh
+uv run python -m experiments
+```
+
+It writes one row per graph, method and seed to `build/results/results.jsonl` and
+the tables to `build/results/tables.md`. Rerunning skips rows that already exist,
+so delete `build/results/` after changing the config. The config names the
+reference method for latency ratios, the cap (`calls_per_op` × graph ops) and
+each method's seeds and settings. Training or tuning splits are rejected.
+
+A method is a function in `experiments/methods.py`, registered in `METHODS`:
+`method(problem, cap, seed, **settings)` returns `{"schedule": ..., "calls": ...}`,
+where `calls` is the number of evaluator calls it made. The runner times it and
+re-scores the schedule itself. A method with offline training adds
+`"training": {"wall_s": ..., "calls": ...}` to its config entry for the
+break-even table.
 
 ## RL notebook
 
