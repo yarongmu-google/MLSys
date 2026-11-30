@@ -7,7 +7,22 @@ Research checked 2026-11-30. This is an implementation map for the repository's 
 - `evaluator/` validates complete schedules and scores them with the pinned VNRC cost model. The default traversal is raster. It supports `subgraphs`, `granularities`, and `tensors_to_retain`.
 - `rl_scheduler/reproducible_experiment.ipynb` contains a fusion-only environment and a joint fusion–tiling environment. The latter has 11 actions: KEEP, five RETILE choices, and five FUSE-with-tile choices. It masks invalid full schedules and trains a separate REINFORCE policy on each benchmark. This is **not** cross-graph transfer.
 - The notebook outputs cover benchmark IDs 1, 5, 9, 13, and 17 at 300 episodes per graph. Their final joint-policy latency divided by no-fusion baseline is 1.000, 0.961, 0.931, 0.545, and 0.986 respectively. The fusion-only policy ratios are 0.938, 1.000, 0.931, 0.545, and 0.986. These are recorded notebook results, not freshly rerun measurements; the comparison has one seed and trains and tests on the same graph.
-- `rl_scheduler/test.ipynb` is an exploratory notebook. It mentions *Transferable Graph Optimizers for ML Compilers* and has a tile experiment, but it is not the reproducible joint experiment.
+- The older `rl_scheduler/test.ipynb` exploratory notebook was removed during repository cleanup. Its updated benchmark 17 tile comparison is preserved below; it is separate from the reproducible joint experiment.
+
+### Benchmark 17 tile comparison from the exploratory notebook
+
+The experiment held every subgraph and all other tiles fixed and changed only the tile for operation 0, a MatMul producing a 128 × 128 tensor. Its fast-memory capacity is 500,000 elements. The pinned `vnrc-1f19c2f-validated-v1` evaluator reported:
+
+| Operation 0 tile `[w,h,k]` | Valid | Approximate working set | MatMul step latency | Full graph latency |
+| --- | --- | ---: | ---: | ---: |
+| `[256,256,256]` | No (`invalid_tiling`) | — | — | — |
+| `[128,128,128]` | Yes | 49,152 | 10,000.0 | 5,081,850.9 |
+| `[128,128,64]` | Yes | 32,768 | 10,015.2 | 5,081,866.1 |
+| `[64,64,128]` | Yes | 20,480 | 40,000.0 | 5,111,850.9 |
+| `[64,64,64]` | Yes | 12,288 | 40,000.0 | 5,111,850.9 |
+| `[32,32,32]` | Yes | 3,072 | 160,000.0 | 5,231,850.9 |
+
+The working-set estimate is `h×k + k×w + h×w` elements. Smaller tiles reduce that estimate but increased modeled latency in this local comparison. These are saved notebook outputs, not a fresh rerun or official leaderboard measurements.
 
 ## Papers and what they contribute
 

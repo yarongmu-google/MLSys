@@ -19,3 +19,6 @@ __pycache__/
 # Reproducible evaluator assessment: clones, dependencies, binaries and raw logs
 /external/
 /build/
+
+# uv
+.venv/

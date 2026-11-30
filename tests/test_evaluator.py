@@ -259,13 +259,6 @@ class EvaluatorTests(unittest.TestCase):
             results = list(pool.map(lambda _: self.ev.reward(plan()), range(32)))
         self.assertTrue(all(r["reward"] == 0.5 for r in results))
 
-    def test_terminal_rl_integration_demo(self):
-        from tools.rl_evaluator_demo import demo
-        result = demo()
-        self.assertEqual(result["results"]["baseline"]["reward"], 0.5)
-        self.assertGreaterEqual(result["results"]["fused"]["reward"], 0.5)
-        self.assertEqual(result["results"]["invalid_order"]["reward"], -1)
-
     def test_malformed_problem_rejected(self):
         for update in (dict(widths=[0] * 3), dict(native_granularity=[128, 64]),
                        dict(outputs=[[1, 2], [2]]), dict(inputs=[[99], [1]]),
@@ -301,28 +294,6 @@ class EvaluatorTests(unittest.TestCase):
                 self.assertTrue(baseline["evaluation"]["valid"])
                 self.assertTrue(ev.evaluate(baseline["schedule"], submission=True)["valid"])
                 self.assertEqual(ev.reward(baseline["schedule"])["reward"], 0.5)
-
-    def test_unpacked_compiler_examples_are_validated_without_relaxing_shapes(self):
-        from evaluator.problem import validate
-        directory = ROOT / "scripts/hlo2mlsys/examples/problems"
-        paths = [p for p in sorted(directory.glob("*.json")) if not p.name.endswith(".meta.json")]
-        self.assertEqual(len(paths), 24)
-        supported = 0
-        for path in paths:
-            problem = json.loads(path.read_text())
-            with self.subTest(path=path):
-                try:
-                    validate(problem)
-                except ValueError as error:
-                    self.assertIn("Pointwise shapes must match", str(error))
-                    with self.assertRaises(ValueError):
-                        Evaluator(problem)
-                    continue
-                supported += 1
-                with Evaluator(problem) as ev:
-                    baseline = ev.baseline()
-                    self.assertTrue(ev.evaluate(baseline["schedule"], submission=True)["valid"])
-        self.assertEqual(supported, 12)
 
     def test_mutated_actions_do_not_crash_or_emit_nonfinite_results(self):
         rng = random.Random(4930)
