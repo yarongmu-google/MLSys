@@ -3,7 +3,7 @@ from pathlib import Path
 
 from .dataset import write_dataset
 
-DEFAULT_COUNTS = dict(train=800, validation=100, transfer=100)
+DEFAULT_COUNTS = dict(train=800, validation=100, test=100, transfer=100, hardware=100)
 
 
 def main():

@@ -1,0 +1,9 @@
+{
+  "dataset": "build/synthetic",
+  "splits": ["test", "transfer", "hardware"],
+  "calls_per_op": 20,
+  "reference": "M0 default",
+  "methods": [
+    {"name": "M0 default", "method": "default", "seeds": [0]}
+  ]
+}
