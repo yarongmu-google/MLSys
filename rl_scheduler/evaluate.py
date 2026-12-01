@@ -6,6 +6,7 @@ Runs each checkpoint frozen (argmax, no learning) under the shared cap, three
 ways: all moves, fuse-only (KEEP + FUSE) and tile-only (KEEP + RETILE). Also
 runs one greedy pass as a reference. Writes build/rl/transfer_results.json.
 Run it once; don't tune anything against its output.
+`--split official` uses the 19 released benchmarks not used in training.
 """
 import argparse
 from collections import defaultdict
@@ -19,7 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from rl_scheduler.policy import Policy  # noqa: E402
-from rl_scheduler.train import Evaluators, evaluate_policy, geomean, greedy_reference, load_split  # noqa: E402
+from rl_scheduler.train import (TRAIN_BENCHMARKS, Evaluators, evaluate_policy, geomean,  # noqa: E402
+                                greedy_reference, load_split)
 
 VARIANTS = {"full": None, "fuse_only": {"keep", "fuse"}, "tile_only": {"keep", "retile"}}
 
@@ -35,12 +37,18 @@ def summarize(rows):
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--runs", nargs="+", required=True)
-    parser.add_argument("--split", default="transfer")
+    parser.add_argument("--split", default="transfer",
+                        help="transfer, validation, or official (the 19 benchmarks not used in training)")
     args = parser.parse_args(argv)
     torch.set_num_threads(1)
-    manifest = json.loads((ROOT / "build/synthetic/manifest.json").read_text())
-    family = {f"{args.split}/{r['path'].split('/')[-1]}": r["family"] for r in manifest["splits"][args.split]}
-    graphs = load_split(args.split)
+    if args.split == "official":
+        graphs = [(f"benchmark/{b}", json.loads((ROOT / f"benchmarks/mlsys-2026-{b}.json").read_text()))
+                  for b in range(1, 25) if b not in TRAIN_BENCHMARKS]
+        family = {name: "official" for name, _ in graphs}
+    else:
+        manifest = json.loads((ROOT / "build/synthetic/manifest.json").read_text())
+        family = {f"{args.split}/{r['path'].split('/')[-1]}": r["family"] for r in manifest["splits"][args.split]}
+        graphs = load_split(args.split)
     evaluators = Evaluators()
 
     greedy = [dict(graph=n, ops=len(p["op_types"]), **greedy_reference(p, evaluators.get(n, p)))
