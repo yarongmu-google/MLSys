@@ -1,0 +1,22 @@
+validation greedy reference: 0.7367x baseline, 4.39 calls/op
+epoch 1: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 27661, 33s
+epoch 2: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 41076, 57s
+epoch 3: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 41838, 72s
+epoch 4: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 42061, 87s
+epoch 5: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 42122, 101s
+epoch 6: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 42146, 115s
+epoch 7: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 42179, 130s
+epoch 8: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 42191, 144s
+epoch 9: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 42199, 158s
+epoch 10: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 42202, 173s
+epoch 11: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 42206, 187s
+epoch 12: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 42210, 202s
+epoch 13: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 42212, 217s
+epoch 14: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 42215, 231s
+epoch 15: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 42218, 246s
+epoch 16: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 42220, 260s
+epoch 17: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 42221, 274s
+epoch 18: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 42222, 288s
+epoch 19: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 42222, 302s
+epoch 20: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 42222, 316s
+best epoch 1: 1.0000x; saved build/rl/m4-critic-seed1

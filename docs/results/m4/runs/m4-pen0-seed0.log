@@ -1,0 +1,22 @@
+validation greedy reference: 0.7367x baseline, 4.39 calls/op
+epoch 1: validation 0.8561x baseline (greedy 0.7367x), 0.75 calls/op, train calls 22412, 29s
+epoch 2: validation 0.8383x baseline (greedy 0.7367x), 0.60 calls/op, train calls 47487, 56s
+epoch 3: validation 0.8370x baseline (greedy 0.7367x), 0.75 calls/op, train calls 71799, 83s
+epoch 4: validation 0.8566x baseline (greedy 0.7367x), 0.81 calls/op, train calls 100457, 113s
+epoch 5: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 127528, 142s
+epoch 6: validation 0.8477x baseline (greedy 0.7367x), 0.81 calls/op, train calls 155365, 172s
+epoch 7: validation 0.8545x baseline (greedy 0.7367x), 0.63 calls/op, train calls 180512, 200s
+epoch 8: validation 0.7817x baseline (greedy 0.7367x), 0.81 calls/op, train calls 208388, 229s
+epoch 9: validation 0.7313x baseline (greedy 0.7367x), 0.80 calls/op, train calls 237627, 260s
+epoch 10: validation 0.7416x baseline (greedy 0.7367x), 0.59 calls/op, train calls 266672, 291s
+epoch 11: validation 0.7564x baseline (greedy 0.7367x), 0.95 calls/op, train calls 299472, 324s
+epoch 12: validation 0.7291x baseline (greedy 0.7367x), 0.51 calls/op, train calls 328383, 355s
+epoch 13: validation 0.7318x baseline (greedy 0.7367x), 0.49 calls/op, train calls 351708, 384s
+epoch 14: validation 0.7378x baseline (greedy 0.7367x), 0.58 calls/op, train calls 374751, 412s
+epoch 15: validation 0.7233x baseline (greedy 0.7367x), 0.60 calls/op, train calls 399725, 442s
+epoch 16: validation 0.7293x baseline (greedy 0.7367x), 0.56 calls/op, train calls 424587, 471s
+epoch 17: validation 0.7227x baseline (greedy 0.7367x), 0.52 calls/op, train calls 448017, 499s
+epoch 18: validation 0.7265x baseline (greedy 0.7367x), 0.60 calls/op, train calls 471078, 526s
+epoch 19: validation 0.7274x baseline (greedy 0.7367x), 0.59 calls/op, train calls 495319, 555s
+epoch 20: validation 0.7237x baseline (greedy 0.7367x), 0.58 calls/op, train calls 520190, 584s
+best epoch 17: 0.7227x; saved build/rl/m4-pen0-seed0

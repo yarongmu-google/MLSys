@@ -1,0 +1,109 @@
+# M4 · Transferable REINFORCE: results (2026-12-01)
+
+Recorded for the final report (#6, #17, #19). All latencies are **modeled** latencies from the pinned project evaluator (`vnrc-1f19c2f-validated-v1`). They are not official contest scores. Ratios are geometric means of `latency / baseline` (lower is better; 1.0 is the evaluator's singleton baseline). Calls are evaluator calls counted by the shared counter (`scheduling/counter.py`: repeats free, invalid counted, cap = 8 × ops), divided by total ops.
+
+Code at commit `bad89ea` on `nam/transferable-rl-policy` (PR #23). Python 3.12.13, torch 2.15.0, dataset = generator seed 4930 (800 train / 100 validation / 100 transfer).
+
+## Setup
+
+| | |
+|---|---|
+| Moves | Shared `scheduling` actions: KEEP, RETILE ×5, FUSE ×5 (11), structurally illegal moves masked |
+| Tile catalog | `(1,1,1) (1,1,¼) (½,1,1) (½,1,¼) (1,¼,¼)` × native, resolved per group |
+| Rules | Topological order, raster traversal, empty retention, catalog-or-baseline tiles |
+| Features | 21 local numbers: current group (9), next group (9), hardware (2), progress (1) |
+| Model | Actor MLP 21→64→64→11 (tanh, ~6.3k weights) + critic MLP 21→64→1 (~1.5k weights, training only) |
+| Algorithm | REINFORCE with learned value baseline (Monte-Carlo actor-critic). Step reward log(old/new latency), 0 for a rejected move |
+| Optimizer | Adam lr 3e-3, batch 16 graphs, entropy 0.01, critic weight 0.5, 20 epochs |
+| Training data | 800 synthetic train graphs + official benchmarks 1, 5, 9, 13, 17 |
+| Checkpoint selection | Best epoch on 100 validation graphs (frozen, argmax) |
+| Inference | Frozen argmax, one scored move per decision, fallback to KEEP if rejected |
+
+Reproduce:
+
+```bash
+uv run python -m generator --output build/synthetic
+uv run --group rl python -m rl_scheduler.train --seed 0 --name m4-pen0-seed0   # also seeds 1, 2
+uv run --group rl python -m rl_scheduler.evaluate --runs m4-pen0-seed0 m4-pen0-seed1 m4-pen0-seed2
+uv run --group rl python -m rl_scheduler.evaluate --split official --runs m4-pen0-seed0 m4-pen0-seed1 m4-pen0-seed2
+```
+
+The checkpoints are in `runs/m4-pen0-seed*/checkpoint.pt`. Copy one to `build/rl/<name>/` to evaluate without retraining.
+
+## 1. Validation (familiar families, picked the checkpoint, so slightly optimistic)
+
+| Method | Latency | Calls/op |
+|---|---|---|
+| Greedy, one full pass (reference) | 0.737x | 4.39 |
+| M4 seed 0 (best epoch 17) | 0.723x | 0.52 |
+| M4 seed 1 (best epoch 20) | 0.723x | 0.63 |
+| M4 seed 2 (best epoch 6) | 0.715x | 0.72 |
+| **M4 mean of 3 seeds** | **0.720x** (spread 0.008) | ~0.62 |
+
+## 2. Transfer split (100 graphs, held-out families: attention, pointwise_dag), run once
+
+| Method | Latency | Worst graph | Calls/op | Time/graph |
+|---|---|---|---|---|
+| Greedy, one full pass | **0.756x** | — | 3.51 | — |
+| M4 seed 0 | 0.776x | 1.121 | 0.53 | 27 ms |
+| M4 seed 1 | 0.778x | 1.157 | 0.60 | 29 ms |
+| M4 seed 2 | 0.780x | 1.158 | 0.67 | 31 ms |
+
+By family (seed 0): attention 0.809x (greedy 0.803x), pointwise_dag 0.745x (greedy 0.711x).
+On 1–3 of the 100 graphs (depending on the seed), the frozen policy ends slower than the baseline (worst: transfer/00074, 16 ops, 1.12–1.16x).
+
+### Action-space ablation (same frozen checkpoints, no retraining)
+
+| Allowed moves | Seed 0 | Seed 1 | Seed 2 |
+|---|---|---|---|
+| All | 0.776x | 0.778x | 0.780x |
+| Fuse-only (KEEP + FUSE) | 0.815x | 0.815x | 0.835x |
+| Tile-only (KEEP + RETILE) | 0.950x | 0.953x | 0.953x |
+
+Fusion carries most of the gain. Tiling alone gives ~5%, and adds ~4–6% on top of fusion. On pointwise_dag, tile-only is exactly 1.000x.
+
+## 3. Official benchmarks not used in training (19 graphs: 2–4, 6–8, 10–12, 14–16, 18–24), run once
+
+| Method | Latency | Worst graph | Calls/op |
+|---|---|---|---|
+| Greedy, one full pass | **0.828x** | — | 4.28 |
+| M4 seed 0 | 0.875x | 1.069 | 0.51 |
+| M4 seed 1 | 0.874x | 1.069 | 0.52 |
+| M4 seed 2 | 0.869x | 1.069 | 0.75 |
+| Fuse-only (3 seeds) | 0.921–0.925x | | |
+| Tile-only (3 seeds) | 0.932–0.937x | | |
+
+Per graph (seed 0): it ties greedy exactly on 12 of 19 and is within 0.02 on benchmark 8. It is slightly behind on 7 (0.857 vs 0.786) and 10 (0.852 vs 0.823). It clearly misses on 4 (1.000 vs 0.818), 6 (1.000 vs 0.694), 14 (1.062 vs 0.855) and 23 (1.069 vs 0.939).
+
+**Disclosure:** these graphs are not fully unseen. The generator's cost and hardware ranges were derived from all 24 official graphs (#17).
+
+## 4. Offline training cost (for the break-even table)
+
+| Seed | Evaluator calls | Wall time |
+|---|---|---|
+| 0 | 520,190 | 584 s |
+| 1 | 604,303 | 824 s |
+| 2 | 563,773 | 616 s |
+
+On a laptop CPU, single thread. Two runs trained in parallel, so the wall times are approximate. Validation passes are not included in the call counts.
+
+## 5. Training history (what we tried)
+
+| Run | Change | Best validation | Note |
+|---|---|---|---|
+| `m4-seed0` | plain REINFORCE, batch-normalized returns, −0.1 for rejected moves | 0.875x | 5 epochs stuck on "always KEEP" |
+| `m4-critic-seed0` | + learned critic | 0.728x | |
+| `m4-critic-lr1e-3-seed0` | critic, lr 1e-3 | 1.000x | never left "always KEEP" |
+| `m4-critic-seed1` | critic, seed 1 | 1.000x | collapsed to "always KEEP" |
+| `m4-critic-seed2` | critic, seed 2 | 0.812x | plateaued (run stopped at epoch 18) |
+| `m4-seed1-ent05` | critic, seed 1, entropy 0.05 | 0.734x | exploration fixes collapse |
+| **`m4-pen0-seed{0,1,2}`** | critic, **no penalty for rejected moves** | 0.723 / 0.723 / 0.715x | **final setting**, stable across seeds |
+
+Logs are in `runs/*.log`.
+
+## Limitations / open items
+
+- Frozen argmax can end slower than the baseline on a few graphs (transfer 1–3/100, official 2/19). The `topk=1` inference option (keep a move only if it doesn't hurt) prevents this at about the same call count. It was not run on transfer or official, to keep those runs single-shot. If adopted, it must be chosen on validation and stated in the report.
+- The policy only sees the current and next group, so it misses moves that need wider context (e.g. benchmarks 4 and 6).
+- Inference memory is not measured yet. The model is ~7.8k weights (~35 KB checkpoint).
+- Greedy here is our one-pass reference (`rl_scheduler/train.py: greedy_reference`), not Binh's tuned M2 (#15). The final table should use M2 at the same cap.

@@ -1,0 +1,22 @@
+validation greedy reference: 0.7367x baseline, 4.39 calls/op
+epoch 1: validation 0.7722x baseline (greedy 0.7367x), 0.66 calls/op, train calls 27468, 33s
+epoch 2: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 55818, 114s
+epoch 3: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 82783, 184s
+epoch 4: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 110364, 230s
+epoch 5: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 137772, 285s
+epoch 6: validation 0.7275x baseline (greedy 0.7367x), 0.66 calls/op, train calls 165960, 328s
+epoch 7: validation 0.7360x baseline (greedy 0.7367x), 0.58 calls/op, train calls 193039, 406s
+epoch 8: validation 0.7485x baseline (greedy 0.7367x), 0.68 calls/op, train calls 221671, 442s
+epoch 9: validation 0.7357x baseline (greedy 0.7367x), 0.78 calls/op, train calls 256552, 476s
+epoch 10: validation 0.7836x baseline (greedy 0.7367x), 0.64 calls/op, train calls 288784, 509s
+epoch 11: validation 0.7244x baseline (greedy 0.7367x), 0.80 calls/op, train calls 320833, 541s
+epoch 12: validation 0.7259x baseline (greedy 0.7367x), 0.76 calls/op, train calls 354681, 573s
+epoch 13: validation 0.7358x baseline (greedy 0.7367x), 0.79 calls/op, train calls 383725, 604s
+epoch 14: validation 0.7245x baseline (greedy 0.7367x), 0.81 calls/op, train calls 416318, 636s
+epoch 15: validation 0.7296x baseline (greedy 0.7367x), 0.81 calls/op, train calls 449386, 668s
+epoch 16: validation 0.7266x baseline (greedy 0.7367x), 0.59 calls/op, train calls 479538, 699s
+epoch 17: validation 0.7816x baseline (greedy 0.7367x), 0.81 calls/op, train calls 506671, 728s
+epoch 18: validation 0.7268x baseline (greedy 0.7367x), 0.81 calls/op, train calls 540950, 761s
+epoch 19: validation 0.7257x baseline (greedy 0.7367x), 0.81 calls/op, train calls 574145, 794s
+epoch 20: validation 0.7230x baseline (greedy 0.7367x), 0.63 calls/op, train calls 604303, 824s
+best epoch 20: 0.7230x; saved build/rl/m4-seed1-pen0
