@@ -150,4 +150,4 @@ The official graphs M4 missed (latency vs baseline, seeds 0/1/2):
 
 - Frozen argmax can end slower than the baseline on a few graphs (transfer 1–3/100, official 2/19). The `topk=1` inference option (keep a move only if it doesn't hurt) prevents this at about the same call count. It was not run on transfer or official, to keep those runs single-shot. If adopted, it must be chosen on validation and stated in the report.
 - The policy only sees the current and next group. Adding whole-graph context (M4-GO, section 7) did not help at this scale.
-- Greedy here is our one-pass reference (`rl_scheduler/train.py: greedy_reference`), not Binh's tuned M2 (#15). The final table should use M2 at the same cap.
+- Greedy here is our one-pass reference (`rl_scheduler/train.py: greedy_reference`). M2 with the shortlist tuned on validation is in `../m2` (same cap; it equals this reference at shortlist 5).
