@@ -73,7 +73,7 @@ class Evaluators(dict):
         return self[name]
 
 
-def evaluate_policy(policy, graphs, evaluators, *, topk=None, allowed=None):
+def evaluate_policy(policy, graphs, evaluators, *, topk=None, allowed=None, safe=False):
     """Frozen pass on each graph. Returns per-graph rows."""
     rows = []
     with torch.no_grad():
@@ -81,7 +81,7 @@ def evaluate_policy(policy, graphs, evaluators, *, topk=None, allowed=None):
             ev = evaluators.get(name, problem)
             counter = CountedEvaluator(ev, default_cap(problem))
             start = time.perf_counter()
-            episode = run_episode(problem, counter, policy, sample=False, topk=topk, allowed=allowed)
+            episode = run_episode(problem, counter, policy, sample=False, topk=topk, allowed=allowed, safe=safe)
             state, latency = episode["state"], episode["latency"]
             seconds = time.perf_counter() - start
             assert not check_rules(problem, state.schedule, initial_state(ev).schedule)

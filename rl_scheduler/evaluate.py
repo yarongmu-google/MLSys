@@ -38,6 +38,8 @@ def main(argv=None):
     parser.add_argument("--runs", nargs="+", required=True)
     parser.add_argument("--split", default="transfer",
                         help="transfer, validation, or official (the 19 benchmarks not used in training)")
+    parser.add_argument("--safe", action="store_true",
+                        help="inference rule: never keep a move that makes the schedule slower")
     args = parser.parse_args(argv)
     torch.set_num_threads(1)
     if args.split == "official":
@@ -52,7 +54,7 @@ def main(argv=None):
 
     greedy = [dict(graph=n, ops=len(p["op_types"]), **greedy_reference(p, evaluators.get(n, p)))
               for n, p in graphs]
-    results = dict(split=args.split, graphs=len(graphs), greedy=dict(summary=summarize(greedy), rows=greedy),
+    results = dict(split=args.split, safe=args.safe, graphs=len(graphs), greedy=dict(summary=summarize(greedy), rows=greedy),
                    runs={})
     print(f"{'greedy':<28} {results['greedy']['summary']['ratio']:.4f}x  "
           f"{results['greedy']['summary']['calls_per_op']:.2f} calls/op")
@@ -60,7 +62,7 @@ def main(argv=None):
         policy = load_policy(ROOT / "build/rl" / run)
         results["runs"][run] = {}
         for variant, allowed in VARIANTS.items():
-            rows = evaluate_policy(policy, graphs, evaluators, allowed=allowed)
+            rows = evaluate_policy(policy, graphs, evaluators, allowed=allowed, safe=args.safe)
             s = summarize(rows)
             by_family = defaultdict(list)
             for r in rows:
@@ -75,7 +77,7 @@ def main(argv=None):
         g_by_family[family[r["graph"]]].append(r["ratio"])
     results["greedy"]["summary"]["by_family"] = {f: geomean(v) for f, v in g_by_family.items()}
     print("greedy by family:", {f: round(v, 3) for f, v in results["greedy"]["summary"]["by_family"].items()})
-    out = ROOT / "build/rl" / f"{args.split}_results.json"
+    out = ROOT / "build/rl" / f"{args.split}_results{'_safe' if args.safe else ''}.json"
     out.write_text(json.dumps(results, indent=1) + "\n")
     print(f"saved {out.relative_to(ROOT)}")
 

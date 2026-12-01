@@ -180,8 +180,34 @@ Targeted official graphs (seeds 0/1/2):
 
 **Reading:** the memory features plus retry fix the out-of-memory failure (benchmarks 4 and 6 for every seed) and improve validation and the official graphs. But on the held-out *transfer* families, seeds 1 and 2 got much worse: many graphs end slower than baseline, up to 2.05x, mostly pointwise_dag. The harmful-move failure (benchmarks 14 and 23) is fixed for only one seed. The new features let the policy act more confidently, and on unfamiliar families it confidently accepts moves that hurt. There is still no rule against keeping a slower schedule.
 
+## 9. Safety rule at inference: never keep a slower schedule (2026-12-01)
+
+`--safe` (`run_episode(..., safe=True)`): if a scored move makes the schedule slower, it is treated like a rejected move (M4-merge retries up to 2 times, M4 falls back to KEEP). It costs no extra calls, because every move is already scored. By construction, the result can never be slower than the baseline. Inference only, no retraining.
+
+**Disclosure:** this rule was added *after* the first transfer/official runs (sections 2, 3, 7, 8) showed graphs ending slower than baseline. We checked it on validation first. Transfer and official were then run once more with it.
+
+Validation (picked nothing; same checkpoints):
+
+| Run | argmax | safe |
+|---|---|---|
+| M4 seeds 0/1/2 | 0.723 / 0.723 / 0.715x (worst 1.03) | 0.720 / 0.719 / 0.715x (worst 1.00) |
+| M4-merge seeds 0/1/2 | 0.710 / 0.713 / 0.720x (worst 1.04) | 0.711 / 0.717 / 0.718x (worst 1.00) |
+
+Held-out results with the safety rule:
+
+| Split | Greedy (1 pass) | M4 + safe, seeds 0/1/2 | M4-merge + safe, seeds 0/1/2 |
+|---|---|---|---|
+| Transfer: latency | **0.756x** | 0.775 / 0.774 / 0.779x | 0.777 / 0.785 / 0.783x |
+| Transfer: calls/op | 3.51 | 0.53 / 0.60 / 0.66 | 0.60 / 0.67 / 0.71 |
+| Transfer: worst graph | | 1.000 / 1.000 / 1.000 | 1.000 / 1.000 / 1.000 |
+| Official 19: latency | **0.828x** | 0.859 / 0.856 / 0.844x | **0.836 / 0.841 / 0.839x** |
+| Official 19: calls/op | 4.28 | 0.51 / 0.52 / 0.74 | 0.78 / 0.62 / 0.60 |
+| Official 19: worst graph | | 1.000 / 1.000 / 0.987 | 0.987 / 0.991 / 0.987 |
+
+**Reading:** the safety rule removes every "slower than baseline" result on both held-out sets, with no average cost on validation. With it, M4-merge is within ~1% of greedy on the official graphs (0.836–0.841x vs 0.828x) using about 1/6 of the evaluator calls. On the transfer families both models are ~2–3% behind greedy using about 1/5–1/6 of the calls. M4 + safe is slightly better on transfer, and M4-merge + safe is better on the official graphs. Raw results: `transfer_results_safe.json`, `official_results_safe.json`.
+
 ## Limitations / open items
 
-- Frozen argmax can end slower than the baseline on a few graphs (transfer 1–3/100, official 2/19). The `topk=1` inference option (keep a move only if it doesn't hurt) prevents this at about the same call count. It was not run on transfer or official, to keep those runs single-shot. If adopted, it must be chosen on validation and stated in the report.
+- Frozen argmax can end slower than the baseline on a few graphs. The `--safe` rule (section 9) removes this, but it was added after seeing the first held-out results, which must be stated in the report.
 - The policy only sees the current and next group. Adding whole-graph context (M4-GO, section 7) did not help at this scale.
 - Greedy here is our one-pass reference (`rl_scheduler/train.py: greedy_reference`), not Binh's tuned M2 (#15). The final table should use M2 at the same cap.

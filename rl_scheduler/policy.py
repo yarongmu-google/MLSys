@@ -163,7 +163,7 @@ def mask_for(problem, state):
     return mask
 
 
-def run_episode(problem, counter, policy, *, sample, topk=None, allowed=None, retries=None):
+def run_episode(problem, counter, policy, *, sample, topk=None, allowed=None, retries=None, safe=False):
     """Build one schedule. Returns a dict with state, latency and training traces.
 
     sample=True samples moves (training). sample=False is frozen inference:
@@ -173,6 +173,9 @@ def run_episode(problem, counter, policy, *, sample, topk=None, allowed=None, re
     move kinds, e.g. {"keep", "fuse"} for the action-space ablation.
     `retries` (default: policy.retries, else 0): after a rejected move, block
     it and choose again at the same position, up to this many times.
+    `safe=True` (inference rule): a scored move that makes the schedule slower
+    is treated like a rejected one, so the result is never slower than the
+    baseline. It costs no extra calls, since every move is scored anyway.
     """
     if retries is None:
         retries = getattr(policy, "retries", 0)
@@ -218,6 +221,8 @@ def run_episode(problem, counter, policy, *, sample, topk=None, allowed=None, re
         else:
             nxt = apply(problem, state, action)
             scored = counter.score(nxt.schedule)
+            if safe and scored["valid"] and scored["total_latency"] > latency:
+                scored = dict(scored, valid=False, code="slower")
             if scored["valid"]:
                 reward = math.log(latency / scored["total_latency"])
                 state, latency = nxt, scored["total_latency"]
