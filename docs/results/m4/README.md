@@ -87,7 +87,18 @@ Per graph (seed 0): it ties greedy exactly on 12 of 19 and is within 0.02 on ben
 
 On a laptop CPU, single thread. Two runs trained in parallel, so the wall times are approximate. Validation passes are not included in the call counts.
 
-## 5. Training history (what we tried)
+## 5. Inference cost (seed 0, frozen, transfer + 19 official graphs)
+
+| | |
+|---|---|
+| Time per graph | 27–35 ms (transfer), 27–35 ms (official), single CPU thread |
+| Model | actor 6,283 parameters = 24.5 KB (float32); checkpoint file 34.4 KB including the critic |
+| Peak Python memory per graph | median 107 KB, max 976 KB; the largest graph (152 ops) used 763 KB |
+| Whole process | 227 MB peak RSS before any episode (Python + torch + evaluator backends for 119 graphs); +7 MB after all 119 frozen episodes |
+
+The per-graph peak is measured with `tracemalloc` (schedule copies, features, counter cache). It excludes the native evaluator and torch's C allocations, which are negligible for a 21→64→64→11 MLP. Reproduce with `uv run --group rl python -m rl_scheduler.measure_memory --run m4-pen0-seed0`. Raw numbers are in `inference_memory.json`.
+
+## 6. Training history (what we tried)
 
 | Run | Change | Best validation | Note |
 |---|---|---|---|
@@ -105,5 +116,4 @@ Logs are in `runs/*.log`.
 
 - Frozen argmax can end slower than the baseline on a few graphs (transfer 1–3/100, official 2/19). The `topk=1` inference option (keep a move only if it doesn't hurt) prevents this at about the same call count. It was not run on transfer or official, to keep those runs single-shot. If adopted, it must be chosen on validation and stated in the report.
 - The policy only sees the current and next group, so it misses moves that need wider context (e.g. benchmarks 4 and 6).
-- Inference memory is not measured yet. The model is ~7.8k weights (~35 KB checkpoint).
 - Greedy here is our one-pass reference (`rl_scheduler/train.py: greedy_reference`), not Binh's tuned M2 (#15). The final table should use M2 at the same cap.
