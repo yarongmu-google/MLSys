@@ -242,6 +242,25 @@ An extra PPO run with lr 1e-3 (seed 0) reached 0.720x, which is no better.
 - **Larger graphs can't be searched exhaustively** (the number of schedules grows exponentially), so for them we only know the ordering greedy < RL, not the gap to optimal.
 - **"Optimal" here means optimal within our search space.** The fixed rules exclude retention (keeping tensors in fast memory between groups), snake traversal, non-adjacent grouping and tiles outside the catalog. Section 2 of the walkthrough showed the 5-tile catalog loses ≤ 2% vs 27 tiles. The effect of retention is unmeasured and could be larger (Welder, OSDI 2023, reports large gains from choosing where intermediates live).
 
+## 12. Results by graph size (2026-12-01)
+
+Graph sizes: train 3–152 ops (median 32), validation 4–147 (median 31), transfer 4–152 (median 30), official 4–152 (sizes 4, 5, 5, 5, 15, 17, 19, 20, 26, 28, 31, 32, 61, 63, 63, 63, 96, 103, 103, 103, 112, 121, 150, 152). The generator targets op counts of 4–6, 15–20, 26–32, 61–63, 96–103 and 112–152, mirroring the official set.
+
+Recommended policy (M4-merge + safe, 3 seeds pooled) vs one greedy pass, from `transfer_results_safe.json` / `official_results_safe.json`:
+
+| Split | Size (ops) | Graphs | Greedy latency | Greedy calls/graph | RL latency | RL calls/graph | RL / greedy |
+|---|---|---|---|---|---|---|---|
+| Transfer | 4–8 | 18 | 0.552x | 27 | 0.637x | 5 | 1.154 |
+| | 9–32 | 34 | 0.699x | 76 | 0.707x | 14 | 1.012 |
+| | 33–80 | 16 | 0.878x | 204 | 0.893x | 37 | 1.017 |
+| | 81–152 | 32 | 0.908x | 402 | 0.912x | 77 | **1.004** |
+| Official | 4–8 | 3 | 0.722x | 20 | 0.739x | 4 | 1.024 |
+| | 9–32 | 6 | 0.729x | 103 | 0.748x | 19 | 1.026 |
+| | 33–80 | 3 | 0.876x | 257 | 0.880x | 38 | 1.005 |
+| | 81–152 | 7 | 0.955x | 511 | 0.957x | 77 | **1.002** |
+
+**Reading:** the RL policy's quality gap to greedy shrinks with graph size, from 15% (transfer) / 2.4% (official) on the smallest graphs to 0.4% / 0.2% on graphs with more than 80 ops. Meanwhile the absolute number of evaluator calls saved grows (402 → 77 and 511 → 77 per graph). Both methods' calls grow linearly with size (greedy ~4–5 per op, RL ≤ 1 per op), so the ratio stays ~5–6×, but the absolute saving per graph grows. The learned policy is most useful on large graphs, where its schedules are nearly as good as greedy's at a fraction of the evaluations. Its weak spot is tiny graphs (section 11). We have not tested graphs larger than 152 ops (the largest official graph).
+
 ## Limitations / open items
 
 - Frozen argmax can end slower than the baseline on a few graphs. The `--safe` rule (section 9) removes this, but it was added after seeing the first held-out results, which must be stated in the report.
