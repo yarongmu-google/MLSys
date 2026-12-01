@@ -206,6 +206,26 @@ Held-out results with the safety rule:
 
 **Reading:** the safety rule removes every "slower than baseline" result on both held-out sets, with no average cost on validation. With it, M4-merge is within ~1% of greedy on the official graphs (0.836–0.841x vs 0.828x) using about 1/6 of the evaluator calls. On the transfer families both models are ~2–3% behind greedy using about 1/5–1/6 of the calls. M4 + safe is slightly better on transfer, and M4-merge + safe is better on the official graphs. Raw results: `transfer_results_safe.json`, `official_results_safe.json`.
 
+## 10. PPO instead of REINFORCE (2026-12-01)
+
+GO trains with PPO, so we tried it on our best model. `--preset m4-merge-ppo`: same M4-merge model, features, retry and penalty. PPO (Schulman et al., 2017) reuses each 16-graph batch for 4 passes in minibatches of 256 steps, with ratio clip 0.2, gradient-norm clip 0.5 and lr 3e-4. Same data, cap and 20 epochs. Evaluated with the safety rule, like section 9.
+
+| | REINFORCE (M4-merge) seeds 0/1/2 | PPO (M4-merge) seeds 0/1/2 | Greedy (1 pass) |
+|---|---|---|---|
+| Validation, best epoch | 0.710 / 0.713 / 0.720x (epochs 17/19/15) | 0.716 / 0.715 / 0.724x (epochs 8/14/19) | 0.737x |
+| Validation by epoch 3 | 0.712 / 0.834 / 0.762x | 0.726 / 0.717 / 0.734x | |
+| Transfer + safe | 0.777 / 0.785 / 0.783x | **0.783 / 0.776 / 0.774x** | 0.756x |
+| Transfer calls/op | 0.60 / 0.67 / 0.71 | 0.69 / 0.53 / 0.48 | 3.51 |
+| Official 19 + safe | **0.836 / 0.841 / 0.839x** | 0.839 / 0.845 / 0.846x | 0.828x |
+| Official calls/op | 0.78 / 0.62 / 0.60 | 0.66 / 0.84 / 0.52 | 4.28 |
+| Training calls | 481–621k | 572–603k | |
+
+An extra PPO run with lr 1e-3 (seed 0) reached 0.720x, which is no better.
+
+**Reading:** PPO **ties** REINFORCE on final quality. It is within ±0.01 on every split, slightly better on transfer and slightly worse on official. Its benefit is **faster, steadier training**: every seed reached ~0.72–0.73x by epoch 3 and none passed through an "always KEEP" phase. This matches what GO reports for PPO (faster convergence). It does not give a better final policy at this scale. Raw results: `transfer_results_safe_ppo.json`, `official_results_safe_ppo.json`; runs in `runs/m4-merge-ppo-*`.
+
+**Note on GO:** M4-GO (section 7) and this section borrow GO's encoder and its trainer *separately*, inside our step-by-step decision loop. Neither is a faithful reproduction of GO, which decides for all ops at once and refines over a few rounds. Describe them in the report as "GO-inspired".
+
 ## Limitations / open items
 
 - Frozen argmax can end slower than the baseline on a few graphs. The `--safe` rule (section 9) removes this, but it was added after seeing the first held-out results, which must be stated in the report.

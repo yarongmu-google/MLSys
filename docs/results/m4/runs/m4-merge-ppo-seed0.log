@@ -1,0 +1,22 @@
+validation greedy reference: 0.7367x baseline, 4.39 calls/op
+epoch 1: validation 0.8299x baseline (greedy 0.7367x), 0.64 calls/op, train calls 32018, 36s
+epoch 2: validation 0.8352x baseline (greedy 0.7367x), 0.66 calls/op, train calls 61737, 70s
+epoch 3: validation 0.7256x baseline (greedy 0.7367x), 0.88 calls/op, train calls 96354, 105s
+epoch 4: validation 0.7338x baseline (greedy 0.7367x), 0.73 calls/op, train calls 131732, 140s
+epoch 5: validation 0.7402x baseline (greedy 0.7367x), 0.70 calls/op, train calls 164132, 174s
+epoch 6: validation 0.7195x baseline (greedy 0.7367x), 0.74 calls/op, train calls 195060, 207s
+epoch 7: validation 0.7326x baseline (greedy 0.7367x), 0.68 calls/op, train calls 224636, 239s
+epoch 8: validation 0.7159x baseline (greedy 0.7367x), 0.62 calls/op, train calls 253947, 271s
+epoch 9: validation 0.7231x baseline (greedy 0.7367x), 0.67 calls/op, train calls 282821, 301s
+epoch 10: validation 0.7256x baseline (greedy 0.7367x), 0.69 calls/op, train calls 312396, 331s
+epoch 11: validation 0.7160x baseline (greedy 0.7367x), 0.54 calls/op, train calls 340867, 361s
+epoch 12: validation 0.7161x baseline (greedy 0.7367x), 0.51 calls/op, train calls 367833, 390s
+epoch 13: validation 0.7221x baseline (greedy 0.7367x), 0.82 calls/op, train calls 396610, 420s
+epoch 14: validation 0.7376x baseline (greedy 0.7367x), 0.74 calls/op, train calls 426898, 451s
+epoch 15: validation 0.7398x baseline (greedy 0.7367x), 0.69 calls/op, train calls 456649, 482s
+epoch 16: validation 0.7374x baseline (greedy 0.7367x), 0.71 calls/op, train calls 486344, 513s
+epoch 17: validation 0.7363x baseline (greedy 0.7367x), 0.72 calls/op, train calls 515234, 543s
+epoch 18: validation 0.7356x baseline (greedy 0.7367x), 0.70 calls/op, train calls 545822, 574s
+epoch 19: validation 0.7234x baseline (greedy 0.7367x), 0.67 calls/op, train calls 575090, 605s
+epoch 20: validation 0.7244x baseline (greedy 0.7367x), 0.68 calls/op, train calls 602757, 634s
+best epoch 8: 0.7159x; saved build/rl/m4-merge-ppo-seed0
