@@ -23,7 +23,7 @@ Reproduce:
 
 ```bash
 uv run python -m generator --output build/synthetic
-uv run --group rl python -m rl_scheduler.train --seed 0 --name m4-pen0-seed0   # also seeds 1, 2
+uv run --group rl python -m rl_scheduler train --preset m4-merge --seed 0   # also seeds 1, 2; see rl_scheduler/README.md
 uv run --group rl python -m rl_scheduler.evaluate --runs m4-pen0-seed0 m4-pen0-seed1 m4-pen0-seed2
 uv run --group rl python -m rl_scheduler.evaluate --split official --runs m4-pen0-seed0 m4-pen0-seed1 m4-pen0-seed2
 ```

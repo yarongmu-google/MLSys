@@ -27,6 +27,13 @@ from rl_scheduler.policy import NUM_FEATURES, Policy, run_episode  # noqa: E402
 
 TRAIN_BENCHMARKS = (1, 5, 9, 13, 17)
 
+# Named training setups, so nobody has to remember the flags.
+PRESETS = {
+    "m4": dict(model="mlp"),                                               # local MLP
+    "m4-merge": dict(model="merge", retries=2, invalid_penalty=0.02),     # recommended
+    "m4-go": dict(model="go", lr=3e-4, clip=1.0),                         # GO-style encoder
+}
+
 
 def make_policy(model="mlp", hidden=64, retries=0):
     if model == "go":
@@ -114,7 +121,11 @@ def geomean(values):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(
+        description="Train M4. Easiest: --preset m4-merge --seed 0",
+        epilog="Presets: " + "; ".join(f"{k} = {v}" for k, v in PRESETS.items()))
+    parser.add_argument("--preset", choices=sorted(PRESETS), default=None,
+                        help="named setup; individual flags below still override it")
     parser.add_argument("--epochs", type=int, default=20)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--batch", type=int, default=16)
@@ -132,8 +143,11 @@ def main(argv=None):
     parser.add_argument("--invalid-penalty", type=float, default=0.0)
     parser.add_argument("--name", default=None)
     parser.add_argument("--limit", type=int, default=None, help="smoke test: use only N graphs per split")
+    preset, _ = parser.parse_known_args(argv)
+    if preset.preset:
+        parser.set_defaults(**PRESETS[preset.preset])
     args = parser.parse_args(argv)
-    name = args.name or f"m4-{args.model}-seed{args.seed}"
+    name = args.name or f"{args.preset or 'm4-' + args.model}-seed{args.seed}"
     out = ROOT / "build/rl" / name
     out.mkdir(parents=True, exist_ok=True)
 
