@@ -61,6 +61,27 @@ class ExperimentTests(unittest.TestCase):
             self.assertIn("| broken | test | 4 | 1 | 0% | — |", tables)
             self.assertRegex(tables, r"\| halved \| test \| 4 \| 2 \| 100% \| [\d.]+ \| [\d.–]+ \| \d+ \| 8 \|")
 
+    def test_registered_methods_stay_within_cap_and_rules(self):
+        from evaluator import Evaluator
+        from scheduling import check_rules
+        problem = json.loads(Path("tests/fixtures/sample_graph.json").read_text())["problem"]
+        cap = 8 * len(problem["op_types"])
+        with Evaluator(problem) as evaluator:
+            baseline = evaluator.baseline()["schedule"]
+        names = ["default", "greedy"]
+        try:
+            import torch  # noqa: F401  (M4 needs the optional `rl` group)
+            names.append("rl")
+        except ImportError:
+            pass
+        for name in names:
+            with self.subTest(method=name):
+                result = METHODS[name](problem, cap, 0)
+                self.assertLessEqual(result["calls"], cap)
+                self.assertEqual(check_rules(problem, result["schedule"], baseline), [])
+                with Evaluator(problem) as evaluator:
+                    self.assertTrue(evaluator.evaluate(result["schedule"])["valid"])
+
     def test_training_and_tuning_splits_are_rejected(self):
         with TemporaryDirectory() as temporary:
             for split in ("train", "validation", "released"):

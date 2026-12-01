@@ -1,9 +1,13 @@
 {
   "dataset": "build/synthetic",
   "splits": ["official", "test", "transfer", "hardware"],
-  "calls_per_op": 20,
-  "reference": "M0 default",
+  "calls_per_op": 8,
+  "reference": "M2 tuned greedy",
   "methods": [
-    {"name": "M0 default", "method": "default", "seeds": [0]}
+    {"name": "M0 default", "method": "default", "seeds": [0]},
+    {"name": "M2 tuned greedy", "method": "greedy", "seeds": [0], "settings": {"shortlist": 3}},
+    {"name": "M4 transferable RL", "method": "rl", "seeds": [0, 1, 2],
+     "settings": {"run": "m4merge-seed{seed}", "safe": true},
+     "training": {"wall_s": 655, "calls": 536787}}
   ]
 }
