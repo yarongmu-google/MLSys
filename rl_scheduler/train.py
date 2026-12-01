@@ -16,6 +16,7 @@ import sys
 import time
 
 import torch
+from torch.distributions import Categorical
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -32,6 +33,7 @@ PRESETS = {
     "m4": dict(model="mlp"),                                               # local MLP
     "m4-merge": dict(model="merge", retries=2, invalid_penalty=0.02),     # recommended
     "m4-go": dict(model="go", lr=3e-4, clip=1.0),                         # GO-style encoder
+    "m4-merge-ppo": dict(model="merge", retries=2, invalid_penalty=0.02, algo="ppo", lr=3e-4),
 }
 
 
@@ -116,6 +118,33 @@ def greedy_reference(problem, ev):
     return dict(ratio=latency / counter.baseline_latency, calls=counter.calls)
 
 
+def ppo_update(policy, optimizer, steps, old_log_probs, old_values, returns, args):
+    """PPO: several clipped passes over one batch of episodes (Schulman et al., 2017)."""
+    x = torch.stack([s[0] for s in steps])
+    masks = torch.stack([s[1] for s in steps])
+    actions = torch.tensor([s[2] for s in steps])
+    old_log_probs, old_values = old_log_probs.detach(), old_values.detach()
+    adv = returns - old_values
+    adv = (adv - adv.mean()) / (adv.std() + 1e-8)
+    n = len(steps)
+    for _ in range(args.ppo_epochs):
+        order = torch.randperm(n)
+        for start in range(0, n, args.minibatch):
+            idx = order[start:start + args.minibatch]
+            logits = policy(x[idx]).masked_fill(~masks[idx], -torch.inf)
+            dist = Categorical(logits=logits)
+            log_probs = dist.log_prob(actions[idx])
+            ratio = torch.exp(log_probs - old_log_probs[idx])
+            surrogate = torch.min(ratio * adv[idx],
+                                  torch.clamp(ratio, 1 - args.ppo_clip, 1 + args.ppo_clip) * adv[idx])
+            value_loss = ((policy.value(x[idx]) - returns[idx]) ** 2).mean()
+            loss = -surrogate.mean() + args.critic * value_loss - args.entropy * dist.entropy().mean()
+            optimizer.zero_grad()
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(policy.parameters(), args.clip or 0.5)
+            optimizer.step()
+
+
 def geomean(values):
     return math.exp(sum(math.log(v) for v in values) / len(values))
 
@@ -140,6 +169,11 @@ def main(argv=None):
     parser.add_argument("--topk", type=int, default=None,
                         help="validation inference: score the k most likely moves (None = argmax)")
     parser.add_argument("--clip", type=float, default=None, help="max gradient norm (None = no clipping)")
+    parser.add_argument("--algo", choices=("reinforce", "ppo"), default="reinforce",
+                        help="reinforce = one update per batch; ppo = clipped updates, several passes per batch")
+    parser.add_argument("--ppo-epochs", type=int, default=4)
+    parser.add_argument("--ppo-clip", type=float, default=0.2)
+    parser.add_argument("--minibatch", type=int, default=256)
     parser.add_argument("--invalid-penalty", type=float, default=0.0)
     parser.add_argument("--name", default=None)
     parser.add_argument("--limit", type=int, default=None, help="smoke test: use only N graphs per split")
@@ -147,6 +181,8 @@ def main(argv=None):
     if preset.preset:
         parser.set_defaults(**PRESETS[preset.preset])
     args = parser.parse_args(argv)
+    if args.algo == "ppo" and args.model == "go":
+        parser.error("--algo ppo is implemented for the mlp and merge models")
     name = args.name or f"{args.preset or 'm4-' + args.model}-seed{args.seed}"
     out = ROOT / "build/rl" / name
     out.mkdir(parents=True, exist_ok=True)
@@ -180,7 +216,7 @@ def main(argv=None):
         random.shuffle(order)
         start = time.perf_counter()
         for b in range(0, len(order), args.batch):
-            log_probs, entropies, values, batch_returns = [], [], [], []
+            log_probs, entropies, values, batch_returns, steps = [], [], [], [], []
             for name_, problem in order[b:b + args.batch]:
                 counter = CountedEvaluator(evaluators.get(name_, problem), default_cap(problem))
                 episode = run_episode(problem, counter, policy, sample=True)
@@ -193,10 +229,14 @@ def main(argv=None):
                 log_probs += episode["log_probs"]
                 entropies += episode["entropies"]
                 values += episode["values"]
+                steps += episode["steps"]
                 batch_returns += returns
             if not log_probs:
                 continue
             returns = torch.tensor(batch_returns)
+            if args.algo == "ppo":
+                ppo_update(policy, optimizer, steps, torch.stack(log_probs), torch.stack(values), returns, args)
+                continue
             if args.critic > 0:
                 values = torch.stack(values)
                 adv = returns - values.detach()

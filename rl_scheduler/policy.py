@@ -184,7 +184,7 @@ def run_episode(problem, counter, policy, *, sample, topk=None, allowed=None, re
     result = counter.score(state.schedule)          # baseline: free
     latency = result["total_latency"]
     latencies = result["subgraph_latencies"]
-    log_probs, entropies, values, rewards = [], [], [], []
+    log_probs, entropies, values, rewards, steps = [], [], [], [], []
     blocked, retried = set(), 0
     while not state.done and not counter.exhausted:
         x = policy.inputs(problem, state, latencies)
@@ -214,6 +214,7 @@ def run_episode(problem, counter, policy, *, sample, topk=None, allowed=None, re
         entropies.append(dist.entropy())
         if sample:
             values.append(policy.value(x))
+            steps.append((x.detach(), mask.clone(), int(index)))   # for PPO re-evaluation
         action = decode(int(index))
         if action.kind == KEEP:
             state, reward = apply(problem, state, action), 0.0
@@ -237,4 +238,4 @@ def run_episode(problem, counter, policy, *, sample, topk=None, allowed=None, re
                 blocked, retried = set(), 0
         rewards.append(reward)
     return dict(state=state, latency=latency, log_probs=log_probs, entropies=entropies,
-                values=values, rewards=rewards)
+                values=values, rewards=rewards, steps=steps)
