@@ -9,10 +9,11 @@ from unittest.mock import patch
 
 from evaluator import Evaluator
 from generator import FAMILIES, SIZE_TIERS, SPLIT_FAMILIES, generate_problem, write_dataset
-from generator.dataset import fingerprint, official_fingerprints
+from generator.dataset import HELD_OUT_HARDWARE_SPLITS, fingerprint, official_fingerprints
+from generator.hardware import PRESSURE_LIMIT, memory_pressure
 
 ROOT = Path(__file__).resolve().parents[1]
-COUNTS = dict(train=24, validation=8, transfer=12)
+COUNTS = dict(train=24, validation=8, test=8, transfer=12, hardware=8)
 
 
 def files(root):
@@ -51,6 +52,7 @@ class GeneratorTests(unittest.TestCase):
                 for row in split_rows:
                     problem = json.loads((outputs[0] / row["path"]).read_text())
                     self.assertEqual(fingerprint(problem), row["graph_sha256"])
+                    self.assertEqual(memory_pressure(problem) > PRESSURE_LIMIT, split in HELD_OUT_HARDWARE_SPLITS)
 
     def test_failed_validation_publishes_nothing(self):
         with TemporaryDirectory() as temporary:
