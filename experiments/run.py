@@ -3,13 +3,13 @@ import time
 from pathlib import Path
 
 from evaluator import Evaluator, MODEL_ID
-from generator.dataset import HELD_OUT_HARDWARE_SPLITS, TRAINING_FAMILIES
-from generator.hardware import memory_pressure
+from generator.dataset import TRAINING_FAMILIES
+from generator.hardware import PRESSURE_LIMIT, memory_pressure
 
 from .methods import METHODS
+from .splits import OFFICIAL, TRAINING_SPLITS, problems
 
 SIZE_BUCKETS = ((20, "small"), (63, "medium"), (float("inf"), "large"))
-TRAINING_SPLITS = ("train", "validation")
 
 
 def load_config(path):
@@ -57,22 +57,22 @@ def run(config, output):
     done = {_key(row) for row in _read(results)}
     with results.open("a") as stream:
         for split in config["splits"]:
-            for entry in manifest["splits"][split]:
-                problem = json.loads((dataset / entry["path"]).read_text())
-                operations = entry["operations"]
+            for path, family, problem in problems(dataset, split):
+                operations = len(problem["op_types"])
+                pressure = memory_pressure(problem)
                 cap = config["calls_per_op"] * operations
                 for method in config["methods"]:
                     for seed in method["seeds"]:
-                        row = dict(split=split, path=entry["path"], method=method["name"], seed=seed)
+                        row = dict(split=split, path=path, method=method["name"], seed=seed)
                         if _key(row) in done:
                             continue
                         row.update(
-                            dataset_seed=manifest["seed"], evaluator=MODEL_ID, family=entry["family"],
-                            seen_family=entry["family"] in TRAINING_FAMILIES,
-                            held_out_hardware=split in HELD_OUT_HARDWARE_SPLITS, operations=operations,
+                            dataset_seed=manifest["seed"], evaluator=MODEL_ID, family=family,
+                            seen_family=None if family == OFFICIAL else family in TRAINING_FAMILIES,
+                            held_out_hardware=pressure > PRESSURE_LIMIT, operations=operations,
                             size=next(name for limit, name in SIZE_BUCKETS if operations <= limit),
                             capacity=problem["fast_memory_capacity"], bandwidth=problem["slow_memory_bandwidth"],
-                            pressure=memory_pressure(problem), baseline_latency=entry["baseline_latency"], cap=cap,
+                            pressure=pressure, cap=cap,
                             **_run_one(problem, method, seed, cap))
                         stream.write(json.dumps(row, allow_nan=False) + "\n")
                         stream.flush()

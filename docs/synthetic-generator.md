@@ -87,16 +87,17 @@ test with cycling costs, so it has no generated counterpart.
 | `validation` | same families, new seeds: hyperparameter and checkpoint selection |
 | `test` | same families, new seeds, never used for selection: does the policy generalize to new graphs? |
 | `transfer` | families never seen in training: does the policy transfer? |
-| `hardware` | training families on memory pressure above 10, never seen in training: does the policy transfer to tighter memory? |
-| `benchmarks/` | the official 24, used only as the final test |
+| `hardware` | training families on memory pressure above 10, which no other synthetic split reaches: a per-class breakdown of tight memory |
+| `benchmarks/` 1, 5, 9, 13, 17 | the 5 benchmarks released during the contest: may be used for training and tuning |
+| `benchmarks/` other 19 | withheld during the contest: the final test (`official` split in the experiments) |
 
 No generated graph has the same structure and costs as an official benchmark or
 another generated graph, even with different hardware; the check uses `graph_sha256`.
 It catches exact duplicates only, not the same graph with relabelled ops.
 
 Use each split for one purpose only: gradients from `train`, hyperparameter and
-checkpoint choices from `validation`. Results on `test`, `transfer`, `hardware`
-and `benchmarks/` must not guide either.
+checkpoint choices from `validation` (plus the 5 released benchmarks). Results
+on `test`, `transfer`, `hardware` and the 19 withheld benchmarks must not guide either.
 
 ### Frozen dataset
 
@@ -121,16 +122,18 @@ Min / median / max for the default dataset (seed 4930):
 | Capacity | 25k / 275k / 800k | 25k / 450k / 800k | 25k / 430k / 800k | 25k / 425k / 800k | 25k / 268k / 800k | 25k / 68k / 475k |
 | Bandwidth | 10 / 27.5 / 100 | 10 / 34 / 100 | 10 / 37 / 98 | 10 / 33 / 100 | 10 / 30 / 99 | 10 / 28 / 99 |
 
-Official benchmarks 5, 9 and 13 have memory pressure above 10, so they fall in
-the held-out hardware range.
+Released benchmarks 5, 9 and 13 have memory pressure above 10. The policy trains
+on them, so it has seen that range: report `hardware` as a breakdown, not as a
+transfer claim. Transfer claims rest on `transfer` and the 19 withheld benchmarks.
 
 ## Limitations
 
-- The cost and hardware ranges were read from the 24 official graphs, so those
-  graphs are not perfectly independent of the training data. Only aggregate
-  ranges were used; no official graph is copied. The RL notebook also trained on
-  official benchmarks 1, 5, 9, 13 and 17. Report both exposures with any
-  official-benchmark result.
+- The cost and hardware ranges were read from all 24 official graphs, including
+  the 19 withheld ones, so the final test is not perfectly independent of the
+  training data. Only aggregate ranges were used; no official graph is copied.
+  Ranges rebuilt from the 5 released graphs alone would be skewed: they use only
+  five MatMul costs and have memory pressure 4–28, while 17 of the 19 withheld
+  graphs are below 6. Report this exposure with every official result.
 - The family labels for the official graphs are a judgment from their structure;
   the official set does not name them.
 - All latencies come from the project evaluator. It has not been verified

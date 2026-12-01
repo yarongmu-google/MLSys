@@ -19,16 +19,19 @@ bash scripts/check.sh
 The generator writes 800 training, 100 validation, 100 test, 100 transfer and
 100 hardware graphs by default (seed 4930). Test graphs come from the training
 families; transfer graphs from families that never appear in training; hardware
-graphs from the training families under tighter memory than any training graph.
-The official competition benchmarks in [benchmarks/](benchmarks/) are never
-generated or trained on. See
+graphs from the training families under tighter memory than any other synthetic
+graph (a breakdown, not a transfer claim).
+Of the official benchmarks in [benchmarks/](benchmarks/), the 5 released during
+the contest (1, 5, 9, 13, 17) may be used for training and tuning; the 19
+withheld ones are the final test. See
 [docs/synthetic-generator.md](docs/synthetic-generator.md) for the design.
 
 ## Experiments
 
 After generating the dataset, one command runs every method in
-[experiments/main.json](experiments/main.json) on the `test`, `transfer` and
-`hardware` splits and regenerates the tables:
+[experiments/main.json](experiments/main.json) on the `official` split (the 19
+withheld benchmarks) and the synthetic `test`, `transfer` and `hardware` splits,
+and regenerates the tables:
 
 ```sh
 uv run python -m experiments
@@ -39,6 +42,12 @@ the tables to `build/results/tables.md`. Rerunning skips rows that already exist
 so delete `build/results/` after changing the config. The config names the
 reference method for latency ratios, the cap (`calls_per_op` × graph ops) and
 each method's seeds and settings. Training or tuning splits are rejected.
+
+Training follows the contest split. `experiments.splits.problems(dataset, split)`
+yields `(path, family, problem)` for any split. Train on `train` plus `released`
+(benchmarks 1, 5, 9, 13 and 17), and choose hyperparameters and checkpoints on
+`validation` plus `released`. The 19 withheld benchmarks (`official`) are
+test-only. The runner rejects `train`, `validation` and `released`.
 
 A method is a function in `experiments/methods.py`, registered in `METHODS`:
 `method(problem, cap, seed, **settings)` returns `{"schedule": ..., "calls": ...}`,
