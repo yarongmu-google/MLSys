@@ -146,6 +146,40 @@ The official graphs M4 missed (latency vs baseline, seeds 0/1/2):
 
 **Conclusion:** at this scale, the GO-style encoder does **not** improve on the local-feature M4. It ties on validation and on the official graphs, is equal or slightly worse on transfer (one seed 0.798x), and costs 15× more parameters. Benchmark 6 improves for some seeds but not consistently. Benchmarks 14 and 23 fail the same way for both models: the frozen policy accepts a move that makes the schedule slower. That points to the inference rule (e.g. `topk=1`, keep a move only if it doesn't hurt) rather than to missing graph context. Raw results: `transfer_results_m4go.json`, `official_results_m4go.json`; runs in `runs/m4go-*`.
 
+## 8. M4-merge: fixing the root causes of the failures (2026-12-01)
+
+Tracing the frozen M4 policy showed two failure mechanisms:
+- **Benchmark 6:** the full-tile fuse runs out of memory at every position. The policy falls back to KEEP and never tries a smaller tile.
+- **Benchmark 14:** the policy keeps a fuse that makes the schedule 22% slower, and there is no undo.
+
+More data is not the cure. In 100 train graphs, "full-tile fuse is out of memory but a smaller tile fits" occurs at 26% of all fuse points (24/100 graphs). The causes were (1) a rejected move cost nothing (penalty 0, same as KEEP), so nothing taught the policy to avoid it, and (2) the features never described the *merged* candidate.
+
+Changes (`--model merge --retries 2 --invalid-penalty 0.02`, `MergePolicy` in `rl_scheduler/policy.py`):
+- **12 "what if I merge" features**: structural fusability, merged size, and for each of the 5 catalog tiles the estimated working set (current group alone and merged) vs fast memory. The estimate (`working_set`) costs no evaluator calls and predicts fit vs out-of-memory correctly on 99.6% of 6,693 scored moves (20 train graphs).
+- **Retry on rejection**: block the rejected move and choose again at the same position, up to 2 times (each try is a counted call), with −0.02 reward per rejected try.
+
+| Split | Metric | M4 seeds 0/1/2 | M4-merge seeds 0/1/2 | Greedy |
+|---|---|---|---|---|
+| Validation | latency | 0.723 / 0.723 / 0.715x | **0.710 / 0.713** / 0.720x | 0.737x |
+| | calls/op | 0.52 / 0.63 / 0.72 | 0.66 / 0.56 / 0.58 | 4.39 |
+| Transfer (run once) | latency | 0.776 / 0.778 / 0.780x | 0.776 / 0.802 / 0.837x | 0.756x |
+| | graphs slower than baseline | 1 / 2 / 3 | 1 / **11 / 17** | |
+| | worst graph | 1.12 / 1.16 / 1.16 | 1.04 / 1.31 / **2.05** | |
+| Official 19 (run once) | latency | 0.875 / 0.874 / 0.869x | **0.860 / 0.863 / 0.862x** | 0.828x |
+| Training cost | calls | 520–604k | 481–621k | |
+
+Targeted official graphs (seeds 0/1/2):
+
+| Benchmark | Greedy | M4 | M4-merge |
+|---|---|---|---|
+| 4 | 0.818 | 1.000 / 1.000 / 0.879 | **0.879 / 0.879 / 0.879** |
+| 6 | 0.694 | 1.000 / 0.972 / 0.778 | **0.722 / 0.722 / 0.778** |
+| 10 | 0.823 | 0.852 / 0.852 / 0.823 | **0.823 / 0.823 / 0.823** |
+| 14 | 0.855 | 1.062 / 1.062 / 1.062 | 1.062 / 1.092 / 0.973 |
+| 23 | 0.939 | 1.069 / 1.069 / 1.069 | 1.069 / 1.084 / 0.960 |
+
+**Reading:** the memory features plus retry fix the out-of-memory failure (benchmarks 4 and 6 for every seed) and improve validation and the official graphs. But on the held-out *transfer* families, seeds 1 and 2 got much worse: many graphs end slower than baseline, up to 2.05x, mostly pointwise_dag. The harmful-move failure (benchmarks 14 and 23) is fixed for only one seed. The new features let the policy act more confidently, and on unfamiliar families it confidently accepts moves that hurt. There is still no rule against keeping a slower schedule.
+
 ## Limitations / open items
 
 - Frozen argmax can end slower than the baseline on a few graphs (transfer 1–3/100, official 2/19). The `topk=1` inference option (keep a move only if it doesn't hurt) prevents this at about the same call count. It was not run on transfer or official, to keep those runs single-shot. If adopted, it must be chosen on validation and stated in the report.

@@ -1,0 +1,22 @@
+validation greedy reference: 0.7367x baseline, 4.39 calls/op
+epoch 1: validation 0.8297x baseline (greedy 0.7367x), 0.68 calls/op, train calls 33233, 39s
+epoch 2: validation 0.8250x baseline (greedy 0.7367x), 0.23 calls/op, train calls 62041, 74s
+epoch 3: validation 0.7617x baseline (greedy 0.7367x), 0.76 calls/op, train calls 86132, 105s
+epoch 4: validation 0.7535x baseline (greedy 0.7367x), 0.78 calls/op, train calls 115428, 139s
+epoch 5: validation 0.7389x baseline (greedy 0.7367x), 0.67 calls/op, train calls 146609, 174s
+epoch 6: validation 0.7457x baseline (greedy 0.7367x), 0.67 calls/op, train calls 176875, 207s
+epoch 7: validation 0.7571x baseline (greedy 0.7367x), 0.81 calls/op, train calls 208943, 242s
+epoch 8: validation 0.7363x baseline (greedy 0.7367x), 0.61 calls/op, train calls 241889, 278s
+epoch 9: validation 0.7279x baseline (greedy 0.7367x), 0.57 calls/op, train calls 269521, 311s
+epoch 10: validation 0.7429x baseline (greedy 0.7367x), 0.73 calls/op, train calls 299474, 347s
+epoch 11: validation 0.7273x baseline (greedy 0.7367x), 0.51 calls/op, train calls 326804, 381s
+epoch 12: validation 0.7418x baseline (greedy 0.7367x), 0.75 calls/op, train calls 352658, 413s
+epoch 13: validation 0.7355x baseline (greedy 0.7367x), 0.75 calls/op, train calls 385156, 450s
+epoch 14: validation 0.7215x baseline (greedy 0.7367x), 0.60 calls/op, train calls 414568, 486s
+epoch 15: validation 0.7203x baseline (greedy 0.7367x), 0.58 calls/op, train calls 441311, 518s
+epoch 16: validation 0.8115x baseline (greedy 0.7367x), 0.45 calls/op, train calls 470528, 552s
+epoch 17: validation 0.7692x baseline (greedy 0.7367x), 0.94 calls/op, train calls 503255, 588s
+epoch 18: validation 0.7589x baseline (greedy 0.7367x), 0.93 calls/op, train calls 543373, 628s
+epoch 19: validation 0.7692x baseline (greedy 0.7367x), 0.86 calls/op, train calls 582096, 666s
+epoch 20: validation 0.7484x baseline (greedy 0.7367x), 0.93 calls/op, train calls 620865, 703s
+best epoch 15: 0.7203x; saved build/rl/m4merge-seed2

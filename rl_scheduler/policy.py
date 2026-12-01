@@ -15,8 +15,9 @@ import torch
 from torch import nn
 from torch.distributions import Categorical
 
-from scheduling import KEEP, Action, apply, decode, encode, initial_state, legal_actions, num_actions
-from scheduling.actions import _boundary_outputs
+from scheduling import (FUSE, KEEP, TILE_SCALES, Action, apply, decode, encode, initial_state,
+                        legal_actions, num_actions, tile_for)
+from scheduling.actions import _boundary_outputs, _fusable
 
 INVALID_PENALTY = 0.0   # step reward penalty for a scored move the evaluator rejects (0: trying is not punished)
 
@@ -68,6 +69,53 @@ def features(problem, state, latencies):
 NUM_FEATURES = 9 + 9 + 2 + 1
 
 
+def working_set(problem, group, tile):
+    """Cheap estimate of a group's fast-memory need for one tile (no evaluator call).
+
+    Extends the evaluator's singleton-baseline formula to a group: each boundary
+    input contributes one slice (MatMul left input h*k, right input k*w,
+    otherwise w*h) and each boundary output w*h.
+    """
+    w, h, k = tile
+    outputs, _ = _boundary_outputs(problem, group)
+    produced = {t for op in group for t in problem["outputs"][op]}
+    size = {}
+    for op in group:
+        matmul = problem["op_types"][op] == "MatMul"
+        for position, t in enumerate(problem["inputs"][op]):
+            if t in produced:
+                continue
+            piece = (h * k if position == 0 else k * w) if matmul else w * h
+            size[t] = max(size.get(t, 0), piece)
+    return sum(size.values()) + len(outputs) * w * h
+
+
+def merge_features(problem, state):
+    """12 'what if' numbers: can the next group be merged, and how much memory each tile would need.
+
+    Five catalog tiles for the current group alone, then five for the merged
+    group (zeros if the merge is structurally impossible). Each is
+    log2(estimated working set / fast memory) / 4, so > 0 means "won't fit".
+    """
+    capacity = problem["fast_memory_capacity"]
+    groups = state.schedule["subgraphs"]
+    i = state.position
+    alone = groups[i]
+    out = [_log2(working_set(problem, alone, tile_for(problem, alone, t)) / capacity) / 4
+           for t in range(len(TILE_SCALES))]
+    if _fusable(problem, state.schedule, i):
+        merged = groups[i] + groups[i + 1]
+        out += [1.0, _log2(len(merged)) / 4]
+        out += [_log2(working_set(problem, merged, tile_for(problem, merged, t)) / capacity) / 4
+                for t in range(len(TILE_SCALES))]
+    else:
+        out += [0.0, 0.0] + [0.0] * len(TILE_SCALES)
+    return out
+
+
+NUM_MERGE_FEATURES = 2 + 2 * len(TILE_SCALES)
+
+
 class Policy(nn.Module):
     """Move scores (actor) plus a value estimate (critic) used only in training."""
 
@@ -92,6 +140,22 @@ class Policy(nn.Module):
         return self.critic(x).squeeze(-1)
 
 
+class MergePolicy(Policy):
+    """M4 + 'what if I merge' features (33 inputs); trained/used with retry on rejection."""
+
+    def __init__(self, hidden=64):
+        nn.Module.__init__(self)
+        n = NUM_FEATURES + NUM_MERGE_FEATURES
+        self.net = nn.Sequential(nn.Linear(n, hidden), nn.Tanh(),
+                                 nn.Linear(hidden, hidden), nn.Tanh(),
+                                 nn.Linear(hidden, num_actions()))
+        self.critic = nn.Sequential(nn.Linear(n, hidden), nn.Tanh(), nn.Linear(hidden, 1))
+
+    def inputs(self, problem, state, latencies):
+        return torch.tensor(features(problem, state, latencies) + merge_features(problem, state),
+                            dtype=torch.float32)
+
+
 def mask_for(problem, state):
     mask = torch.zeros(num_actions(), dtype=torch.bool)
     for action in legal_actions(problem, state):
@@ -99,7 +163,7 @@ def mask_for(problem, state):
     return mask
 
 
-def run_episode(problem, counter, policy, *, sample, topk=None, allowed=None):
+def run_episode(problem, counter, policy, *, sample, topk=None, allowed=None, retries=None):
     """Build one schedule. Returns a dict with state, latency and training traces.
 
     sample=True samples moves (training). sample=False is frozen inference:
@@ -107,16 +171,23 @@ def run_episode(problem, counter, policy, *, sample, topk=None, allowed=None):
     most likely non-KEEP moves and keeps the best one only if it does not make
     the schedule slower (k calls per position at most). `allowed` restricts
     move kinds, e.g. {"keep", "fuse"} for the action-space ablation.
+    `retries` (default: policy.retries, else 0): after a rejected move, block
+    it and choose again at the same position, up to this many times.
     """
+    if retries is None:
+        retries = getattr(policy, "retries", 0)
     state = initial_state(counter.evaluator)
     policy.prepare(problem)
     result = counter.score(state.schedule)          # baseline: free
     latency = result["total_latency"]
     latencies = result["subgraph_latencies"]
     log_probs, entropies, values, rewards = [], [], [], []
+    blocked, retried = set(), 0
     while not state.done and not counter.exhausted:
         x = policy.inputs(problem, state, latencies)
         mask = mask_for(problem, state)
+        for index in blocked:
+            mask[index] = False
         if allowed is not None:
             for index in range(num_actions()):
                 if decode(index).kind not in allowed:
@@ -143,6 +214,7 @@ def run_episode(problem, counter, policy, *, sample, topk=None, allowed=None):
         action = decode(int(index))
         if action.kind == KEEP:
             state, reward = apply(problem, state, action), 0.0
+            blocked, retried = set(), 0
         else:
             nxt = apply(problem, state, action)
             scored = counter.score(nxt.schedule)
@@ -150,8 +222,14 @@ def run_episode(problem, counter, policy, *, sample, topk=None, allowed=None):
                 reward = math.log(latency / scored["total_latency"])
                 state, latency = nxt, scored["total_latency"]
                 latencies = scored["subgraph_latencies"]
+                blocked, retried = set(), 0
+            elif retried < retries and scored.get("code") != "budget_exhausted":
+                blocked.add(int(index))          # same position, choose again
+                retried += 1
+                reward = -INVALID_PENALTY
             else:
                 state, reward = apply(problem, state, Action(KEEP)), -INVALID_PENALTY
+                blocked, retried = set(), 0
         rewards.append(reward)
     return dict(state=state, latency=latency, log_probs=log_probs, entropies=entropies,
                 values=values, rewards=rewards)

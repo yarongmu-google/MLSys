@@ -1,0 +1,22 @@
+validation greedy reference: 0.7367x baseline, 4.39 calls/op
+epoch 1: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 23997, 33s
+epoch 2: validation 0.8338x baseline (greedy 0.7367x), 0.64 calls/op, train calls 39300, 60s
+epoch 3: validation 0.8338x baseline (greedy 0.7367x), 0.64 calls/op, train calls 64862, 94s
+epoch 4: validation 0.8412x baseline (greedy 0.7367x), 0.51 calls/op, train calls 86841, 125s
+epoch 5: validation 0.8338x baseline (greedy 0.7367x), 0.53 calls/op, train calls 108735, 156s
+epoch 6: validation 0.8337x baseline (greedy 0.7367x), 0.54 calls/op, train calls 129962, 187s
+epoch 7: validation 0.8675x baseline (greedy 0.7367x), 0.93 calls/op, train calls 156626, 221s
+epoch 8: validation 0.7254x baseline (greedy 0.7367x), 0.59 calls/op, train calls 190586, 260s
+epoch 9: validation 0.7423x baseline (greedy 0.7367x), 0.76 calls/op, train calls 223456, 296s
+epoch 10: validation 0.7251x baseline (greedy 0.7367x), 0.59 calls/op, train calls 252112, 330s
+epoch 11: validation 0.7216x baseline (greedy 0.7367x), 0.45 calls/op, train calls 276080, 363s
+epoch 12: validation 0.7154x baseline (greedy 0.7367x), 0.54 calls/op, train calls 298026, 392s
+epoch 13: validation 0.7206x baseline (greedy 0.7367x), 0.53 calls/op, train calls 325515, 424s
+epoch 14: validation 0.7134x baseline (greedy 0.7367x), 0.58 calls/op, train calls 353141, 458s
+epoch 15: validation 0.7145x baseline (greedy 0.7367x), 0.69 calls/op, train calls 382661, 492s
+epoch 16: validation 0.7131x baseline (greedy 0.7367x), 0.56 calls/op, train calls 411141, 525s
+epoch 17: validation 0.7157x baseline (greedy 0.7367x), 0.56 calls/op, train calls 435530, 556s
+epoch 18: validation 0.7332x baseline (greedy 0.7367x), 0.57 calls/op, train calls 460227, 586s
+epoch 19: validation 0.7128x baseline (greedy 0.7367x), 0.56 calls/op, train calls 484685, 617s
+epoch 20: validation 0.7156x baseline (greedy 0.7367x), 0.52 calls/op, train calls 508809, 646s
+best epoch 19: 0.7128x; saved build/rl/m4merge-seed1
