@@ -1,0 +1,22 @@
+validation greedy reference: 0.7367x baseline, 4.39 calls/op
+epoch 1: validation 0.8577x baseline (greedy 0.7367x), 0.81 calls/op, train calls 30274, 39s
+epoch 2: validation 0.8577x baseline (greedy 0.7367x), 0.81 calls/op, train calls 63831, 78s
+epoch 3: validation 0.8577x baseline (greedy 0.7367x), 0.81 calls/op, train calls 97486, 117s
+epoch 4: validation 0.8577x baseline (greedy 0.7367x), 0.81 calls/op, train calls 128336, 156s
+epoch 5: validation 0.8577x baseline (greedy 0.7367x), 0.81 calls/op, train calls 160568, 194s
+epoch 6: validation 0.8577x baseline (greedy 0.7367x), 0.81 calls/op, train calls 192491, 232s
+epoch 7: validation 0.8756x baseline (greedy 0.7367x), 0.59 calls/op, train calls 220677, 268s
+epoch 8: validation 0.8756x baseline (greedy 0.7367x), 0.45 calls/op, train calls 245673, 301s
+epoch 9: validation 0.8756x baseline (greedy 0.7367x), 0.45 calls/op, train calls 266243, 332s
+epoch 10: validation 0.8756x baseline (greedy 0.7367x), 0.45 calls/op, train calls 286824, 362s
+epoch 11: validation 0.8577x baseline (greedy 0.7367x), 0.81 calls/op, train calls 309923, 396s
+epoch 12: validation 0.8577x baseline (greedy 0.7367x), 0.81 calls/op, train calls 339431, 433s
+epoch 13: validation 0.8756x baseline (greedy 0.7367x), 0.45 calls/op, train calls 367193, 468s
+epoch 14: validation 0.8756x baseline (greedy 0.7367x), 0.45 calls/op, train calls 387891, 499s
+epoch 15: validation 0.8756x baseline (greedy 0.7367x), 0.59 calls/op, train calls 410096, 531s
+epoch 16: validation 0.8756x baseline (greedy 0.7367x), 0.59 calls/op, train calls 433794, 565s
+epoch 17: validation 0.8756x baseline (greedy 0.7367x), 0.59 calls/op, train calls 457715, 598s
+epoch 18: validation 0.8756x baseline (greedy 0.7367x), 0.59 calls/op, train calls 481863, 632s
+epoch 19: validation 0.8756x baseline (greedy 0.7367x), 0.59 calls/op, train calls 506282, 666s
+epoch 20: validation 0.8577x baseline (greedy 0.7367x), 0.81 calls/op, train calls 537093, 703s
+best epoch 1: 0.8577x; saved build/rl/m4go-seed2

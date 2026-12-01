@@ -1,0 +1,22 @@
+validation greedy reference: 0.7367x baseline, 4.39 calls/op
+epoch 1: validation 0.8561x baseline (greedy 0.7367x), 0.75 calls/op, train calls 26358, 37s
+epoch 2: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 53929, 74s
+epoch 3: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 81704, 110s
+epoch 4: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 109806, 146s
+epoch 5: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 138319, 183s
+epoch 6: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 167923, 219s
+epoch 7: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 195780, 256s
+epoch 8: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 223130, 291s
+epoch 9: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 250337, 327s
+epoch 10: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 276250, 360s
+epoch 11: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 303560, 397s
+epoch 12: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 330918, 434s
+epoch 13: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 358108, 469s
+epoch 14: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 385397, 504s
+epoch 15: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 412683, 539s
+epoch 16: validation 0.8561x baseline (greedy 0.7367x), 0.75 calls/op, train calls 440681, 576s
+epoch 17: validation 0.8561x baseline (greedy 0.7367x), 0.75 calls/op, train calls 471946, 613s
+epoch 18: validation 0.8561x baseline (greedy 0.7367x), 0.75 calls/op, train calls 500568, 650s
+epoch 19: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 528736, 686s
+epoch 20: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 558928, 722s
+best epoch 2: 0.8384x; saved build/rl/m4go-seed0

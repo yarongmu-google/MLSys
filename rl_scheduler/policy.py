@@ -82,6 +82,12 @@ class Policy(nn.Module):
     def forward(self, x):
         return self.net(x)
 
+    def prepare(self, problem):
+        """Per-graph setup before an episode (nothing for the local MLP)."""
+
+    def inputs(self, problem, state, latencies):
+        return torch.tensor(features(problem, state, latencies), dtype=torch.float32)
+
     def value(self, x):
         return self.critic(x).squeeze(-1)
 
@@ -103,12 +109,13 @@ def run_episode(problem, counter, policy, *, sample, topk=None, allowed=None):
     move kinds, e.g. {"keep", "fuse"} for the action-space ablation.
     """
     state = initial_state(counter.evaluator)
+    policy.prepare(problem)
     result = counter.score(state.schedule)          # baseline: free
     latency = result["total_latency"]
     latencies = result["subgraph_latencies"]
     log_probs, entropies, values, rewards = [], [], [], []
     while not state.done and not counter.exhausted:
-        x = torch.tensor(features(problem, state, latencies), dtype=torch.float32)
+        x = policy.inputs(problem, state, latencies)
         mask = mask_for(problem, state)
         if allowed is not None:
             for index in range(num_actions()):

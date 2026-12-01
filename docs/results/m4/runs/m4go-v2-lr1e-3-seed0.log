@@ -1,0 +1,22 @@
+validation greedy reference: 0.7367x baseline, 4.39 calls/op
+epoch 1: validation 0.8338x baseline (greedy 0.7367x), 0.64 calls/op, train calls 22490, 34s
+epoch 2: validation 0.7282x baseline (greedy 0.7367x), 0.66 calls/op, train calls 48333, 70s
+epoch 3: validation 0.7264x baseline (greedy 0.7367x), 0.66 calls/op, train calls 75458, 106s
+epoch 4: validation 0.8365x baseline (greedy 0.7367x), 0.66 calls/op, train calls 103705, 142s
+epoch 5: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 132011, 178s
+epoch 6: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 160389, 213s
+epoch 7: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 187297, 248s
+epoch 8: validation 0.7218x baseline (greedy 0.7367x), 0.66 calls/op, train calls 213989, 281s
+epoch 9: validation 0.7204x baseline (greedy 0.7367x), 0.66 calls/op, train calls 240302, 316s
+epoch 10: validation 0.7202x baseline (greedy 0.7367x), 0.66 calls/op, train calls 266335, 350s
+epoch 11: validation 0.7202x baseline (greedy 0.7367x), 0.66 calls/op, train calls 293016, 385s
+epoch 12: validation 0.7268x baseline (greedy 0.7367x), 0.66 calls/op, train calls 320702, 420s
+epoch 13: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 348218, 455s
+epoch 14: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 376116, 492s
+epoch 15: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 403623, 530s
+epoch 16: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 431545, 567s
+epoch 17: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 459361, 604s
+epoch 18: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 486512, 640s
+epoch 19: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 513949, 675s
+epoch 20: validation 0.8384x baseline (greedy 0.7367x), 0.66 calls/op, train calls 541674, 712s
+best epoch 10: 0.7202x; saved build/rl/m4go-v2-lr1e-3-seed0

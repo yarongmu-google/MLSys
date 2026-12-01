@@ -112,8 +112,42 @@ The per-graph peak is measured with `tracemalloc` (schedule copies, features, co
 
 Logs are in `runs/*.log`.
 
+## 7. M4-GO: adding a GO-style graph encoder (2026-12-01)
+
+Ideas from "Transferable Graph Optimizers for ML Compilers" (Zhou et al., NeurIPS 2020; `docs/`). Every op gets an embedding from **2 GraphSAGE layers** (own features + mean of predecessors + mean of successors, residual) followed by **1 Transformer encoder layer** over all ops in topological order (64-d, 4 heads). The encoder runs once per graph. Each decision reads layer-normed [current-group embedding, next-group embedding, graph mean] plus M4's 21 local features → MLP 213→128→64→11. Everything else is the same as M4: moves, counter, cap, REINFORCE + critic trainer, no penalty for rejected moves, 20 epochs. So the only change is graph context. Not adopted from GO: PPO, and deciding all nodes at once with iterative refinement. Code: `rl_scheduler/go_policy.py`, `--model go`.
+
+| | M4 (local MLP) | M4-GO |
+|---|---|---|
+| Actor parameters | 6,283 | 95,691 (109,452 with critic) |
+| Checkpoint | 34 KB | 438 KB |
+| Training (per seed) | 520–604k calls, 10–14 min | 541–562k calls, ~12 min |
+| Settings | lr 3e-3 | lr 3e-4, grad-norm clip 1.0 |
+
+**v1 (lr 3e-3, no layer-norm, no clipping) failed:** all 3 seeds collapsed to one fixed move ("fuse with tile (1,1,¼)", else "retile (1,1,¼)"). The node embeddings were almost identical across ops (std across nodes 0.06 vs magnitude 0.74). v2 adds layer-norm on the graph context, gradient clipping and lr 3e-4. With lr 1e-3, v2 fell back to the fixed-move mode for 8 of 20 epochs (logs in `runs/`).
+
+| Split | Metric | M4 seeds 0/1/2 | M4-GO seeds 0/1/2 | Greedy |
+|---|---|---|---|---|
+| Validation (picked checkpoint) | latency | 0.723 / 0.723 / 0.715x | 0.722 / 0.716 / 0.721x | 0.737x |
+| | calls/op | 0.52 / 0.63 / 0.72 | 0.61 / 0.66 / 0.59 | 4.39 |
+| Transfer (run once) | latency | 0.776 / 0.778 / 0.780x | 0.778 / 0.798 / 0.777x | 0.756x |
+| | worst graph | 1.12 / 1.16 / 1.16 | 1.16 / 1.21 / 1.04 | |
+| Official 19 (run once) | latency | 0.875 / 0.874 / 0.869x | 0.869 / 0.870 / 0.872x | 0.828x |
+| Transfer ablation | fuse-only | 0.815 / 0.815 / 0.835x | 0.815 / 0.835 / 0.799x | |
+| | tile-only | 0.950 / 0.953 / 0.953x | 0.952 / 0.962 / 0.950x | |
+
+The official graphs M4 missed (latency vs baseline, seeds 0/1/2):
+
+| Benchmark | Greedy | M4 | M4-GO |
+|---|---|---|---|
+| 4 | 0.818 | 1.000 / 1.000 / 0.879 | 1.000 / 0.879 / 1.000 |
+| 6 | 0.694 | 1.000 / 0.972 / 0.778 | 0.917 / 0.833 / 0.972 |
+| 14 | 0.855 | 1.062 / 1.062 / 1.062 | 1.062 / 1.092 / 1.062 |
+| 23 | 0.939 | 1.069 / 1.069 / 1.069 | 1.069 / 1.084 / 1.069 |
+
+**Conclusion:** at this scale, the GO-style encoder does **not** improve on the local-feature M4. It ties on validation and on the official graphs, is equal or slightly worse on transfer (one seed 0.798x), and costs 15× more parameters. Benchmark 6 improves for some seeds but not consistently. Benchmarks 14 and 23 fail the same way for both models: the frozen policy accepts a move that makes the schedule slower. That points to the inference rule (e.g. `topk=1`, keep a move only if it doesn't hurt) rather than to missing graph context. Raw results: `transfer_results_m4go.json`, `official_results_m4go.json`; runs in `runs/m4go-*`.
+
 ## Limitations / open items
 
 - Frozen argmax can end slower than the baseline on a few graphs (transfer 1–3/100, official 2/19). The `topk=1` inference option (keep a move only if it doesn't hurt) prevents this at about the same call count. It was not run on transfer or official, to keep those runs single-shot. If adopted, it must be chosen on validation and stated in the report.
-- The policy only sees the current and next group, so it misses moves that need wider context (e.g. benchmarks 4 and 6).
+- The policy only sees the current and next group. Adding whole-graph context (M4-GO, section 7) did not help at this scale.
 - Greedy here is our one-pass reference (`rl_scheduler/train.py: greedy_reference`), not Binh's tuned M2 (#15). The final table should use M2 at the same cap.

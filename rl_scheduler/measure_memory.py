@@ -21,8 +21,8 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from rl_scheduler.policy import Policy, run_episode  # noqa: E402
-from rl_scheduler.train import TRAIN_BENCHMARKS, Evaluators, load_split  # noqa: E402
+from rl_scheduler.policy import run_episode  # noqa: E402
+from rl_scheduler.train import TRAIN_BENCHMARKS, Evaluators, load_policy, load_split  # noqa: E402
 from scheduling import CountedEvaluator, default_cap  # noqa: E402
 
 
@@ -37,10 +37,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     torch.set_num_threads(1)
     checkpoint = ROOT / "build/rl" / args.run / "checkpoint.pt"
-    policy = Policy()
-    policy.load_state_dict(torch.load(checkpoint))
-    policy.eval()
-    actor_bytes = sum(p.numel() * p.element_size() for p in policy.net.parameters())
+    policy = load_policy(ROOT / "build/rl" / args.run)
+    actor_bytes = sum(p.numel() * p.element_size() for n, p in policy.named_parameters() if not n.startswith("critic"))
     graphs = load_split("transfer") + [
         (f"benchmark/{b}", json.loads((ROOT / f"benchmarks/mlsys-2026-{b}.json").read_text()))
         for b in range(1, 25) if b not in TRAIN_BENCHMARKS]
@@ -60,7 +58,7 @@ def main(argv=None):
     rss_after = max_rss_mb()
     peaks = sorted(r["peak_kb"] for r in rows)
     largest = max(rows, key=lambda r: r["ops"])
-    result = dict(run=args.run, actor_params=sum(p.numel() for p in policy.net.parameters()),
+    result = dict(run=args.run, actor_params=sum(p.numel() for n, p in policy.named_parameters() if not n.startswith("critic")),
                   actor_kb=actor_bytes / 1024, checkpoint_kb=checkpoint.stat().st_size / 1024,
                   graphs=len(rows), peak_kb_median=peaks[len(peaks) // 2], peak_kb_max=peaks[-1],
                   peak_kb_largest_graph=dict(graph=largest["graph"], ops=largest["ops"], kb=largest["peak_kb"]),

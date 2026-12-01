@@ -28,6 +28,22 @@ from rl_scheduler.policy import NUM_FEATURES, Policy, run_episode  # noqa: E402
 TRAIN_BENCHMARKS = (1, 5, 9, 13, 17)
 
 
+def make_policy(model="mlp", hidden=64):
+    if model == "go":
+        from rl_scheduler.go_policy import GOPolicy
+        return GOPolicy(hidden)
+    return Policy(hidden)
+
+
+def load_policy(run_dir):
+    """Load a trained checkpoint with the architecture recorded in its config."""
+    config = json.loads((Path(run_dir) / "config.json").read_text())
+    policy = make_policy(config.get("model", "mlp"), config.get("hidden", 64))
+    policy.load_state_dict(torch.load(Path(run_dir) / "checkpoint.pt"))
+    policy.eval()
+    return policy
+
+
 def load_split(split, synthetic=ROOT / "build/synthetic"):
     manifest = json.loads((synthetic / "manifest.json").read_text())
     return [(f"{split}/{row['path'].split('/')[-1]}",
@@ -99,14 +115,17 @@ def main(argv=None):
     parser.add_argument("--lr", type=float, default=3e-3)
     parser.add_argument("--entropy", type=float, default=0.01)
     parser.add_argument("--hidden", type=int, default=64)
+    parser.add_argument("--model", choices=("mlp", "go"), default="mlp",
+                        help="mlp = M4 local features; go = M4-GO graph encoder")
     parser.add_argument("--critic", type=float, default=0.5, help="value-loss weight (0 = batch-normalized returns)")
     parser.add_argument("--topk", type=int, default=None,
                         help="validation inference: score the k most likely moves (None = argmax)")
+    parser.add_argument("--clip", type=float, default=None, help="max gradient norm (None = no clipping)")
     parser.add_argument("--invalid-penalty", type=float, default=0.0)
     parser.add_argument("--name", default=None)
     parser.add_argument("--limit", type=int, default=None, help="smoke test: use only N graphs per split")
     args = parser.parse_args(argv)
-    name = args.name or f"m4-seed{args.seed}"
+    name = args.name or f"m4-{args.model}-seed{args.seed}"
     out = ROOT / "build/rl" / name
     out.mkdir(parents=True, exist_ok=True)
 
@@ -119,7 +138,7 @@ def main(argv=None):
     if args.limit:
         train, validation = train[-args.limit:], validation[:args.limit]
     evaluators = Evaluators()
-    policy = Policy(args.hidden)
+    policy = make_policy(args.model, args.hidden)
     optimizer = torch.optim.Adam(policy.parameters(), lr=args.lr)
     config = dict(vars(args), name=name, num_features=NUM_FEATURES, tile_scales=TILE_SCALES,
                   train_graphs=len(train), train_benchmarks=TRAIN_BENCHMARKS,
@@ -168,6 +187,8 @@ def main(argv=None):
                     + args.critic * critic_loss)
             optimizer.zero_grad()
             loss.backward()
+            if args.clip:
+                torch.nn.utils.clip_grad_norm_(policy.parameters(), args.clip)
             optimizer.step()
         train_seconds += time.perf_counter() - start
 

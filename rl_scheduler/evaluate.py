@@ -19,8 +19,7 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from rl_scheduler.policy import Policy  # noqa: E402
-from rl_scheduler.train import (TRAIN_BENCHMARKS, Evaluators, evaluate_policy, geomean,  # noqa: E402
+from rl_scheduler.train import (TRAIN_BENCHMARKS, Evaluators, load_policy, evaluate_policy, geomean,  # noqa: E402
                                 greedy_reference, load_split)
 
 VARIANTS = {"full": None, "fuse_only": {"keep", "fuse"}, "tile_only": {"keep", "retile"}}
@@ -58,9 +57,7 @@ def main(argv=None):
     print(f"{'greedy':<28} {results['greedy']['summary']['ratio']:.4f}x  "
           f"{results['greedy']['summary']['calls_per_op']:.2f} calls/op")
     for run in args.runs:
-        policy = Policy()
-        policy.load_state_dict(torch.load(ROOT / "build/rl" / run / "checkpoint.pt"))
-        policy.eval()
+        policy = load_policy(ROOT / "build/rl" / run)
         results["runs"][run] = {}
         for variant, allowed in VARIANTS.items():
             rows = evaluate_policy(policy, graphs, evaluators, allowed=allowed)

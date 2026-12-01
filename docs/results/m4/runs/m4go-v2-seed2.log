@@ -1,0 +1,22 @@
+validation greedy reference: 0.7367x baseline, 4.39 calls/op
+epoch 1: validation 0.8338x baseline (greedy 0.7367x), 0.64 calls/op, train calls 27946, 40s
+epoch 2: validation 0.8338x baseline (greedy 0.7367x), 0.64 calls/op, train calls 55760, 81s
+epoch 3: validation 0.8338x baseline (greedy 0.7367x), 0.64 calls/op, train calls 83932, 120s
+epoch 4: validation 0.8322x baseline (greedy 0.7367x), 0.65 calls/op, train calls 112760, 160s
+epoch 5: validation 0.7419x baseline (greedy 0.7367x), 0.80 calls/op, train calls 142479, 198s
+epoch 6: validation 0.7241x baseline (greedy 0.7367x), 0.81 calls/op, train calls 171941, 236s
+epoch 7: validation 0.7244x baseline (greedy 0.7367x), 0.81 calls/op, train calls 201503, 275s
+epoch 8: validation 0.7262x baseline (greedy 0.7367x), 0.66 calls/op, train calls 230915, 310s
+epoch 9: validation 0.7264x baseline (greedy 0.7367x), 0.66 calls/op, train calls 260043, 345s
+epoch 10: validation 0.7235x baseline (greedy 0.7367x), 0.60 calls/op, train calls 288371, 381s
+epoch 11: validation 0.7207x baseline (greedy 0.7367x), 0.60 calls/op, train calls 315908, 417s
+epoch 12: validation 0.7216x baseline (greedy 0.7367x), 0.60 calls/op, train calls 343235, 454s
+epoch 13: validation 0.7274x baseline (greedy 0.7367x), 0.56 calls/op, train calls 368998, 488s
+epoch 14: validation 0.7206x baseline (greedy 0.7367x), 0.59 calls/op, train calls 395510, 524s
+epoch 15: validation 0.7206x baseline (greedy 0.7367x), 0.59 calls/op, train calls 422570, 559s
+epoch 16: validation 0.7236x baseline (greedy 0.7367x), 0.80 calls/op, train calls 451319, 596s
+epoch 17: validation 0.7212x baseline (greedy 0.7367x), 0.60 calls/op, train calls 480016, 633s
+epoch 18: validation 0.7220x baseline (greedy 0.7367x), 0.60 calls/op, train calls 507916, 669s
+epoch 19: validation 0.7263x baseline (greedy 0.7367x), 0.59 calls/op, train calls 534948, 705s
+epoch 20: validation 0.7239x baseline (greedy 0.7367x), 0.60 calls/op, train calls 561847, 740s
+best epoch 14: 0.7206x; saved build/rl/m4go-v2-seed2
