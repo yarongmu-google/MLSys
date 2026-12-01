@@ -1,0 +1,45 @@
+validation/00000.json 4 631 opt 0.875 greedy 0.875 rl 0.875 0.1s
+validation/00001.json 5 3791 opt 0.625 greedy 0.625 rl 0.625 0.4s
+validation/00002.json 5 753 opt 0.576 greedy 0.576 rl 0.636 0.1s
+validation/00007.json 5 3162 opt 0.836 greedy 0.836 rl 0.836 0.4s
+validation/00024.json 4 157 opt 0.608 greedy 0.608 rl 0.608 0.0s
+validation/00025.json 6 9487 opt 0.850 greedy 0.850 rl 0.850 1.3s
+validation/00026.json 5 753 opt 0.568 greedy 0.576 rl 0.628 0.1s
+validation/00027.json 7 42251 opt 0.878 greedy 0.878 rl 0.878 6.6s
+validation/00031.json 6 11374 opt 0.662 greedy 0.662 rl 0.770 1.5s
+validation/00048.json 4 631 opt 0.895 greedy 0.895 rl 0.895 0.1s
+validation/00049.json 6 9757 opt 0.554 greedy 0.554 rl 0.865 1.3s
+validation/00050.json 5 3491 opt 0.714 greedy 0.714 rl 0.714 0.5s
+validation/00072.json 4 157 opt 0.456 greedy 0.456 rl 0.456 0.0s
+validation/00073.json 5 3791 opt 0.548 greedy 0.548 rl 0.762 0.4s
+validation/00074.json 5 753 opt 0.359 greedy 0.486 rl 0.397 0.1s
+validation/00075.json 7 42251 opt 0.876 greedy 0.876 rl 0.876 6.7s
+validation/00079.json 6 11374 opt 0.634 greedy 0.634 rl 0.634 1.5s
+validation/00096.json 4 591 opt 0.647 greedy 0.647 rl 0.647 0.1s
+validation/00097.json 6 11374 opt 0.748 greedy 0.748 rl 0.761 1.5s
+validation/00098.json 5 3471 opt 0.684 greedy 0.684 rl 0.684 0.4s
+validation/00099.json 4 631 opt 0.792 greedy 0.792 rl 0.792 0.1s
+transfer/00000.json too big 300001
+transfer/00001.json 6 3823 opt 0.400 greedy 0.400 rl 0.400 0.5s
+transfer/00012.json too big 300001
+transfer/00013.json 4 238 opt 0.500 greedy 0.500 rl 0.500 0.0s
+transfer/00024.json too big 300001
+transfer/00025.json 5 373 opt 0.583 greedy 0.583 rl 1.000 0.1s
+transfer/00036.json too big 300001
+transfer/00037.json 6 3184 opt 0.256 greedy 0.256 rl 0.256 0.5s
+transfer/00048.json 8 54101 opt 0.656 greedy 0.676 rl 0.696 11.6s
+transfer/00049.json 5 127 opt 0.583 greedy 0.583 rl 1.000 0.0s
+transfer/00060.json 8 42069 opt 0.563 greedy 0.563 rl 0.564 8.8s
+transfer/00061.json 6 3079 opt 0.429 greedy 0.429 rl 0.429 0.4s
+transfer/00072.json too big 300001
+transfer/00073.json 6 1168 opt 0.791 greedy 0.791 rl 0.872 0.2s
+transfer/00084.json too big 300001
+transfer/00085.json 5 1027 opt 0.167 greedy 0.167 rl 0.167 0.1s
+transfer/00096.json too big 300001
+transfer/00097.json 4 87 opt 0.417 greedy 0.417 rl 1.000 0.0s
+benchmark/2 5 556 opt 0.701 greedy 0.722 rl 0.722 0.1s
+benchmark/3 4 177 opt 0.636 greedy 0.636 rl 0.636 0.0s
+benchmark/4 5 2900 opt 0.818 greedy 0.818 rl 0.879 0.4s
+graphs 35 geomean opt 0.5932 greedy 0.5995 rl 0.6547
+greedy optimal on 31 rl optimal on 20
+worst gap greedy 1.3511513157894737 rl 2.3953216374269006

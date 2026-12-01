@@ -226,6 +226,22 @@ An extra PPO run with lr 1e-3 (seed 0) reached 0.720x, which is no better.
 
 **Note on GO:** M4-GO (section 7) and this section borrow GO's encoder and its trainer *separately*, inside our step-by-step decision loop. Neither is a faithful reproduction of GO, which decides for all ops at once and refines over a few rounds. Describe them in the report as "GO-inspired".
 
+## 11. How far from optimal? (2026-12-01)
+
+`scripts/optimality_gap.py` runs an exhaustive search over *every* schedule our shared moves can reach (KEEP / RETILE / FUSE, 5-tile catalog, fixed rules). It covers all validation, transfer and unseen-official graphs with ≤ 8 ops: 35 graphs, 87–54k reachable schedules each. 7 more small graphs exceeded 300k states and were skipped. Each graph is compared with one greedy pass and the recommended RL policy (M4-merge seed 0, safety rule). Raw output: `optimality_gap.txt`.
+
+| Graphs (≤ 8 ops) | n | Optimum | Greedy (1 pass) | M4-merge + safe |
+|---|---|---|---|---|
+| Validation | 21 | 0.668x | 0.678x | 0.709x |
+| Transfer | 11 | 0.450x | 0.451x | 0.545x |
+| Official (2, 3, 4) | 3 | 0.714x | 0.722x | 0.739x |
+| Exactly optimal on | | | **31 / 35** | 20 / 35 |
+
+- **Greedy is near-optimal on small graphs.** It finds the exact optimum on 31 of 35, and its worst gap is 1.35x (validation/00074: 0.486x vs 0.359x).
+- **RL is further from optimal on small graphs** than its overall results suggest. It finds the optimum on 20 of 35. On three tiny transfer graphs (4–5 ops) it stays at 1.000x while the optimum is 0.42–0.58x: it doesn't take a fusion that greedy finds immediately. Small graphs are a weak spot of the learned policy.
+- **Larger graphs can't be searched exhaustively** (the number of schedules grows exponentially), so for them we only know the ordering greedy < RL, not the gap to optimal.
+- **"Optimal" here means optimal within our search space.** The fixed rules exclude retention (keeping tensors in fast memory between groups), snake traversal, non-adjacent grouping and tiles outside the catalog. Section 2 of the walkthrough showed the 5-tile catalog loses ≤ 2% vs 27 tiles. The effect of retention is unmeasured and could be larger (Welder, OSDI 2023, reports large gains from choosing where intermediates live).
+
 ## Limitations / open items
 
 - Frozen argmax can end slower than the baseline on a few graphs. The `--safe` rule (section 9) removes this, but it was added after seeing the first held-out results, which must be stated in the report.
