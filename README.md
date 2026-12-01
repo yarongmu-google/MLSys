@@ -20,15 +20,17 @@ The generator writes 800 training, 100 validation, 100 test, 100 transfer and
 100 hardware graphs by default (seed 4930). Test graphs come from the training
 families; transfer graphs from families that never appear in training; hardware
 graphs from the training families under tighter memory than any training graph.
-The official competition benchmarks in [benchmarks/](benchmarks/) are never
-generated or trained on. See
+Of the official benchmarks in [benchmarks/](benchmarks/), the 5 released during
+the contest (1, 5, 9, 13, 17) may be used for training and tuning; the 19
+withheld ones are the final test. See
 [docs/synthetic-generator.md](docs/synthetic-generator.md) for the design.
 
 ## Experiments
 
 After generating the dataset, one command runs every method in
-[experiments/main.json](experiments/main.json) on the `test`, `transfer` and
-`hardware` splits and regenerates the tables:
+[experiments/main.json](experiments/main.json) on the `official` split (the 19
+withheld benchmarks) and the synthetic `test`, `transfer` and `hardware` splits,
+and regenerates the tables:
 
 ```sh
 uv run python -m experiments

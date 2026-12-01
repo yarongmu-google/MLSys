@@ -1,6 +1,6 @@
 {
   "dataset": "build/synthetic",
-  "splits": ["test", "transfer", "hardware"],
+  "splits": ["official", "test", "transfer", "hardware"],
   "calls_per_op": 20,
   "reference": "M0 default",
   "methods": [

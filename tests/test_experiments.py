@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from experiments.methods import METHODS, default
-from experiments.run import load_config, run
+from experiments.run import WITHHELD_BENCHMARKS, load_config, run
 from experiments.tables import render
 from generator import write_dataset
 
@@ -26,7 +26,7 @@ def broken(problem, cap, seed):
 
 class ExperimentTests(unittest.TestCase):
     def config(self, root, **overrides):
-        config = dict(dataset=str(root / "dataset"), splits=["test", "transfer", "hardware"], calls_per_op=20,
+        config = dict(dataset=str(root / "dataset"), splits=["official", "test", "transfer", "hardware"], calls_per_op=20,
                       reference="M0", methods=[dict(name="M0", method="default", seeds=[0]),
                                                dict(name="halved", method="halved", seeds=[0, 1]),
                                                dict(name="broken", method="broken", seeds=[0])])
@@ -41,7 +41,7 @@ class ExperimentTests(unittest.TestCase):
             write_dataset(root / "dataset", 3, COUNTS)
             config = self.config(root)
             rows = run(config, root / "results")
-            self.assertEqual(len(rows), 12 * 4)
+            self.assertEqual(len(rows), (19 + 12) * 4)
             with (root / "results" / "results.jsonl").open("a") as stream:
                 stream.write('{"split": "te')
             self.assertEqual(run(config, root / "results"), rows)
@@ -49,7 +49,10 @@ class ExperimentTests(unittest.TestCase):
                              [row for row in rows if row["method"] == "M0"])
             self.assertTrue(all(row["valid"] for row in rows if row["method"] != "broken"))
             self.assertFalse(any(row["valid"] for row in rows if row["method"] == "broken"))
-            self.assertTrue(all(row["held_out_hardware"] == (row["split"] == "hardware") for row in rows))
+            synthetic = [row for row in rows if row["split"] != "official"]
+            self.assertTrue(all(row["held_out_hardware"] == (row["split"] == "hardware") for row in synthetic))
+            self.assertEqual({row["path"] for row in rows if row["split"] == "official"},
+                             {f"benchmarks/mlsys-2026-{n}.json" for n in WITHHELD_BENCHMARKS})
             tables = render(rows, config)
             self.assertIn("| M0 | test | 4 | 1 | 100% | 1.000 |", tables)
             self.assertIn("| broken | test | 4 | 1 | 0% | — |", tables)
