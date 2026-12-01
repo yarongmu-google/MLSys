@@ -5,7 +5,8 @@ import unittest
 from unittest.mock import patch
 
 from experiments.methods import METHODS, default
-from experiments.run import WITHHELD_BENCHMARKS, load_config, run
+from experiments.run import load_config, run
+from experiments.splits import RELEASED_BENCHMARKS, WITHHELD_BENCHMARKS, problems
 from experiments.tables import render
 from generator import write_dataset
 
@@ -53,6 +54,8 @@ class ExperimentTests(unittest.TestCase):
             self.assertTrue(all(row["held_out_hardware"] == (row["split"] == "hardware") for row in synthetic))
             self.assertEqual({row["path"] for row in rows if row["split"] == "official"},
                              {f"benchmarks/mlsys-2026-{n}.json" for n in WITHHELD_BENCHMARKS})
+            self.assertEqual([path for path, _, _ in problems(root / "dataset", "released")],
+                             [f"benchmarks/mlsys-2026-{n}.json" for n in RELEASED_BENCHMARKS])
             tables = render(rows, config)
             self.assertIn("| M0 | test | 4 | 1 | 100% | 1.000 |", tables)
             self.assertIn("| broken | test | 4 | 1 | 0% | — |", tables)
@@ -60,7 +63,7 @@ class ExperimentTests(unittest.TestCase):
 
     def test_training_and_tuning_splits_are_rejected(self):
         with TemporaryDirectory() as temporary:
-            for split in ("train", "validation"):
+            for split in ("train", "validation", "released"):
                 with self.assertRaisesRegex(ValueError, split):
                     self.config(Path(temporary), splits=["test", split])
 

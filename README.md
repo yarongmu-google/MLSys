@@ -43,6 +43,12 @@ so delete `build/results/` after changing the config. The config names the
 reference method for latency ratios, the cap (`calls_per_op` × graph ops) and
 each method's seeds and settings. Training or tuning splits are rejected.
 
+Training follows the contest split. `experiments.splits.problems(dataset, split)`
+yields `(path, family, problem)` for any split. Train on `train` plus `released`
+(benchmarks 1, 5, 9, 13 and 17), and choose hyperparameters and checkpoints on
+`validation` plus `released`. The 19 withheld benchmarks (`official`) are
+test-only. The runner rejects `train`, `validation` and `released`.
+
 A method is a function in `experiments/methods.py`, registered in `METHODS`:
 `method(problem, cap, seed, **settings)` returns `{"schedule": ..., "calls": ...}`,
 where `calls` is the number of evaluator calls it made. The runner times it and

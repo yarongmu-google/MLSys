@@ -3,16 +3,13 @@ import time
 from pathlib import Path
 
 from evaluator import Evaluator, MODEL_ID
-from generator.dataset import ROOT, TRAINING_FAMILIES
+from generator.dataset import TRAINING_FAMILIES
 from generator.hardware import PRESSURE_LIMIT, memory_pressure
 
 from .methods import METHODS
+from .splits import OFFICIAL, TRAINING_SPLITS, problems
 
 SIZE_BUCKETS = ((20, "small"), (63, "medium"), (float("inf"), "large"))
-TRAINING_SPLITS = ("train", "validation")
-OFFICIAL = "official"
-RELEASED_BENCHMARKS = (1, 5, 9, 13, 17)
-WITHHELD_BENCHMARKS = tuple(n for n in range(1, 25) if n not in RELEASED_BENCHMARKS)
 
 
 def load_config(path):
@@ -42,16 +39,6 @@ def _read(results):
     return [json.loads(line) for line in text.splitlines()]
 
 
-def _entries(dataset, manifest, split):
-    if split == OFFICIAL:
-        for number in WITHHELD_BENCHMARKS:
-            path = f"benchmarks/mlsys-2026-{number}.json"
-            yield path, OFFICIAL, json.loads((ROOT / path).read_text())
-    else:
-        for entry in manifest["splits"][split]:
-            yield entry["path"], entry["family"], json.loads((dataset / entry["path"]).read_text())
-
-
 def _run_one(problem, method, seed, cap):
     started = time.perf_counter()
     result = METHODS[method["method"]](problem, cap, seed, **method.get("settings", {}))
@@ -70,7 +57,7 @@ def run(config, output):
     done = {_key(row) for row in _read(results)}
     with results.open("a") as stream:
         for split in config["splits"]:
-            for path, family, problem in _entries(dataset, manifest, split):
+            for path, family, problem in problems(dataset, split):
                 operations = len(problem["op_types"])
                 pressure = memory_pressure(problem)
                 cap = config["calls_per_op"] * operations
