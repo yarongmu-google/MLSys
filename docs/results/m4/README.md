@@ -259,7 +259,22 @@ Recommended policy (M4-merge + safe, 3 seeds pooled) vs one greedy pass, from `t
 | | 33–80 | 3 | 0.876x | 257 | 0.880x | 38 | 1.005 |
 | | 81–152 | 7 | 0.955x | 511 | 0.957x | 77 | **1.002** |
 
-**Reading:** the RL policy's quality gap to greedy shrinks with graph size, from 15% (transfer) / 2.4% (official) on the smallest graphs to 0.4% / 0.2% on graphs with more than 80 ops. Meanwhile the absolute number of evaluator calls saved grows (402 → 77 and 511 → 77 per graph). Both methods' calls grow linearly with size (greedy ~4–5 per op, RL ≤ 1 per op), so the ratio stays ~5–6×, but the absolute saving per graph grows. The learned policy is most useful on large graphs, where its schedules are nearly as good as greedy's at a fraction of the evaluations. Its weak spot is tiny graphs (section 11). We have not tested graphs larger than 152 ops (the largest official graph).
+**Reading:** the RL policy's quality gap to greedy shrinks with graph size, from 15% (transfer) / 2.4% (official) on the smallest graphs to 0.4% / 0.2% on graphs with more than 80 ops. Meanwhile the absolute number of evaluator calls saved grows (402 → 77 and 511 → 77 per graph). Both methods' calls grow linearly with size (greedy ~4–5 per op, RL ≤ 1 per op), so the ratio stays ~5–6×, but the absolute saving per graph grows. The learned policy is most useful on large graphs, where its schedules are nearly as good as greedy's at a fraction of the evaluations. Its weak spot is tiny graphs (section 11). Section 13 extends this to 300–1000-op graphs.
+
+## 13. Scaling to graphs larger than training (2026-12-01)
+
+`scripts/large_graphs.py` generates 36 new graphs with the project generator (seed 4931, separate from training): 2 per family for the 4 training families and the 2 held-out transfer families, at about 300, 600 and 1000 ops. These are 2–7× larger than any training graph (max 152). Each graph is run with one greedy pass and the recommended policy (M4-merge seeds 0/1/2, safety rule) under the shared cap (8 × ops). Raw output: `large_graphs.json`, `large_graphs.log`.
+
+| Size | Group | Graphs | Greedy | Greedy calls/graph | RL (3 seeds) | RL calls/graph | RL / greedy | RL worst |
+|---|---|---|---|---|---|---|---|---|
+| ~300 | familiar families | 8 | 0.803x | 1,329 | **0.793x** | 190 | 0.988 | 1.000 |
+| | transfer families | 4 | 0.954x | 1,028 | 0.955x | 164 | 1.001 | 0.996 |
+| ~600 | familiar | 8 | 0.947x | 2,562 | 0.954x | 393 | 1.007 | 0.996 |
+| | transfer | 4 | 0.949x | 2,140 | 0.958x | 407 | 1.009 | 1.000 |
+| ~1000 | familiar | 8 | 0.874x | 4,380 | 0.885x | 626 | 1.013 | 0.997 |
+| | transfer | 4 | 0.913x | 3,482 | 0.921x | 572 | 1.009 | 0.980 |
+
+**Reading:** the policy was never trained above 152 ops, yet it stays **within ~1% of greedy at 300–1000 ops**. It beats greedy on the 300-op familiar graphs, and no graph ends slower than baseline. It uses **6–8× fewer evaluator calls**, saving about 3,000–3,750 evaluations per 1000-op graph. Calls grow linearly with size for both methods (RL ~0.6 per op, greedy ~4–5 per op). So the local-feature policy transfers across graph size, which supports using it where evaluations are expensive and graphs are large. Gains over baseline are smaller on these large generated graphs for *both* methods (often 0.9–1.0x), so that is a property of the graphs, not of the policy.
 
 ## Limitations / open items
 

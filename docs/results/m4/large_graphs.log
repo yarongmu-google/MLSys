@@ -1,0 +1,43 @@
+residual_mlp     300 ops  greedy 0.777 (1535 calls)  RL 0.785 (262 calls)
+residual_mlp     300 ops  greedy 0.808 (1535 calls)  RL 0.822 (262 calls)
+gated_mlp        300 ops  greedy 0.992 (1350 calls)  RL 0.995 (198 calls)
+gated_mlp        300 ops  greedy 0.916 (1250 calls)  RL 0.922 (216 calls)
+fanout           299 ops  greedy 0.945 (1273 calls)  RL 0.945 (190 calls)
+fanout           299 ops  greedy 0.329 (1699 calls)  RL 0.285 (164 calls)
+mixed            300 ops  greedy 0.978 (1003 calls)  RL 0.986 (114 calls)
+mixed            303 ops  greedy 0.997 (990 calls)  RL 0.997 (114 calls)
+attention        300 ops  greedy 0.930 (1330 calls)  RL 0.930 (193 calls)
+attention        300 ops  greedy 0.919 (1302 calls)  RL 0.919 (183 calls)
+pointwise_dag    300 ops  greedy 0.980 (738 calls)  RL 0.982 (136 calls)
+pointwise_dag    300 ops  greedy 0.989 (743 calls)  RL 0.991 (143 calls)
+residual_mlp     600 ops  greedy 0.945 (3075 calls)  RL 0.959 (554 calls)
+residual_mlp     600 ops  greedy 0.901 (2700 calls)  RL 0.915 (400 calls)
+gated_mlp        600 ops  greedy 0.949 (2500 calls)  RL 0.951 (400 calls)
+gated_mlp        600 ops  greedy 0.976 (2760 calls)  RL 0.978 (440 calls)
+fanout           599 ops  greedy 0.898 (2643 calls)  RL 0.906 (449 calls)
+fanout           599 ops  greedy 0.938 (2623 calls)  RL 0.938 (391 calls)
+mixed            624 ops  greedy 0.985 (2152 calls)  RL 0.992 (278 calls)
+mixed            617 ops  greedy 0.988 (2045 calls)  RL 0.992 (234 calls)
+attention        600 ops  greedy 0.919 (2652 calls)  RL 0.919 (383 calls)
+attention        600 ops  greedy 0.897 (2691 calls)  RL 0.931 (413 calls)
+pointwise_dag    600 ops  greedy 1.000 (1737 calls)  RL 1.000 (554 calls)
+pointwise_dag    600 ops  greedy 0.984 (1480 calls)  RL 0.984 (280 calls)
+residual_mlp    1000 ops  greedy 0.533 (5500 calls)  RL 0.533 (750 calls)
+residual_mlp    1000 ops  greedy 0.909 (4500 calls)  RL 0.948 (676 calls)
+gated_mlp       1000 ops  greedy 0.932 (4600 calls)  RL 0.936 (733 calls)
+gated_mlp       1000 ops  greedy 0.925 (4600 calls)  RL 0.925 (733 calls)
+fanout           999 ops  greedy 0.928 (4423 calls)  RL 0.928 (658 calls)
+fanout           999 ops  greedy 0.917 (4443 calls)  RL 0.948 (672 calls)
+mixed           1029 ops  greedy 0.971 (3484 calls)  RL 0.987 (363 calls)
+mixed           1032 ops  greedy 0.987 (3486 calls)  RL 0.993 (419 calls)
+attention       1000 ops  greedy 0.779 (4452 calls)  RL 0.803 (652 calls)
+attention       1000 ops  greedy 0.938 (4504 calls)  RL 0.945 (668 calls)
+pointwise_dag   1001 ops  greedy 0.969 (2497 calls)  RL 0.969 (495 calls)
+pointwise_dag   1000 ops  greedy 0.980 (2475 calls)  RL 0.980 (475 calls)
+300/familiar     8 graphs, ~300 ops: greedy 0.803 (1329 calls), RL 0.793 (190 calls), RL/greedy 0.988, RL worst 1.000
+300/transfer     4 graphs, ~300 ops: greedy 0.954 (1028 calls), RL 0.955 (164 calls), RL/greedy 1.001, RL worst 0.996
+600/familiar     8 graphs, ~605 ops: greedy 0.947 (2562 calls), RL 0.954 (393 calls), RL/greedy 1.007, RL worst 0.996
+600/transfer     4 graphs, ~600 ops: greedy 0.949 (2140 calls), RL 0.958 (407 calls), RL/greedy 1.009, RL worst 1.000
+1000/familiar    8 graphs, ~1007 ops: greedy 0.874 (4380 calls), RL 0.885 (626 calls), RL/greedy 1.013, RL worst 0.997
+1000/transfer    4 graphs, ~1000 ops: greedy 0.913 (3482 calls), RL 0.921 (572 calls), RL/greedy 1.009, RL worst 0.980
+saved docs/results/m4/large_graphs.json
