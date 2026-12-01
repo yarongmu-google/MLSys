@@ -87,7 +87,7 @@ test with cycling costs, so it has no generated counterpart.
 | `validation` | same families, new seeds: hyperparameter and checkpoint selection |
 | `test` | same families, new seeds, never used for selection: does the policy generalize to new graphs? |
 | `transfer` | families never seen in training: does the policy transfer? |
-| `hardware` | training families on memory pressure above 10, never seen in training: does the policy transfer to tighter memory? |
+| `hardware` | training families on memory pressure above 10, which no other synthetic split reaches: a per-class breakdown of tight memory |
 | `benchmarks/` 1, 5, 9, 13, 17 | the 5 benchmarks released during the contest: may be used for training and tuning |
 | `benchmarks/` other 19 | withheld during the contest: the final test (`official` split in the experiments) |
 
@@ -122,9 +122,9 @@ Min / median / max for the default dataset (seed 4930):
 | Capacity | 25k / 275k / 800k | 25k / 450k / 800k | 25k / 430k / 800k | 25k / 425k / 800k | 25k / 268k / 800k | 25k / 68k / 475k |
 | Bandwidth | 10 / 27.5 / 100 | 10 / 34 / 100 | 10 / 37 / 98 | 10 / 33 / 100 | 10 / 30 / 99 | 10 / 28 / 99 |
 
-Released benchmarks 5, 9 and 13 have memory pressure above 10, the held-out
-hardware range. A policy trained on them has seen that range, so its `hardware`
-results no longer measure transfer to unseen memory pressure.
+Released benchmarks 5, 9 and 13 have memory pressure above 10. The policy trains
+on them, so it has seen that range: report `hardware` as a breakdown, not as a
+transfer claim. Transfer claims rest on `transfer` and the 19 withheld benchmarks.
 
 ## Limitations
 
