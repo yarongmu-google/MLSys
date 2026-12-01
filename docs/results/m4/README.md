@@ -210,4 +210,4 @@ Held-out results with the safety rule:
 
 - Frozen argmax can end slower than the baseline on a few graphs. The `--safe` rule (section 9) removes this, but it was added after seeing the first held-out results, which must be stated in the report.
 - The policy only sees the current and next group. Adding whole-graph context (M4-GO, section 7) did not help at this scale.
-- Greedy here is our one-pass reference (`rl_scheduler/train.py: greedy_reference`), not Binh's tuned M2 (#15). The final table should use M2 at the same cap.
+- Greedy here is our one-pass reference (`rl_scheduler/train.py: greedy_reference`). M2 with the shortlist tuned on validation is in `../m2` (same cap; it equals this reference at shortlist 5).
