@@ -1,0 +1,453 @@
+{
+ "description": "Shared sample graph for issue #6. Replay `actions` (encoded: 0=KEEP, 1..T=RETILE t-1, T+1..2T=FUSE t-T-1) from initial_state with scheduling.apply and compare to `schedule` and `expected`.",
+ "source": {
+  "dataset": "generator seed 4930",
+  "path": "train/00145.json",
+  "family": "gated_mlp"
+ },
+ "evaluator": {
+  "model_id": "vnrc-1f19c2f-validated-v1",
+  "vnrc_revision": "1f19c2ffeae394ab7c5f1d92c06795debf667758",
+  "cost_convention": "vnrc_base_cost_amortized_over_k_passes",
+  "traversal_policy": "raster",
+  "problem_sha256": "a222e079a16a5a1c4ebb563b68f91b9077cf7ca8a00dc404484d248debfc0117",
+  "reward_id": "baseline-over-baseline-plus-latency-v1",
+  "official_equivalence_verified": false
+ },
+ "tile_scales": [
+  [
+   1.0,
+   1.0,
+   1.0
+  ],
+  [
+   1.0,
+   1.0,
+   0.25
+  ],
+  [
+   0.5,
+   1.0,
+   1.0
+  ],
+  [
+   0.5,
+   1.0,
+   0.25
+  ],
+  [
+   1.0,
+   0.25,
+   0.25
+  ]
+ ],
+ "problem": {
+  "widths": [
+   256,
+   512,
+   512,
+   512,
+   512,
+   512,
+   256,
+   256,
+   256
+  ],
+  "heights": [
+   1024,
+   256,
+   1024,
+   256,
+   1024,
+   1024,
+   512,
+   1024,
+   1024
+  ],
+  "inputs": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    0,
+    7
+   ]
+  ],
+  "outputs": [
+   [
+    2
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ],
+   [
+    7
+   ],
+   [
+    8
+   ]
+  ],
+  "base_costs": [
+   2000,
+   2000,
+   200,
+   2000,
+   500
+  ],
+  "op_types": [
+   "MatMul",
+   "MatMul",
+   "Pointwise",
+   "MatMul",
+   "Pointwise"
+  ],
+  "fast_memory_capacity": 40000,
+  "slow_memory_bandwidth": 10,
+  "native_granularity": [
+   128,
+   128
+  ]
+ },
+ "baseline": {
+  "subgraphs": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ]
+  ],
+  "granularities": [
+   [
+    64,
+    128,
+    128
+   ],
+   [
+    64,
+    128,
+    128
+   ],
+   [
+    64,
+    128,
+    1
+   ],
+   [
+    64,
+    128,
+    128
+   ],
+   [
+    64,
+    128,
+    1
+   ]
+  ],
+  "tensors_to_retain": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ]
+ },
+ "baseline_latency": 1310720.0000000002,
+ "legal_actions_at_start": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "reachable_states": 781,
+ "cases": [
+  {
+   "name": "all_keep",
+   "actions": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "schedule": {
+    "subgraphs": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "granularities": [
+     [
+      64,
+      128,
+      128
+     ],
+     [
+      64,
+      128,
+      128
+     ],
+     [
+      64,
+      128,
+      1
+     ],
+     [
+      64,
+      128,
+      128
+     ],
+     [
+      64,
+      128,
+      1
+     ]
+    ],
+    "tensors_to_retain": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "position": 5,
+   "expected": {
+    "valid": true,
+    "code": null,
+    "total_latency": 1310720.0000000002
+   }
+  },
+  {
+   "name": "greedy",
+   "actions": [
+    9,
+    0,
+    0,
+    2,
+    0
+   ],
+   "schedule": {
+    "subgraphs": [
+     [
+      0,
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "granularities": [
+     [
+      64,
+      128,
+      32
+     ],
+     [
+      64,
+      128,
+      1
+     ],
+     [
+      128,
+      128,
+      32
+     ],
+     [
+      64,
+      128,
+      1
+     ]
+    ],
+    "tensors_to_retain": [
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "position": 4,
+   "expected": {
+    "valid": true,
+    "code": null,
+    "total_latency": 996147.2
+   }
+  },
+  {
+   "name": "optimum",
+   "actions": [
+    10,
+    4,
+    5,
+    2,
+    5
+   ],
+   "schedule": {
+    "subgraphs": [
+     [
+      0,
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "granularities": [
+     [
+      64,
+      128,
+      32
+     ],
+     [
+      128,
+      32,
+      1
+     ],
+     [
+      128,
+      128,
+      32
+     ],
+     [
+      128,
+      32,
+      1
+     ]
+    ],
+    "tensors_to_retain": [
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "position": 4,
+   "expected": {
+    "valid": true,
+    "code": null,
+    "total_latency": 996147.2
+   }
+  },
+  {
+   "name": "invalid_first_move",
+   "actions": [
+    1
+   ],
+   "schedule": {
+    "subgraphs": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "granularities": [
+     [
+      128,
+      128,
+      128
+     ],
+     [
+      64,
+      128,
+      128
+     ],
+     [
+      64,
+      128,
+      1
+     ],
+     [
+      64,
+      128,
+      128
+     ],
+     [
+      64,
+      128,
+      1
+     ]
+    ],
+    "tensors_to_retain": [
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   },
+   "position": 1,
+   "expected": {
+    "valid": false,
+    "code": "out_of_memory",
+    "total_latency": null
+   }
+  }
+ ]
+}
