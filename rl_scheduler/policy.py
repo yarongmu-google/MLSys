@@ -18,7 +18,7 @@ from torch.distributions import Categorical
 from scheduling import KEEP, Action, apply, decode, encode, initial_state, legal_actions, num_actions
 from scheduling.actions import _boundary_outputs
 
-INVALID_PENALTY = 0.1   # step reward for a scored move the evaluator rejects
+INVALID_PENALTY = 0.0   # step reward penalty for a scored move the evaluator rejects (0: trying is not punished)
 
 
 def _log2(x):

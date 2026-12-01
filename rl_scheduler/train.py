@@ -1,6 +1,6 @@
 """Train the transferable REINFORCE policy (M4) and pick a checkpoint on validation.
 
-    uv run --group rl python -m rl_scheduler.train --seed 0 --name m4-critic-seed0
+    uv run --group rl python -m rl_scheduler.train --seed 0 --name m4-pen0-seed0
 
 Trains on the synthetic train split plus released benchmarks 1, 5, 9, 13, 17.
 Validation (unseen familiar-family graphs) chooses the checkpoint. The transfer
@@ -102,6 +102,7 @@ def main(argv=None):
     parser.add_argument("--critic", type=float, default=0.5, help="value-loss weight (0 = batch-normalized returns)")
     parser.add_argument("--topk", type=int, default=None,
                         help="validation inference: score the k most likely moves (None = argmax)")
+    parser.add_argument("--invalid-penalty", type=float, default=0.0)
     parser.add_argument("--name", default=None)
     parser.add_argument("--limit", type=int, default=None, help="smoke test: use only N graphs per split")
     args = parser.parse_args(argv)
@@ -109,6 +110,8 @@ def main(argv=None):
     out = ROOT / "build/rl" / name
     out.mkdir(parents=True, exist_ok=True)
 
+    import rl_scheduler.policy as policy_module
+    policy_module.INVALID_PENALTY = args.invalid_penalty
     random.seed(args.seed)
     torch.manual_seed(args.seed)
     torch.set_num_threads(1)
