@@ -1,0 +1,193 @@
+"""Train the transferable REINFORCE policy (M4) and pick a checkpoint on validation.
+
+    uv run --group rl python -m rl_scheduler.train --seed 0 --name m4-critic-seed0
+
+Trains on the synthetic train split plus released benchmarks 1, 5, 9, 13, 17.
+Validation (unseen familiar-family graphs) chooses the checkpoint. The transfer
+split and the other 19 benchmarks are never touched here.
+Writes build/rl/<name>/: checkpoint.pt, config.json, history.json.
+"""
+import argparse
+import json
+import math
+from pathlib import Path
+import random
+import sys
+import time
+
+import torch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from evaluator import Evaluator  # noqa: E402
+from scheduling import (KEEP, TILE_SCALES, Action, CountedEvaluator, apply, check_rules,  # noqa: E402
+                        default_cap, initial_state, legal_actions)
+from rl_scheduler.policy import NUM_FEATURES, Policy, run_episode  # noqa: E402
+
+TRAIN_BENCHMARKS = (1, 5, 9, 13, 17)
+
+
+def load_split(split, synthetic=ROOT / "build/synthetic"):
+    manifest = json.loads((synthetic / "manifest.json").read_text())
+    return [(f"{split}/{row['path'].split('/')[-1]}",
+             json.loads((synthetic / row["path"]).read_text()))
+            for row in manifest["splits"][split]]
+
+
+def training_graphs():
+    graphs = load_split("train")
+    for b in TRAIN_BENCHMARKS:
+        graphs.append((f"benchmark/{b}", json.loads((ROOT / f"benchmarks/mlsys-2026-{b}.json").read_text())))
+    return graphs
+
+
+class Evaluators(dict):
+    """One open Evaluator per graph, reused across episodes."""
+
+    def get(self, name, problem):
+        if name not in self:
+            self[name] = Evaluator(problem)
+        return self[name]
+
+
+def evaluate_policy(policy, graphs, evaluators, *, topk=None, allowed=None):
+    """Frozen pass on each graph. Returns per-graph rows."""
+    rows = []
+    with torch.no_grad():
+        for name, problem in graphs:
+            ev = evaluators.get(name, problem)
+            counter = CountedEvaluator(ev, default_cap(problem))
+            start = time.perf_counter()
+            episode = run_episode(problem, counter, policy, sample=False, topk=topk, allowed=allowed)
+            state, latency = episode["state"], episode["latency"]
+            seconds = time.perf_counter() - start
+            assert not check_rules(problem, state.schedule, initial_state(ev).schedule)
+            rows.append(dict(graph=name, ops=len(problem["op_types"]),
+                             ratio=latency / counter.baseline_latency,
+                             calls=counter.calls, invalid=counter.invalid, seconds=seconds))
+    return rows
+
+
+def greedy_reference(problem, ev):
+    """One greedy pass under the same cap: best scored move at each step."""
+    counter = CountedEvaluator(ev, default_cap(problem))
+    state = initial_state(ev)
+    latency = counter.baseline_latency
+    while not state.done and not counter.exhausted:
+        best = (latency, None)
+        for action in legal_actions(problem, state):
+            nxt = apply(problem, state, action)
+            r = counter.score(nxt.schedule)
+            if r["valid"] and r["total_latency"] <= best[0]:
+                best = (r["total_latency"], nxt)
+        if best[1] is None:   # no valid move improved or tied: KEEP
+            best = (latency, apply(problem, state, Action(KEEP)))
+        latency, state = best
+    return dict(ratio=latency / counter.baseline_latency, calls=counter.calls)
+
+
+def geomean(values):
+    return math.exp(sum(math.log(v) for v in values) / len(values))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--epochs", type=int, default=20)
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--batch", type=int, default=16)
+    parser.add_argument("--lr", type=float, default=3e-3)
+    parser.add_argument("--entropy", type=float, default=0.01)
+    parser.add_argument("--hidden", type=int, default=64)
+    parser.add_argument("--critic", type=float, default=0.5, help="value-loss weight (0 = batch-normalized returns)")
+    parser.add_argument("--topk", type=int, default=None,
+                        help="validation inference: score the k most likely moves (None = argmax)")
+    parser.add_argument("--name", default=None)
+    parser.add_argument("--limit", type=int, default=None, help="smoke test: use only N graphs per split")
+    args = parser.parse_args(argv)
+    name = args.name or f"m4-seed{args.seed}"
+    out = ROOT / "build/rl" / name
+    out.mkdir(parents=True, exist_ok=True)
+
+    random.seed(args.seed)
+    torch.manual_seed(args.seed)
+    torch.set_num_threads(1)
+    train, validation = training_graphs(), load_split("validation")
+    if args.limit:
+        train, validation = train[-args.limit:], validation[:args.limit]
+    evaluators = Evaluators()
+    policy = Policy(args.hidden)
+    optimizer = torch.optim.Adam(policy.parameters(), lr=args.lr)
+    config = dict(vars(args), name=name, num_features=NUM_FEATURES, tile_scales=TILE_SCALES,
+                  train_graphs=len(train), train_benchmarks=TRAIN_BENCHMARKS,
+                  validation_graphs=len(validation), calls_per_op_cap=8,
+                  evaluator=Evaluator(train[0][1]).configuration["model_id"])
+
+    reference = [greedy_reference(p, evaluators.get(n, p)) for n, p in validation]
+    greedy_ratio = geomean([r["ratio"] for r in reference])
+    print(f"validation greedy reference: {greedy_ratio:.4f}x baseline, "
+          f"{sum(r['calls'] for r in reference) / sum(len(p['op_types']) for _, p in validation):.2f} calls/op",
+          flush=True)
+
+    history, best = [], None
+    train_calls, train_seconds = 0, 0.0
+    for epoch in range(args.epochs):
+        order = train[:]
+        random.shuffle(order)
+        start = time.perf_counter()
+        for b in range(0, len(order), args.batch):
+            log_probs, entropies, values, batch_returns = [], [], [], []
+            for name_, problem in order[b:b + args.batch]:
+                counter = CountedEvaluator(evaluators.get(name_, problem), default_cap(problem))
+                episode = run_episode(problem, counter, policy, sample=True)
+                train_calls += counter.calls
+                returns, g = [], 0.0
+                for r in reversed(episode["rewards"]):
+                    g += r
+                    returns.append(g)
+                returns.reverse()
+                log_probs += episode["log_probs"]
+                entropies += episode["entropies"]
+                values += episode["values"]
+                batch_returns += returns
+            if not log_probs:
+                continue
+            returns = torch.tensor(batch_returns)
+            if args.critic > 0:
+                values = torch.stack(values)
+                adv = returns - values.detach()
+                adv = adv / (adv.std() + 1e-8)
+                critic_loss = ((values - returns) ** 2).mean()
+            else:
+                adv = (returns - returns.mean()) / (returns.std() + 1e-8)
+                critic_loss = torch.tensor(0.0)
+            loss = (-(torch.stack(log_probs) * adv).mean() - args.entropy * torch.stack(entropies).mean()
+                    + args.critic * critic_loss)
+            optimizer.zero_grad()
+            loss.backward()
+            optimizer.step()
+        train_seconds += time.perf_counter() - start
+
+        rows = evaluate_policy(policy, validation, evaluators, topk=args.topk)
+        ratio = geomean([r["ratio"] for r in rows])
+        entry = dict(epoch=epoch + 1, validation_ratio=ratio,
+                     validation_calls_per_op=sum(r["calls"] for r in rows) / sum(r["ops"] for r in rows),
+                     train_calls=train_calls, train_seconds=train_seconds)
+        history.append(entry)
+        print(f"epoch {epoch + 1}: validation {ratio:.4f}x baseline "
+              f"(greedy {greedy_ratio:.4f}x), {entry['validation_calls_per_op']:.2f} calls/op, "
+              f"train calls {train_calls}, {train_seconds:.0f}s", flush=True)
+        if best is None or ratio < best["validation_ratio"]:
+            best = entry
+            torch.save(policy.state_dict(), out / "checkpoint.pt")
+
+    config.update(best_epoch=best["epoch"], best_validation_ratio=best["validation_ratio"],
+                  validation_greedy_ratio=greedy_ratio,
+                  offline_train_calls=train_calls, offline_train_seconds=train_seconds)
+    (out / "config.json").write_text(json.dumps(config, indent=2) + "\n")
+    (out / "history.json").write_text(json.dumps(history, indent=2) + "\n")
+    print(f"best epoch {best['epoch']}: {best['validation_ratio']:.4f}x; saved {out.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()
