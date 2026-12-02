@@ -1,0 +1,22 @@
+validation greedy reference: 0.7367x baseline, 4.39 calls/op
+epoch 1: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 28487, 32s
+epoch 2: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 53784, 62s
+epoch 3: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 71081, 87s
+epoch 4: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 83976, 110s
+epoch 5: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 87939, 126s
+epoch 6: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 89098, 142s
+epoch 7: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 89426, 156s
+epoch 8: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 89536, 170s
+epoch 9: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 89604, 184s
+epoch 10: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 89669, 198s
+epoch 11: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 89708, 213s
+epoch 12: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 89732, 227s
+epoch 13: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 89759, 241s
+epoch 14: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 89779, 255s
+epoch 15: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 89792, 269s
+epoch 16: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 89805, 284s
+epoch 17: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 89813, 297s
+epoch 18: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 89819, 312s
+epoch 19: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 89827, 326s
+epoch 20: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 89831, 341s
+best epoch 1: 1.0000x; saved build/rl/m4-critic-lr1e-3-seed0

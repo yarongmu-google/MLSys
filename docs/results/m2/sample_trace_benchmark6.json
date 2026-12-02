@@ -1,0 +1,530 @@
+{
+ "graph": "benchmark/6",
+ "ops": 17,
+ "shortlist": 3,
+ "baseline_latency": 314572.80000000005,
+ "full_cap": {
+  "schedule": {
+   "subgraphs": [
+    [
+     0,
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     14
+    ],
+    [
+     15,
+     16
+    ]
+   ],
+   "granularities": [
+    [
+     128,
+     128,
+     32
+    ],
+    [
+     128,
+     128,
+     32
+    ],
+    [
+     64,
+     128,
+     1
+    ],
+    [
+     128,
+     128,
+     32
+    ],
+    [
+     128,
+     128,
+     32
+    ],
+    [
+     64,
+     128,
+     1
+    ],
+    [
+     128,
+     128,
+     32
+    ],
+    [
+     128,
+     128,
+     32
+    ],
+    [
+     64,
+     128,
+     1
+    ],
+    [
+     128,
+     128,
+     32
+    ],
+    [
+     128,
+     128,
+     32
+    ],
+    [
+     64,
+     128,
+     1
+    ]
+   ],
+   "tensors_to_retain": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "latency": 218453.33333333337,
+  "ratio": 0.6944444444444444,
+  "finished": true,
+  "seconds": 0.007410417310893536,
+  "calls": 46,
+  "invalid": 29,
+  "cap": 136,
+  "exhausted": false,
+  "wall_time": 0.004233250394463539,
+  "trace": [
+   {
+    "position": 0,
+    "move": "fuse",
+    "tile": 1,
+    "tried": 7,
+    "latency": 301465.60000000003,
+    "calls": 5
+   },
+   {
+    "position": 0,
+    "move": "retile",
+    "tile": 1,
+    "tried": 4,
+    "latency": 301465.60000000003,
+    "calls": 5
+   },
+   {
+    "position": 1,
+    "move": "retile",
+    "tile": 1,
+    "tried": 7,
+    "latency": 292727.46666666673,
+    "calls": 10
+   },
+   {
+    "position": 2,
+    "move": "retile",
+    "tile": 2,
+    "tried": 4,
+    "latency": 292727.46666666673,
+    "calls": 11
+   },
+   {
+    "position": 3,
+    "move": "fuse",
+    "tile": 1,
+    "tried": 7,
+    "latency": 279620.2666666667,
+    "calls": 16
+   },
+   {
+    "position": 3,
+    "move": "retile",
+    "tile": 1,
+    "tried": 4,
+    "latency": 279620.2666666667,
+    "calls": 16
+   },
+   {
+    "position": 4,
+    "move": "retile",
+    "tile": 1,
+    "tried": 7,
+    "latency": 270882.1333333334,
+    "calls": 21
+   },
+   {
+    "position": 5,
+    "move": "retile",
+    "tile": 2,
+    "tried": 4,
+    "latency": 270882.1333333334,
+    "calls": 22
+   },
+   {
+    "position": 6,
+    "move": "fuse",
+    "tile": 1,
+    "tried": 7,
+    "latency": 257774.9333333334,
+    "calls": 27
+   },
+   {
+    "position": 6,
+    "move": "retile",
+    "tile": 1,
+    "tried": 4,
+    "latency": 257774.9333333334,
+    "calls": 27
+   },
+   {
+    "position": 7,
+    "move": "retile",
+    "tile": 1,
+    "tried": 7,
+    "latency": 249036.80000000005,
+    "calls": 32
+   },
+   {
+    "position": 8,
+    "move": "retile",
+    "tile": 2,
+    "tried": 4,
+    "latency": 249036.80000000005,
+    "calls": 33
+   },
+   {
+    "position": 9,
+    "move": "fuse",
+    "tile": 1,
+    "tried": 7,
+    "latency": 235929.60000000003,
+    "calls": 38
+   },
+   {
+    "position": 9,
+    "move": "retile",
+    "tile": 1,
+    "tried": 4,
+    "latency": 235929.60000000003,
+    "calls": 38
+   },
+   {
+    "position": 10,
+    "move": "retile",
+    "tile": 1,
+    "tried": 7,
+    "latency": 227191.4666666667,
+    "calls": 43
+   },
+   {
+    "position": 11,
+    "move": "fuse",
+    "tile": 2,
+    "tried": 7,
+    "latency": 218453.33333333337,
+    "calls": 46
+   },
+   {
+    "position": 11,
+    "move": "retile",
+    "tile": 2,
+    "tried": 4,
+    "latency": 218453.33333333337,
+    "calls": 46
+   }
+  ]
+ },
+ "cap_2_per_op": {
+  "schedule": {
+   "subgraphs": [
+    [
+     0,
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ],
+    [
+     15
+    ],
+    [
+     16
+    ]
+   ],
+   "granularities": [
+    [
+     128,
+     128,
+     32
+    ],
+    [
+     128,
+     128,
+     32
+    ],
+    [
+     64,
+     128,
+     1
+    ],
+    [
+     128,
+     128,
+     32
+    ],
+    [
+     128,
+     128,
+     32
+    ],
+    [
+     64,
+     128,
+     1
+    ],
+    [
+     128,
+     128,
+     32
+    ],
+    [
+     128,
+     128,
+     32
+    ],
+    [
+     64,
+     128,
+     1
+    ],
+    [
+     64,
+     128,
+     128
+    ],
+    [
+     128,
+     128,
+     1
+    ],
+    [
+     64,
+     128,
+     128
+    ],
+    [
+     64,
+     128,
+     1
+    ],
+    [
+     128,
+     128,
+     1
+    ]
+   ],
+   "tensors_to_retain": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  "latency": 249036.80000000005,
+  "ratio": 0.7916666666666667,
+  "finished": false,
+  "seconds": 0.0052302503027021885,
+  "calls": 34,
+  "invalid": 22,
+  "cap": 34,
+  "exhausted": true,
+  "wall_time": 0.002915042918175459,
+  "trace": [
+   {
+    "position": 0,
+    "move": "fuse",
+    "tile": 1,
+    "tried": 7,
+    "latency": 301465.60000000003,
+    "calls": 5
+   },
+   {
+    "position": 0,
+    "move": "retile",
+    "tile": 1,
+    "tried": 4,
+    "latency": 301465.60000000003,
+    "calls": 5
+   },
+   {
+    "position": 1,
+    "move": "retile",
+    "tile": 1,
+    "tried": 7,
+    "latency": 292727.46666666673,
+    "calls": 10
+   },
+   {
+    "position": 2,
+    "move": "retile",
+    "tile": 2,
+    "tried": 4,
+    "latency": 292727.46666666673,
+    "calls": 11
+   },
+   {
+    "position": 3,
+    "move": "fuse",
+    "tile": 1,
+    "tried": 7,
+    "latency": 279620.2666666667,
+    "calls": 16
+   },
+   {
+    "position": 3,
+    "move": "retile",
+    "tile": 1,
+    "tried": 4,
+    "latency": 279620.2666666667,
+    "calls": 16
+   },
+   {
+    "position": 4,
+    "move": "retile",
+    "tile": 1,
+    "tried": 7,
+    "latency": 270882.1333333334,
+    "calls": 21
+   },
+   {
+    "position": 5,
+    "move": "retile",
+    "tile": 2,
+    "tried": 4,
+    "latency": 270882.1333333334,
+    "calls": 22
+   },
+   {
+    "position": 6,
+    "move": "fuse",
+    "tile": 1,
+    "tried": 7,
+    "latency": 257774.9333333334,
+    "calls": 27
+   },
+   {
+    "position": 6,
+    "move": "retile",
+    "tile": 1,
+    "tried": 4,
+    "latency": 257774.9333333334,
+    "calls": 27
+   },
+   {
+    "position": 7,
+    "move": "retile",
+    "tile": 1,
+    "tried": 7,
+    "latency": 249036.80000000005,
+    "calls": 32
+   },
+   {
+    "position": 8,
+    "move": "retile",
+    "tile": 2,
+    "tried": 4,
+    "latency": 249036.80000000005,
+    "calls": 33
+   },
+   {
+    "position": 9,
+    "move": "retile",
+    "tile": 2,
+    "tried": 7,
+    "latency": 249036.80000000005,
+    "calls": 34
+   }
+  ]
+ }
+}

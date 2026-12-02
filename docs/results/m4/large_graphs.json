@@ -1,0 +1,1074 @@
+{
+ "seed": 4931,
+ "runs": [
+  "m4merge-seed0",
+  "m4merge-seed1",
+  "m4merge-seed2"
+ ],
+ "summary": {
+  "300/familiar": {
+   "graphs": 8,
+   "mean_ops": 300.125,
+   "greedy": 0.8031645541880099,
+   "greedy_calls": 1329.375,
+   "rl": 0.7932399980839321,
+   "rl_calls": 189.91666666666666,
+   "rl_worst": 1.0
+  },
+  "300/transfer": {
+   "graphs": 4,
+   "mean_ops": 300.0,
+   "greedy": 0.9540896414052473,
+   "greedy_calls": 1028.25,
+   "rl": 0.9550467765219433,
+   "rl_calls": 163.83333333333334,
+   "rl_worst": 0.9956117146542188
+  },
+  "600/familiar": {
+   "graphs": 8,
+   "mean_ops": 604.875,
+   "greedy": 0.9468950287303057,
+   "greedy_calls": 2562.25,
+   "rl": 0.9535254278860491,
+   "rl_calls": 393.2916666666667,
+   "rl_worst": 0.9964207080934887
+  },
+  "600/transfer": {
+   "graphs": 4,
+   "mean_ops": 600.0,
+   "greedy": 0.9490044547908312,
+   "greedy_calls": 2140.0,
+   "rl": 0.9579476730295602,
+   "rl_calls": 407.4166666666667,
+   "rl_worst": 1.0
+  },
+  "1000/familiar": {
+   "graphs": 8,
+   "mean_ops": 1007.375,
+   "greedy": 0.8740159384522787,
+   "greedy_calls": 4379.5,
+   "rl": 0.8853237006884747,
+   "rl_calls": 625.7083333333334,
+   "rl_worst": 0.997157601490796
+  },
+  "1000/transfer": {
+   "graphs": 4,
+   "mean_ops": 1000.25,
+   "greedy": 0.9127500777893577,
+   "greedy_calls": 3482.0,
+   "rl": 0.9211451976482923,
+   "rl_calls": 572.4166666666666,
+   "rl_worst": 0.9798760562979203
+  }
+ },
+ "rows": [
+  {
+   "family": "residual_mlp",
+   "target": 300,
+   "ops": 300,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.7769383928682179,
+    "calls": 1535,
+    "seconds": 3.633925042115152
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.7769383928682179,
+     "calls": 337,
+     "seconds": 0.768023207783699
+    },
+    "m4merge-seed1": {
+     "ratio": 0.8003356130328476,
+     "calls": 187,
+     "seconds": 0.4912775829434395
+    },
+    "m4merge-seed2": {
+     "ratio": 0.7769383928682179,
+     "calls": 261,
+     "seconds": 0.6230133748613298
+    }
+   }
+  },
+  {
+   "family": "residual_mlp",
+   "target": 300,
+   "ops": 300,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.8079019703326727,
+    "calls": 1535,
+    "seconds": 3.642243666574359
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.8079019703326727,
+     "calls": 337,
+     "seconds": 0.754016499966383
+    },
+    "m4merge-seed1": {
+     "ratio": 0.8507190010416547,
+     "calls": 187,
+     "seconds": 0.4963332088664174
+    },
+    "m4merge-seed2": {
+     "ratio": 0.8079019703326727,
+     "calls": 261,
+     "seconds": 0.6305776671506464
+    }
+   }
+  },
+  {
+   "family": "gated_mlp",
+   "target": 300,
+   "ops": 300,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.9922335987865016,
+    "calls": 1350,
+    "seconds": 3.7105981670320034
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9922335987865016,
+     "calls": 250,
+     "seconds": 0.6384899998083711
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9922335987865016,
+     "calls": 150,
+     "seconds": 0.46490404196083546
+    },
+    "m4merge-seed2": {
+     "ratio": 1.0,
+     "calls": 195,
+     "seconds": 0.6665668748319149
+    }
+   }
+  },
+  {
+   "family": "gated_mlp",
+   "target": 300,
+   "ops": 300,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.9163421210305568,
+    "calls": 1250,
+    "seconds": 3.173363166861236
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9163421210305568,
+     "calls": 250,
+     "seconds": 0.7243457078002393
+    },
+    "m4merge-seed1": {
+     "ratio": 0.934485470341521,
+     "calls": 200,
+     "seconds": 0.6005210829898715
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9163421210305568,
+     "calls": 199,
+     "seconds": 0.5095778750255704
+    }
+   }
+  },
+  {
+   "family": "fanout",
+   "target": 300,
+   "ops": 299,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.9450087856641064,
+    "calls": 1273,
+    "seconds": 3.1670692916959524
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9450087856641064,
+     "calls": 262,
+     "seconds": 0.5982352909632027
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9459771951970483,
+     "calls": 150,
+     "seconds": 0.4238601252436638
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9450087856641064,
+     "calls": 157,
+     "seconds": 0.43978720903396606
+    }
+   }
+  },
+  {
+   "family": "fanout",
+   "target": 300,
+   "ops": 299,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.32930208413712797,
+    "calls": 1699,
+    "seconds": 4.274016208946705
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.28508461180519995,
+     "calls": 150,
+     "seconds": 0.5225954172201455
+    },
+    "m4merge-seed1": {
+     "ratio": 0.28508461180519995,
+     "calls": 154,
+     "seconds": 0.533239624928683
+    },
+    "m4merge-seed2": {
+     "ratio": 0.28508461180519995,
+     "calls": 189,
+     "seconds": 0.6300474996678531
+    }
+   }
+  },
+  {
+   "family": "mixed",
+   "target": 300,
+   "ops": 300,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.9781862254127598,
+    "calls": 1003,
+    "seconds": 3.2171704592183232
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9888014287686718,
+     "calls": 64,
+     "seconds": 0.3462072080001235
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9912512710593231,
+     "calls": 198,
+     "seconds": 0.7191877090372145
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9781862254127598,
+     "calls": 79,
+     "seconds": 0.34650466684252024
+    }
+   }
+  },
+  {
+   "family": "mixed",
+   "target": 300,
+   "ops": 303,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.9967071451143508,
+    "calls": 990,
+    "seconds": 3.228051541838795
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9967071451143508,
+     "calls": 57,
+     "seconds": 0.33729379111900926
+    },
+    "m4merge-seed1": {
+     "ratio": 0.997063489596227,
+     "calls": 203,
+     "seconds": 0.778111457824707
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9967071451143508,
+     "calls": 81,
+     "seconds": 0.3569925003685057
+    }
+   }
+  },
+  {
+   "family": "attention",
+   "target": 300,
+   "ops": 300,
+   "transfer": true,
+   "greedy": {
+    "ratio": 0.9304620934797605,
+    "calls": 1330,
+    "seconds": 3.469668499659747
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9304620934797605,
+     "calls": 282,
+     "seconds": 0.6659105829894543
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9304620934797605,
+     "calls": 156,
+     "seconds": 0.4451089999638498
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9304620934797605,
+     "calls": 142,
+     "seconds": 0.4215175830759108
+    }
+   }
+  },
+  {
+   "family": "attention",
+   "target": 300,
+   "ops": 300,
+   "transfer": true,
+   "greedy": {
+    "ratio": 0.9187069499470177,
+    "calls": 1302,
+    "seconds": 3.5144060840830207
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9187069499470177,
+     "calls": 258,
+     "seconds": 0.6354844588786364
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9187069499470177,
+     "calls": 160,
+     "seconds": 0.47803962510079145
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9187069499470177,
+     "calls": 130,
+     "seconds": 0.4033699161373079
+    }
+   }
+  },
+  {
+   "family": "pointwise_dag",
+   "target": 300,
+   "ops": 300,
+   "transfer": true,
+   "greedy": {
+    "ratio": 0.9801033740680964,
+    "calls": 738,
+    "seconds": 2.439756541978568
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9801033740680964,
+     "calls": 138,
+     "seconds": 0.41015875013545156
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9801033740680964,
+     "calls": 138,
+     "seconds": 0.3816380421631038
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9854091409832707,
+     "calls": 133,
+     "seconds": 0.4061093330383301
+    }
+   }
+  },
+  {
+   "family": "pointwise_dag",
+   "target": 300,
+   "ops": 300,
+   "transfer": true,
+   "greedy": {
+    "ratio": 0.989029286635547,
+    "calls": 743,
+    "seconds": 2.201155874878168
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.989029286635547,
+     "calls": 143,
+     "seconds": 0.40081858402118087
+    },
+    "m4merge-seed1": {
+     "ratio": 0.989029286635547,
+     "calls": 143,
+     "seconds": 0.3978366660885513
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9956117146542188,
+     "calls": 143,
+     "seconds": 0.42029475001618266
+    }
+   }
+  },
+  {
+   "family": "residual_mlp",
+   "target": 600,
+   "ops": 600,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.9447463160483837,
+    "calls": 3075,
+    "seconds": 20.02443441702053
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9447463160483837,
+     "calls": 675,
+     "seconds": 3.822312875185162
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9469470138728387,
+     "calls": 375,
+     "seconds": 2.3899615416303277
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9851727293582325,
+     "calls": 613,
+     "seconds": 4.644122334197164
+    }
+   }
+  },
+  {
+   "family": "residual_mlp",
+   "target": 600,
+   "ops": 600,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.9010445884514885,
+    "calls": 2700,
+    "seconds": 17.351208582986146
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9010445884514885,
+     "calls": 600,
+     "seconds": 3.320154665969312
+    },
+    "m4merge-seed1": {
+     "ratio": 0.942856336847535,
+     "calls": 300,
+     "seconds": 1.949062790721655
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9010445884514885,
+     "calls": 300,
+     "seconds": 1.9501659157685935
+    }
+   }
+  },
+  {
+   "family": "gated_mlp",
+   "target": 600,
+   "ops": 600,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.9489546716003672,
+    "calls": 2500,
+    "seconds": 16.332407750189304
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9489546716003672,
+     "calls": 500,
+     "seconds": 3.313840541988611
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9561840888066587,
+     "calls": 400,
+     "seconds": 2.9038161248899996
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9489546716003672,
+     "calls": 300,
+     "seconds": 1.9717018329538405
+    }
+   }
+  },
+  {
+   "family": "gated_mlp",
+   "target": 600,
+   "ops": 600,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.9760325595417546,
+    "calls": 2760,
+    "seconds": 17.283378208056092
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9760325595417546,
+     "calls": 600,
+     "seconds": 3.2595718749798834
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9828440608984021,
+     "calls": 360,
+     "seconds": 2.2549275839701295
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9760325595417546,
+     "calls": 360,
+     "seconds": 2.398727457970381
+    }
+   }
+  },
+  {
+   "family": "fanout",
+   "target": 600,
+   "ops": 599,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.8977043848688435,
+    "calls": 2643,
+    "seconds": 17.255759416148067
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9022949217441865,
+     "calls": 561,
+     "seconds": 3.529502124991268
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9185854771991511,
+     "calls": 341,
+     "seconds": 2.590698540676385
+    },
+    "m4merge-seed2": {
+     "ratio": 0.8980993002622389,
+     "calls": 445,
+     "seconds": 3.0632900837808847
+    }
+   }
+  },
+  {
+   "family": "fanout",
+   "target": 600,
+   "ops": 599,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.937667227690253,
+    "calls": 2623,
+    "seconds": 16.938560624606907
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.937667227690253,
+     "calls": 562,
+     "seconds": 3.3940350841730833
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9397094334645214,
+     "calls": 300,
+     "seconds": 2.0508090830408037
+    },
+    "m4merge-seed2": {
+     "ratio": 0.937667227690253,
+     "calls": 310,
+     "seconds": 2.150545958429575
+    }
+   }
+  },
+  {
+   "family": "mixed",
+   "target": 600,
+   "ops": 624,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.9852090246609586,
+    "calls": 2152,
+    "seconds": 18.384889042004943
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9952874461035174,
+     "calls": 165,
+     "seconds": 2.009081583004445
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9964207080934887,
+     "calls": 432,
+     "seconds": 4.070382917299867
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9853510410132705,
+     "calls": 238,
+     "seconds": 2.2530725421383977
+    }
+   }
+  },
+  {
+   "family": "mixed",
+   "target": 600,
+   "ops": 617,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.9884005152995284,
+    "calls": 2045,
+    "seconds": 17.540141582954675
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.993206270876345,
+     "calls": 126,
+     "seconds": 1.7427429161034524
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9943738775030634,
+     "calls": 419,
+     "seconds": 3.8157746251672506
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9885138140557599,
+     "calls": 157,
+     "seconds": 1.7348664170131087
+    }
+   }
+  },
+  {
+   "family": "attention",
+   "target": 600,
+   "ops": 600,
+   "transfer": true,
+   "greedy": {
+    "ratio": 0.9189207739059913,
+    "calls": 2652,
+    "seconds": 17.771592250093818
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9189207739059913,
+     "calls": 558,
+     "seconds": 3.3206090829335153
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9189207739059913,
+     "calls": 310,
+     "seconds": 2.1215580832213163
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9189207739059913,
+     "calls": 281,
+     "seconds": 1.9641497079283
+    }
+   }
+  },
+  {
+   "family": "attention",
+   "target": 600,
+   "ops": 600,
+   "transfer": true,
+   "greedy": {
+    "ratio": 0.8972058418627157,
+    "calls": 2691,
+    "seconds": 17.580185208003968
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.8972441751795154,
+     "calls": 588,
+     "seconds": 3.4079579580575228
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9180103136837005,
+     "calls": 306,
+     "seconds": 2.1547089158557355
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9806243801017893,
+     "calls": 344,
+     "seconds": 3.3189544999040663
+    }
+   }
+  },
+  {
+   "family": "pointwise_dag",
+   "target": 600,
+   "ops": 600,
+   "transfer": true,
+   "greedy": {
+    "ratio": 0.9997714467576252,
+    "calls": 1737,
+    "seconds": 13.69644400011748
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 1.0,
+     "calls": 191,
+     "seconds": 1.7633537920191884
+    },
+    "m4merge-seed1": {
+     "ratio": 1.0,
+     "calls": 336,
+     "seconds": 2.6628758748993278
+    },
+    "m4merge-seed2": {
+     "ratio": 1.0,
+     "calls": 1135,
+     "seconds": 7.756846415810287
+    }
+   }
+  },
+  {
+   "family": "pointwise_dag",
+   "target": 600,
+   "ops": 600,
+   "transfer": true,
+   "greedy": {
+    "ratio": 0.9840158927615141,
+    "calls": 1480,
+    "seconds": 10.940112041775137
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9840158927615141,
+     "calls": 280,
+     "seconds": 1.8000461659394205
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9840158927615141,
+     "calls": 280,
+     "seconds": 1.827343209180981
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9840158927615141,
+     "calls": 280,
+     "seconds": 1.797586124856025
+    }
+   }
+  },
+  {
+   "family": "residual_mlp",
+   "target": 1000,
+   "ops": 1000,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.5332875134673252,
+    "calls": 5500,
+    "seconds": 85.93798770802096
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.5332875134673252,
+     "calls": 1000,
+     "seconds": 14.692840041127056
+    },
+    "m4merge-seed1": {
+     "ratio": 0.5332875134673252,
+     "calls": 750,
+     "seconds": 12.238727749790996
+    },
+    "m4merge-seed2": {
+     "ratio": 0.5332875134673252,
+     "calls": 501,
+     "seconds": 8.660256959032267
+    }
+   }
+  },
+  {
+   "family": "residual_mlp",
+   "target": 1000,
+   "ops": 1000,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.9094752262857716,
+    "calls": 4500,
+    "seconds": 60.612892291042954
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9094752262857716,
+     "calls": 1000,
+     "seconds": 11.61840174999088
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9410335897033456,
+     "calls": 500,
+     "seconds": 6.637208292260766
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9944709883325487,
+     "calls": 529,
+     "seconds": 10.189912708010525
+    }
+   }
+  },
+  {
+   "family": "gated_mlp",
+   "target": 1000,
+   "ops": 1000,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.9319457225861147,
+    "calls": 4600,
+    "seconds": 60.56349220778793
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9376531514462565,
+     "calls": 800,
+     "seconds": 11.022849084343761
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9376531514462565,
+     "calls": 800,
+     "seconds": 11.443019333761185
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9319457225861147,
+     "calls": 600,
+     "seconds": 7.583641416858882
+    }
+   }
+  },
+  {
+   "family": "gated_mlp",
+   "target": 1000,
+   "ops": 1000,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.9249183704003566,
+    "calls": 4600,
+    "seconds": 59.13874454097822
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9249183704003566,
+     "calls": 1000,
+     "seconds": 11.16767754079774
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9249183704003566,
+     "calls": 600,
+     "seconds": 7.289598959032446
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9249183704003566,
+     "calls": 600,
+     "seconds": 7.311026208568364
+    }
+   }
+  },
+  {
+   "family": "fanout",
+   "target": 1000,
+   "ops": 999,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.9276709436366213,
+    "calls": 4423,
+    "seconds": 58.25909695867449
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9276709436366213,
+     "calls": 962,
+     "seconds": 10.998006792273372
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9276476719054679,
+     "calls": 500,
+     "seconds": 6.539626750163734
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9275536366714348,
+     "calls": 512,
+     "seconds": 6.737790000159293
+    }
+   }
+  },
+  {
+   "family": "fanout",
+   "target": 1000,
+   "ops": 999,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.9166356643938337,
+    "calls": 4443,
+    "seconds": 58.503708250354975
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9166356643938337,
+     "calls": 961,
+     "seconds": 11.010266290977597
+    },
+    "m4merge-seed1": {
+     "ratio": 0.941944792590313,
+     "calls": 495,
+     "seconds": 6.491183375008404
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9882375171125197,
+     "calls": 561,
+     "seconds": 9.701607999857515
+    }
+   }
+  },
+  {
+   "family": "mixed",
+   "target": 1000,
+   "ops": 1029,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.9706312889646785,
+    "calls": 3484,
+    "seconds": 58.097301167435944
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9894441786114865,
+     "calls": 200,
+     "seconds": 5.127868457697332
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9894600742448338,
+     "calls": 678,
+     "seconds": 12.251639542169869
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9826308618204803,
+     "calls": 211,
+     "seconds": 4.67228470928967
+    }
+   }
+  },
+  {
+   "family": "mixed",
+   "target": 1000,
+   "ops": 1032,
+   "transfer": false,
+   "greedy": {
+    "ratio": 0.9868781068672785,
+    "calls": 3486,
+    "seconds": 59.88970549963415
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9960189596922807,
+     "calls": 226,
+     "seconds": 5.7408864591270685
+    },
+    "m4merge-seed1": {
+     "ratio": 0.997157601490796,
+     "calls": 687,
+     "seconds": 12.359852832742035
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9871464295151243,
+     "calls": 344,
+     "seconds": 6.4579460001550615
+    }
+   }
+  },
+  {
+   "family": "attention",
+   "target": 1000,
+   "ops": 1000,
+   "transfer": true,
+   "greedy": {
+    "ratio": 0.7794619591147649,
+    "calls": 4452,
+    "seconds": 60.966976583004
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.7795720629794105,
+     "calls": 952,
+     "seconds": 11.151352500077337
+    },
+    "m4merge-seed1": {
+     "ratio": 0.8515708151356083,
+     "calls": 522,
+     "seconds": 7.080573291983455
+    },
+    "m4merge-seed2": {
+     "ratio": 0.7794619591147649,
+     "calls": 481,
+     "seconds": 6.423382917419076
+    }
+   }
+  },
+  {
+   "family": "attention",
+   "target": 1000,
+   "ops": 1000,
+   "transfer": true,
+   "greedy": {
+    "ratio": 0.9379464294492451,
+    "calls": 4504,
+    "seconds": 59.42314508277923
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9379464294492451,
+     "calls": 998,
+     "seconds": 11.432427333202213
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9580880235410224,
+     "calls": 503,
+     "seconds": 6.598400957882404
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9379464294492451,
+     "calls": 502,
+     "seconds": 6.563076749909669
+    }
+   }
+  },
+  {
+   "family": "pointwise_dag",
+   "target": 1000,
+   "ops": 1001,
+   "transfer": true,
+   "greedy": {
+    "ratio": 0.9688653174695107,
+    "calls": 2497,
+    "seconds": 35.00343183381483
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9688653174695107,
+     "calls": 495,
+     "seconds": 5.787291292101145
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9688653174695107,
+     "calls": 495,
+     "seconds": 5.812132582999766
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9688653174695107,
+     "calls": 496,
+     "seconds": 5.765111124608666
+    }
+   }
+  },
+  {
+   "family": "pointwise_dag",
+   "target": 1000,
+   "ops": 1000,
+   "transfer": true,
+   "greedy": {
+    "ratio": 0.9798760562979203,
+    "calls": 2475,
+    "seconds": 35.21100733289495
+   },
+   "rl": {
+    "m4merge-seed0": {
+     "ratio": 0.9798760562979203,
+     "calls": 475,
+     "seconds": 5.635251000057906
+    },
+    "m4merge-seed1": {
+     "ratio": 0.9798760562979203,
+     "calls": 475,
+     "seconds": 5.623934917151928
+    },
+    "m4merge-seed2": {
+     "ratio": 0.9798760562979203,
+     "calls": 475,
+     "seconds": 5.702890709042549
+    }
+   }
+  }
+ ]
+}

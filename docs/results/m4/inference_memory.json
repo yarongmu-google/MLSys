@@ -1,0 +1,613 @@
+{
+ "run": "m4-pen0-seed0",
+ "actor_params": 6283,
+ "actor_kb": 24.54296875,
+ "checkpoint_kb": 34.4267578125,
+ "graphs": 119,
+ "peak_kb_median": 106.9052734375,
+ "peak_kb_max": 976.455078125,
+ "peak_kb_largest_graph": {
+  "graph": "transfer/00035.json",
+  "ops": 152,
+  "kb": 763.140625
+ },
+ "process_max_rss_mb_before": 227.296875,
+ "process_max_rss_mb_after": 234.484375,
+ "rows": [
+  {
+   "graph": "transfer/00000.json",
+   "ops": 8,
+   "peak_kb": 15.140625
+  },
+  {
+   "graph": "transfer/00001.json",
+   "ops": 6,
+   "peak_kb": 12.25
+  },
+  {
+   "graph": "transfer/00002.json",
+   "ops": 16,
+   "peak_kb": 24.3720703125
+  },
+  {
+   "graph": "transfer/00003.json",
+   "ops": 16,
+   "peak_kb": 30.9482421875
+  },
+  {
+   "graph": "transfer/00004.json",
+   "ops": 24,
+   "peak_kb": 47.2705078125
+  },
+  {
+   "graph": "transfer/00005.json",
+   "ops": 28,
+   "peak_kb": 69.3818359375
+  },
+  {
+   "graph": "transfer/00006.json",
+   "ops": 60,
+   "peak_kb": 153.9453125
+  },
+  {
+   "graph": "transfer/00007.json",
+   "ops": 62,
+   "peak_kb": 206.4091796875
+  },
+  {
+   "graph": "transfer/00008.json",
+   "ops": 96,
+   "peak_kb": 335.896484375
+  },
+  {
+   "graph": "transfer/00009.json",
+   "ops": 100,
+   "peak_kb": 522.095703125
+  },
+  {
+   "graph": "transfer/00010.json",
+   "ops": 112,
+   "peak_kb": 509.9697265625
+  },
+  {
+   "graph": "transfer/00011.json",
+   "ops": 126,
+   "peak_kb": 588.474609375
+  },
+  {
+   "graph": "transfer/00012.json",
+   "ops": 8,
+   "peak_kb": 13.8232421875
+  },
+  {
+   "graph": "transfer/00013.json",
+   "ops": 4,
+   "peak_kb": 8.439453125
+  },
+  {
+   "graph": "transfer/00014.json",
+   "ops": 12,
+   "peak_kb": 20.6630859375
+  },
+  {
+   "graph": "transfer/00015.json",
+   "ops": 17,
+   "peak_kb": 34.2587890625
+  },
+  {
+   "graph": "transfer/00016.json",
+   "ops": 28,
+   "peak_kb": 112.0029296875
+  },
+  {
+   "graph": "transfer/00017.json",
+   "ops": 28,
+   "peak_kb": 68.140625
+  },
+  {
+   "graph": "transfer/00018.json",
+   "ops": 60,
+   "peak_kb": 170.529296875
+  },
+  {
+   "graph": "transfer/00019.json",
+   "ops": 63,
+   "peak_kb": 235.91796875
+  },
+  {
+   "graph": "transfer/00020.json",
+   "ops": 100,
+   "peak_kb": 342.2412109375
+  },
+  {
+   "graph": "transfer/00021.json",
+   "ops": 101,
+   "peak_kb": 460.1298828125
+  },
+  {
+   "graph": "transfer/00022.json",
+   "ops": 120,
+   "peak_kb": 574.9833984375
+  },
+  {
+   "graph": "transfer/00023.json",
+   "ops": 124,
+   "peak_kb": 633.21875
+  },
+  {
+   "graph": "transfer/00024.json",
+   "ops": 8,
+   "peak_kb": 13.3662109375
+  },
+  {
+   "graph": "transfer/00025.json",
+   "ops": 5,
+   "peak_kb": 9.6298828125
+  },
+  {
+   "graph": "transfer/00026.json",
+   "ops": 12,
+   "peak_kb": 23.5322265625
+  },
+  {
+   "graph": "transfer/00027.json",
+   "ops": 16,
+   "peak_kb": 31.5302734375
+  },
+  {
+   "graph": "transfer/00028.json",
+   "ops": 24,
+   "peak_kb": 46.5908203125
+  },
+  {
+   "graph": "transfer/00029.json",
+   "ops": 27,
+   "peak_kb": 67.13671875
+  },
+  {
+   "graph": "transfer/00030.json",
+   "ops": 60,
+   "peak_kb": 160.173828125
+  },
+  {
+   "graph": "transfer/00031.json",
+   "ops": 62,
+   "peak_kb": 212.205078125
+  },
+  {
+   "graph": "transfer/00032.json",
+   "ops": 96,
+   "peak_kb": 334.7490234375
+  },
+  {
+   "graph": "transfer/00033.json",
+   "ops": 96,
+   "peak_kb": 449.00390625
+  },
+  {
+   "graph": "transfer/00034.json",
+   "ops": 144,
+   "peak_kb": 849.6630859375
+  },
+  {
+   "graph": "transfer/00035.json",
+   "ops": 152,
+   "peak_kb": 763.140625
+  },
+  {
+   "graph": "transfer/00036.json",
+   "ops": 8,
+   "peak_kb": 13.6162109375
+  },
+  {
+   "graph": "transfer/00037.json",
+   "ops": 6,
+   "peak_kb": 15.4736328125
+  },
+  {
+   "graph": "transfer/00038.json",
+   "ops": 12,
+   "peak_kb": 36.2763671875
+  },
+  {
+   "graph": "transfer/00039.json",
+   "ops": 19,
+   "peak_kb": 46.0576171875
+  },
+  {
+   "graph": "transfer/00040.json",
+   "ops": 28,
+   "peak_kb": 64.8193359375
+  },
+  {
+   "graph": "transfer/00041.json",
+   "ops": 29,
+   "peak_kb": 67.02734375
+  },
+  {
+   "graph": "transfer/00042.json",
+   "ops": 60,
+   "peak_kb": 136.1826171875
+  },
+  {
+   "graph": "transfer/00043.json",
+   "ops": 63,
+   "peak_kb": 201.5068359375
+  },
+  {
+   "graph": "transfer/00044.json",
+   "ops": 100,
+   "peak_kb": 659.2412109375
+  },
+  {
+   "graph": "transfer/00045.json",
+   "ops": 103,
+   "peak_kb": 418.5859375
+  },
+  {
+   "graph": "transfer/00046.json",
+   "ops": 124,
+   "peak_kb": 500.46875
+  },
+  {
+   "graph": "transfer/00047.json",
+   "ops": 148,
+   "peak_kb": 731.806640625
+  },
+  {
+   "graph": "transfer/00048.json",
+   "ops": 8,
+   "peak_kb": 21.0087890625
+  },
+  {
+   "graph": "transfer/00049.json",
+   "ops": 5,
+   "peak_kb": 12.857421875
+  },
+  {
+   "graph": "transfer/00050.json",
+   "ops": 20,
+   "peak_kb": 42.9404296875
+  },
+  {
+   "graph": "transfer/00051.json",
+   "ops": 15,
+   "peak_kb": 33.458984375
+  },
+  {
+   "graph": "transfer/00052.json",
+   "ops": 28,
+   "peak_kb": 106.9052734375
+  },
+  {
+   "graph": "transfer/00053.json",
+   "ops": 32,
+   "peak_kb": 86.537109375
+  },
+  {
+   "graph": "transfer/00054.json",
+   "ops": 60,
+   "peak_kb": 181.15625
+  },
+  {
+   "graph": "transfer/00055.json",
+   "ops": 63,
+   "peak_kb": 209.9453125
+  },
+  {
+   "graph": "transfer/00056.json",
+   "ops": 96,
+   "peak_kb": 420.0859375
+  },
+  {
+   "graph": "transfer/00057.json",
+   "ops": 102,
+   "peak_kb": 415.69140625
+  },
+  {
+   "graph": "transfer/00058.json",
+   "ops": 124,
+   "peak_kb": 677.263671875
+  },
+  {
+   "graph": "transfer/00059.json",
+   "ops": 123,
+   "peak_kb": 363.0712890625
+  },
+  {
+   "graph": "transfer/00060.json",
+   "ops": 8,
+   "peak_kb": 20.7685546875
+  },
+  {
+   "graph": "transfer/00061.json",
+   "ops": 6,
+   "peak_kb": 12.80859375
+  },
+  {
+   "graph": "transfer/00062.json",
+   "ops": 16,
+   "peak_kb": 23.49609375
+  },
+  {
+   "graph": "transfer/00063.json",
+   "ops": 16,
+   "peak_kb": 34.9755859375
+  },
+  {
+   "graph": "transfer/00064.json",
+   "ops": 28,
+   "peak_kb": 65.14453125
+  },
+  {
+   "graph": "transfer/00065.json",
+   "ops": 30,
+   "peak_kb": 61.40625
+  },
+  {
+   "graph": "transfer/00066.json",
+   "ops": 60,
+   "peak_kb": 194.08203125
+  },
+  {
+   "graph": "transfer/00067.json",
+   "ops": 61,
+   "peak_kb": 195.8310546875
+  },
+  {
+   "graph": "transfer/00068.json",
+   "ops": 100,
+   "peak_kb": 789.3857421875
+  },
+  {
+   "graph": "transfer/00069.json",
+   "ops": 100,
+   "peak_kb": 494.8984375
+  },
+  {
+   "graph": "transfer/00070.json",
+   "ops": 140,
+   "peak_kb": 786.0498046875
+  },
+  {
+   "graph": "transfer/00071.json",
+   "ops": 122,
+   "peak_kb": 427.6298828125
+  },
+  {
+   "graph": "transfer/00072.json",
+   "ops": 8,
+   "peak_kb": 12.8173828125
+  },
+  {
+   "graph": "transfer/00073.json",
+   "ops": 6,
+   "peak_kb": 11.3642578125
+  },
+  {
+   "graph": "transfer/00074.json",
+   "ops": 16,
+   "peak_kb": 34.70703125
+  },
+  {
+   "graph": "transfer/00075.json",
+   "ops": 16,
+   "peak_kb": 31.4365234375
+  },
+  {
+   "graph": "transfer/00076.json",
+   "ops": 28,
+   "peak_kb": 58.16015625
+  },
+  {
+   "graph": "transfer/00077.json",
+   "ops": 28,
+   "peak_kb": 77.3408203125
+  },
+  {
+   "graph": "transfer/00078.json",
+   "ops": 60,
+   "peak_kb": 122.689453125
+  },
+  {
+   "graph": "transfer/00079.json",
+   "ops": 61,
+   "peak_kb": 209.015625
+  },
+  {
+   "graph": "transfer/00080.json",
+   "ops": 100,
+   "peak_kb": 342.1435546875
+  },
+  {
+   "graph": "transfer/00081.json",
+   "ops": 96,
+   "peak_kb": 429.7236328125
+  },
+  {
+   "graph": "transfer/00082.json",
+   "ops": 140,
+   "peak_kb": 673.9833984375
+  },
+  {
+   "graph": "transfer/00083.json",
+   "ops": 113,
+   "peak_kb": 579.3759765625
+  },
+  {
+   "graph": "transfer/00084.json",
+   "ops": 8,
+   "peak_kb": 14.8037109375
+  },
+  {
+   "graph": "transfer/00085.json",
+   "ops": 5,
+   "peak_kb": 13.5634765625
+  },
+  {
+   "graph": "transfer/00086.json",
+   "ops": 20,
+   "peak_kb": 72.228515625
+  },
+  {
+   "graph": "transfer/00087.json",
+   "ops": 17,
+   "peak_kb": 37.8955078125
+  },
+  {
+   "graph": "transfer/00088.json",
+   "ops": 28,
+   "peak_kb": 58.4970703125
+  },
+  {
+   "graph": "transfer/00089.json",
+   "ops": 26,
+   "peak_kb": 68.3759765625
+  },
+  {
+   "graph": "transfer/00090.json",
+   "ops": 60,
+   "peak_kb": 171.6748046875
+  },
+  {
+   "graph": "transfer/00091.json",
+   "ops": 61,
+   "peak_kb": 201.9912109375
+  },
+  {
+   "graph": "transfer/00092.json",
+   "ops": 96,
+   "peak_kb": 315.12890625
+  },
+  {
+   "graph": "transfer/00093.json",
+   "ops": 104,
+   "peak_kb": 489.7978515625
+  },
+  {
+   "graph": "transfer/00094.json",
+   "ops": 132,
+   "peak_kb": 613.244140625
+  },
+  {
+   "graph": "transfer/00095.json",
+   "ops": 115,
+   "peak_kb": 571.263671875
+  },
+  {
+   "graph": "transfer/00096.json",
+   "ops": 8,
+   "peak_kb": 13.8046875
+  },
+  {
+   "graph": "transfer/00097.json",
+   "ops": 4,
+   "peak_kb": 10.681640625
+  },
+  {
+   "graph": "transfer/00098.json",
+   "ops": 16,
+   "peak_kb": 31.6943359375
+  },
+  {
+   "graph": "transfer/00099.json",
+   "ops": 15,
+   "peak_kb": 33.7158203125
+  },
+  {
+   "graph": "benchmark/2",
+   "ops": 5,
+   "peak_kb": 10.9443359375
+  },
+  {
+   "graph": "benchmark/3",
+   "ops": 4,
+   "peak_kb": 10.0361328125
+  },
+  {
+   "graph": "benchmark/4",
+   "ops": 5,
+   "peak_kb": 10.6943359375
+  },
+  {
+   "graph": "benchmark/6",
+   "ops": 17,
+   "peak_kb": 31.0869140625
+  },
+  {
+   "graph": "benchmark/7",
+   "ops": 15,
+   "peak_kb": 31.228515625
+  },
+  {
+   "graph": "benchmark/8",
+   "ops": 20,
+   "peak_kb": 75.2392578125
+  },
+  {
+   "graph": "benchmark/10",
+   "ops": 28,
+   "peak_kb": 56.1904296875
+  },
+  {
+   "graph": "benchmark/11",
+   "ops": 26,
+   "peak_kb": 71.4912109375
+  },
+  {
+   "graph": "benchmark/12",
+   "ops": 31,
+   "peak_kb": 87.3388671875
+  },
+  {
+   "graph": "benchmark/14",
+   "ops": 63,
+   "peak_kb": 260.0703125
+  },
+  {
+   "graph": "benchmark/15",
+   "ops": 61,
+   "peak_kb": 174.3134765625
+  },
+  {
+   "graph": "benchmark/16",
+   "ops": 63,
+   "peak_kb": 147.9404296875
+  },
+  {
+   "graph": "benchmark/18",
+   "ops": 96,
+   "peak_kb": 480.68359375
+  },
+  {
+   "graph": "benchmark/19",
+   "ops": 103,
+   "peak_kb": 293.798828125
+  },
+  {
+   "graph": "benchmark/20",
+   "ops": 103,
+   "peak_kb": 507.2412109375
+  },
+  {
+   "graph": "benchmark/21",
+   "ops": 152,
+   "peak_kb": 976.455078125
+  },
+  {
+   "graph": "benchmark/22",
+   "ops": 150,
+   "peak_kb": 948.826171875
+  },
+  {
+   "graph": "benchmark/23",
+   "ops": 121,
+   "peak_kb": 786.904296875
+  },
+  {
+   "graph": "benchmark/24",
+   "ops": 112,
+   "peak_kb": 453.0
+  }
+ ]
+}

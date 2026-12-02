@@ -1,0 +1,22 @@
+validation greedy reference: 0.7367x baseline, 4.39 calls/op
+epoch 1: validation 0.8338x baseline (greedy 0.7367x), 0.64 calls/op, train calls 27781, 40s
+epoch 2: validation 0.8338x baseline (greedy 0.7367x), 0.64 calls/op, train calls 54503, 81s
+epoch 3: validation 0.8338x baseline (greedy 0.7367x), 0.64 calls/op, train calls 81091, 120s
+epoch 4: validation 0.8312x baseline (greedy 0.7367x), 0.65 calls/op, train calls 108896, 159s
+epoch 5: validation 0.8320x baseline (greedy 0.7367x), 0.66 calls/op, train calls 136539, 198s
+epoch 6: validation 0.7159x baseline (greedy 0.7367x), 0.66 calls/op, train calls 164757, 235s
+epoch 7: validation 0.7169x baseline (greedy 0.7367x), 0.66 calls/op, train calls 192467, 273s
+epoch 8: validation 0.7251x baseline (greedy 0.7367x), 0.66 calls/op, train calls 219787, 307s
+epoch 9: validation 0.7269x baseline (greedy 0.7367x), 0.80 calls/op, train calls 247235, 342s
+epoch 10: validation 0.7265x baseline (greedy 0.7367x), 0.81 calls/op, train calls 275198, 377s
+epoch 11: validation 0.7276x baseline (greedy 0.7367x), 0.78 calls/op, train calls 302804, 414s
+epoch 12: validation 0.8670x baseline (greedy 0.7367x), 0.59 calls/op, train calls 329401, 449s
+epoch 13: validation 0.7280x baseline (greedy 0.7367x), 0.60 calls/op, train calls 354395, 483s
+epoch 14: validation 0.7235x baseline (greedy 0.7367x), 0.64 calls/op, train calls 381394, 519s
+epoch 15: validation 0.7262x baseline (greedy 0.7367x), 0.75 calls/op, train calls 409116, 555s
+epoch 16: validation 0.7206x baseline (greedy 0.7367x), 0.61 calls/op, train calls 436493, 592s
+epoch 17: validation 0.7210x baseline (greedy 0.7367x), 0.61 calls/op, train calls 463793, 627s
+epoch 18: validation 0.7275x baseline (greedy 0.7367x), 0.60 calls/op, train calls 490050, 663s
+epoch 19: validation 0.7262x baseline (greedy 0.7367x), 0.57 calls/op, train calls 515289, 697s
+epoch 20: validation 0.7209x baseline (greedy 0.7367x), 0.58 calls/op, train calls 540901, 732s
+best epoch 6: 0.7159x; saved build/rl/m4go-v2-seed1

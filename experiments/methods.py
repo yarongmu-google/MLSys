@@ -1,11 +1,40 @@
+from functools import lru_cache
+
 from evaluator import Evaluator
+from scheduling import CountedEvaluator
+from scheduling.greedy import greedy as greedy_pass
+
+
+def _plain(schedule):
+    schedule = dict(schedule)
+    schedule.pop("subgraph_latencies", None)
+    return schedule
 
 
 def default(problem, cap, seed):
     with Evaluator(problem) as evaluator:
         schedule = evaluator.baseline()["schedule"]
-    schedule.pop("subgraph_latencies", None)
-    return dict(schedule=schedule, calls=1)
+    return dict(schedule=_plain(schedule), calls=1)
 
 
-METHODS = dict(default=default)
+def greedy(problem, cap, seed, shortlist=3, allowed=None):
+    """M2: one bounded greedy pass over the shared moves (scheduling/greedy.py). Deterministic, so seed is unused."""
+    with Evaluator(problem) as evaluator:
+        result = greedy_pass(problem, CountedEvaluator(evaluator, cap), shortlist=shortlist, allowed=allowed)
+    return dict(schedule=_plain(result["schedule"]), calls=result["calls"])
+
+
+@lru_cache(maxsize=None)
+def _policy(run):
+    from rl_scheduler import load          # torch lives in the optional `rl` dependency group
+    return load(run)
+
+
+def rl(problem, cap, seed, run="m4merge-seed{seed}", safe=True):
+    """M4: the frozen policy trained with this seed (docs/results/m4/runs), argmax, one pass."""
+    from rl_scheduler import schedule
+    result = schedule(problem, _policy(run.format(seed=seed)), safe=safe, cap=cap)
+    return dict(schedule=_plain(result["schedule"]), calls=result["calls"])
+
+
+METHODS = dict(default=default, greedy=greedy, rl=rl)

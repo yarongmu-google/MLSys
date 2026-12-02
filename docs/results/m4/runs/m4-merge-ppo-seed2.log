@@ -1,0 +1,22 @@
+validation greedy reference: 0.7367x baseline, 4.39 calls/op
+epoch 1: validation 0.8338x baseline (greedy 0.7367x), 0.53 calls/op, train calls 28623, 35s
+epoch 2: validation 0.7512x baseline (greedy 0.7367x), 0.79 calls/op, train calls 57642, 68s
+epoch 3: validation 0.7336x baseline (greedy 0.7367x), 0.77 calls/op, train calls 89875, 102s
+epoch 4: validation 0.7355x baseline (greedy 0.7367x), 0.69 calls/op, train calls 120827, 134s
+epoch 5: validation 0.7429x baseline (greedy 0.7367x), 0.71 calls/op, train calls 148830, 164s
+epoch 6: validation 0.7353x baseline (greedy 0.7367x), 0.62 calls/op, train calls 177787, 197s
+epoch 7: validation 0.7366x baseline (greedy 0.7367x), 0.73 calls/op, train calls 208274, 230s
+epoch 8: validation 0.7242x baseline (greedy 0.7367x), 0.60 calls/op, train calls 238115, 262s
+epoch 9: validation 0.7250x baseline (greedy 0.7367x), 0.61 calls/op, train calls 265212, 292s
+epoch 10: validation 0.7267x baseline (greedy 0.7367x), 0.79 calls/op, train calls 295018, 323s
+epoch 11: validation 0.7278x baseline (greedy 0.7367x), 0.66 calls/op, train calls 323652, 353s
+epoch 12: validation 0.7254x baseline (greedy 0.7367x), 0.64 calls/op, train calls 353638, 385s
+epoch 13: validation 0.7341x baseline (greedy 0.7367x), 0.81 calls/op, train calls 385393, 417s
+epoch 14: validation 0.7317x baseline (greedy 0.7367x), 0.74 calls/op, train calls 417218, 449s
+epoch 15: validation 0.7274x baseline (greedy 0.7367x), 0.82 calls/op, train calls 450742, 482s
+epoch 16: validation 0.7265x baseline (greedy 0.7367x), 0.80 calls/op, train calls 484594, 515s
+epoch 17: validation 0.7268x baseline (greedy 0.7367x), 0.73 calls/op, train calls 517352, 547s
+epoch 18: validation 0.7263x baseline (greedy 0.7367x), 0.70 calls/op, train calls 549491, 579s
+epoch 19: validation 0.7235x baseline (greedy 0.7367x), 0.60 calls/op, train calls 577335, 609s
+epoch 20: validation 0.7240x baseline (greedy 0.7367x), 0.57 calls/op, train calls 602686, 637s
+best epoch 19: 0.7235x; saved build/rl/m4-merge-ppo-seed2

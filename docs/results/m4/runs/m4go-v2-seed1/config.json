@@ -1,0 +1,59 @@
+{
+  "epochs": 20,
+  "seed": 1,
+  "batch": 16,
+  "lr": 0.0003,
+  "entropy": 0.01,
+  "hidden": 64,
+  "model": "go",
+  "critic": 0.5,
+  "topk": null,
+  "clip": 1.0,
+  "invalid_penalty": 0.0,
+  "name": "m4go-v2-seed1",
+  "limit": null,
+  "num_features": 21,
+  "tile_scales": [
+    [
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      1.0,
+      0.25
+    ],
+    [
+      0.5,
+      1.0,
+      1.0
+    ],
+    [
+      0.5,
+      1.0,
+      0.25
+    ],
+    [
+      1.0,
+      0.25,
+      0.25
+    ]
+  ],
+  "train_graphs": 805,
+  "train_benchmarks": [
+    1,
+    5,
+    9,
+    13,
+    17
+  ],
+  "validation_graphs": 100,
+  "calls_per_op_cap": 8,
+  "evaluator": "vnrc-1f19c2f-validated-v1",
+  "best_epoch": 6,
+  "best_validation_ratio": 0.7159205410645485,
+  "validation_greedy_ratio": 0.7367292433797973,
+  "offline_train_calls": 540901,
+  "offline_train_seconds": 732.179940123111
+}

@@ -1,0 +1,7953 @@
+{
+ "split": "transfer",
+ "safe": true,
+ "graphs": 100,
+ "greedy": {
+  "summary": {
+   "ratio": 0.755679362696423,
+   "worst": 1.0,
+   "calls_per_op": 3.512703344909523,
+   "ms_per_graph": 0.0,
+   "by_family": {
+    "attention": 0.803457765425135,
+    "pointwise_dag": 0.7107421494683179
+   }
+  },
+  "rows": [
+   {
+    "graph": "transfer/00000.json",
+    "ops": 8,
+    "ratio": 0.792136710125542,
+    "calls": 39
+   },
+   {
+    "graph": "transfer/00001.json",
+    "ops": 6,
+    "ratio": 0.39999999999999997,
+    "calls": 16
+   },
+   {
+    "graph": "transfer/00002.json",
+    "ops": 16,
+    "ratio": 0.7820160209028089,
+    "calls": 63
+   },
+   {
+    "graph": "transfer/00003.json",
+    "ops": 16,
+    "ratio": 0.7073170731707319,
+    "calls": 39
+   },
+   {
+    "graph": "transfer/00004.json",
+    "ops": 24,
+    "ratio": 0.9247483536552151,
+    "calls": 99
+   },
+   {
+    "graph": "transfer/00005.json",
+    "ops": 28,
+    "ratio": 0.5797250600961542,
+    "calls": 72
+   },
+   {
+    "graph": "transfer/00006.json",
+    "ops": 60,
+    "ratio": 0.8395403499608249,
+    "calls": 237
+   },
+   {
+    "graph": "transfer/00007.json",
+    "ops": 62,
+    "ratio": 0.9888911188617737,
+    "calls": 179
+   },
+   {
+    "graph": "transfer/00008.json",
+    "ops": 96,
+    "ratio": 0.9821157226245065,
+    "calls": 384
+   },
+   {
+    "graph": "transfer/00009.json",
+    "ops": 100,
+    "ratio": 0.9313867134755606,
+    "calls": 264
+   },
+   {
+    "graph": "transfer/00010.json",
+    "ops": 112,
+    "ratio": 0.9442120427215837,
+    "calls": 477
+   },
+   {
+    "graph": "transfer/00011.json",
+    "ops": 126,
+    "ratio": 1.0,
+    "calls": 391
+   },
+   {
+    "graph": "transfer/00012.json",
+    "ops": 8,
+    "ratio": 0.711267605633803,
+    "calls": 35
+   },
+   {
+    "graph": "transfer/00013.json",
+    "ops": 4,
+    "ratio": 0.5,
+    "calls": 10
+   },
+   {
+    "graph": "transfer/00014.json",
+    "ops": 12,
+    "ratio": 0.8057154605263158,
+    "calls": 53
+   },
+   {
+    "graph": "transfer/00015.json",
+    "ops": 17,
+    "ratio": 0.6666666666666669,
+    "calls": 43
+   },
+   {
+    "graph": "transfer/00016.json",
+    "ops": 28,
+    "ratio": 0.4710493329954568,
+    "calls": 146
+   },
+   {
+    "graph": "transfer/00017.json",
+    "ops": 28,
+    "ratio": 0.8357639720160669,
+    "calls": 70
+   },
+   {
+    "graph": "transfer/00018.json",
+    "ops": 60,
+    "ratio": 0.9165797705943693,
+    "calls": 250
+   },
+   {
+    "graph": "transfer/00019.json",
+    "ops": 63,
+    "ratio": 0.9587778770031706,
+    "calls": 165
+   },
+   {
+    "graph": "transfer/00020.json",
+    "ops": 100,
+    "ratio": 0.9343052711279594,
+    "calls": 395
+   },
+   {
+    "graph": "transfer/00021.json",
+    "ops": 101,
+    "ratio": 0.9680218763346464,
+    "calls": 248
+   },
+   {
+    "graph": "transfer/00022.json",
+    "ops": 120,
+    "ratio": 0.9761397878323376,
+    "calls": 513
+   },
+   {
+    "graph": "transfer/00023.json",
+    "ops": 124,
+    "ratio": 0.9756705906445285,
+    "calls": 303
+   },
+   {
+    "graph": "transfer/00024.json",
+    "ops": 8,
+    "ratio": 0.6184210526315791,
+    "calls": 35
+   },
+   {
+    "graph": "transfer/00025.json",
+    "ops": 5,
+    "ratio": 0.5833333333333334,
+    "calls": 12
+   },
+   {
+    "graph": "transfer/00026.json",
+    "ops": 12,
+    "ratio": 0.7937222579247061,
+    "calls": 58
+   },
+   {
+    "graph": "transfer/00027.json",
+    "ops": 16,
+    "ratio": 0.5764802631578947,
+    "calls": 41
+   },
+   {
+    "graph": "transfer/00028.json",
+    "ops": 24,
+    "ratio": 0.8982937298425346,
+    "calls": 99
+   },
+   {
+    "graph": "transfer/00029.json",
+    "ops": 27,
+    "ratio": 0.6291813926091268,
+    "calls": 70
+   },
+   {
+    "graph": "transfer/00030.json",
+    "ops": 60,
+    "ratio": 0.9141856392294221,
+    "calls": 243
+   },
+   {
+    "graph": "transfer/00031.json",
+    "ops": 62,
+    "ratio": 0.7932584675380945,
+    "calls": 157
+   },
+   {
+    "graph": "transfer/00032.json",
+    "ops": 96,
+    "ratio": 0.9669519135479756,
+    "calls": 384
+   },
+   {
+    "graph": "transfer/00033.json",
+    "ops": 96,
+    "ratio": 0.9505065756866724,
+    "calls": 242
+   },
+   {
+    "graph": "transfer/00034.json",
+    "ops": 144,
+    "ratio": 0.9617330692990365,
+    "calls": 639
+   },
+   {
+    "graph": "transfer/00035.json",
+    "ops": 152,
+    "ratio": 1.0,
+    "calls": 440
+   },
+   {
+    "graph": "transfer/00036.json",
+    "ops": 8,
+    "ratio": 0.7813634738116197,
+    "calls": 39
+   },
+   {
+    "graph": "transfer/00037.json",
+    "ops": 6,
+    "ratio": 0.25634765625,
+    "calls": 17
+   },
+   {
+    "graph": "transfer/00038.json",
+    "ops": 12,
+    "ratio": 0.5950762548851979,
+    "calls": 74
+   },
+   {
+    "graph": "transfer/00039.json",
+    "ops": 19,
+    "ratio": 0.5106382978723405,
+    "calls": 50
+   },
+   {
+    "graph": "transfer/00040.json",
+    "ops": 28,
+    "ratio": 0.7785325734167682,
+    "calls": 125
+   },
+   {
+    "graph": "transfer/00041.json",
+    "ops": 29,
+    "ratio": 0.9013318836640392,
+    "calls": 71
+   },
+   {
+    "graph": "transfer/00042.json",
+    "ops": 60,
+    "ratio": 0.8717876217404965,
+    "calls": 229
+   },
+   {
+    "graph": "transfer/00043.json",
+    "ops": 63,
+    "ratio": 0.6836448120915035,
+    "calls": 156
+   },
+   {
+    "graph": "transfer/00044.json",
+    "ops": 100,
+    "ratio": 0.5281773849436148,
+    "calls": 483
+   },
+   {
+    "graph": "transfer/00045.json",
+    "ops": 103,
+    "ratio": 1.0,
+    "calls": 293
+   },
+   {
+    "graph": "transfer/00046.json",
+    "ops": 124,
+    "ratio": 0.9821577409542754,
+    "calls": 503
+   },
+   {
+    "graph": "transfer/00047.json",
+    "ops": 148,
+    "ratio": 0.9973261506223784,
+    "calls": 421
+   },
+   {
+    "graph": "transfer/00048.json",
+    "ops": 8,
+    "ratio": 0.675776397515528,
+    "calls": 52
+   },
+   {
+    "graph": "transfer/00049.json",
+    "ops": 5,
+    "ratio": 0.5833333333333334,
+    "calls": 12
+   },
+   {
+    "graph": "transfer/00050.json",
+    "ops": 20,
+    "ratio": 0.7931057437006894,
+    "calls": 94
+   },
+   {
+    "graph": "transfer/00051.json",
+    "ops": 15,
+    "ratio": 0.5158097550675678,
+    "calls": 40
+   },
+   {
+    "graph": "transfer/00052.json",
+    "ops": 28,
+    "ratio": 0.32857081541186245,
+    "calls": 146
+   },
+   {
+    "graph": "transfer/00053.json",
+    "ops": 32,
+    "ratio": 0.6571670160060976,
+    "calls": 83
+   },
+   {
+    "graph": "transfer/00054.json",
+    "ops": 60,
+    "ratio": 0.8559031617265708,
+    "calls": 261
+   },
+   {
+    "graph": "transfer/00055.json",
+    "ops": 63,
+    "ratio": 0.8803997421018696,
+    "calls": 159
+   },
+   {
+    "graph": "transfer/00056.json",
+    "ops": 96,
+    "ratio": 0.9186894014520528,
+    "calls": 423
+   },
+   {
+    "graph": "transfer/00057.json",
+    "ops": 102,
+    "ratio": 0.9993835314839278,
+    "calls": 304
+   },
+   {
+    "graph": "transfer/00058.json",
+    "ops": 124,
+    "ratio": 0.9382590068006643,
+    "calls": 561
+   },
+   {
+    "graph": "transfer/00059.json",
+    "ops": 123,
+    "ratio": 0.9929831357547532,
+    "calls": 379
+   },
+   {
+    "graph": "transfer/00060.json",
+    "ops": 8,
+    "ratio": 0.5632469288289491,
+    "calls": 47
+   },
+   {
+    "graph": "transfer/00061.json",
+    "ops": 6,
+    "ratio": 0.42857142857142855,
+    "calls": 16
+   },
+   {
+    "graph": "transfer/00062.json",
+    "ops": 16,
+    "ratio": 0.9491116930917327,
+    "calls": 63
+   },
+   {
+    "graph": "transfer/00063.json",
+    "ops": 16,
+    "ratio": 0.5365853658536586,
+    "calls": 42
+   },
+   {
+    "graph": "transfer/00064.json",
+    "ops": 28,
+    "ratio": 0.8180393028966623,
+    "calls": 129
+   },
+   {
+    "graph": "transfer/00065.json",
+    "ops": 30,
+    "ratio": 0.8769666883680555,
+    "calls": 78
+   },
+   {
+    "graph": "transfer/00066.json",
+    "ops": 60,
+    "ratio": 0.9164477146593525,
+    "calls": 269
+   },
+   {
+    "graph": "transfer/00067.json",
+    "ops": 61,
+    "ratio": 0.8257166898100654,
+    "calls": 150
+   },
+   {
+    "graph": "transfer/00068.json",
+    "ops": 100,
+    "ratio": 0.37864004044489336,
+    "calls": 539
+   },
+   {
+    "graph": "transfer/00069.json",
+    "ops": 100,
+    "ratio": 0.9242497573795491,
+    "calls": 255
+   },
+   {
+    "graph": "transfer/00070.json",
+    "ops": 140,
+    "ratio": 0.8744304357443043,
+    "calls": 610
+   },
+   {
+    "graph": "transfer/00071.json",
+    "ops": 122,
+    "ratio": 0.9948636149316318,
+    "calls": 355
+   },
+   {
+    "graph": "transfer/00072.json",
+    "ops": 8,
+    "ratio": 0.736842105263158,
+    "calls": 39
+   },
+   {
+    "graph": "transfer/00073.json",
+    "ops": 6,
+    "ratio": 0.79061756231993,
+    "calls": 17
+   },
+   {
+    "graph": "transfer/00074.json",
+    "ops": 16,
+    "ratio": 0.9757010607215448,
+    "calls": 67
+   },
+   {
+    "graph": "transfer/00075.json",
+    "ops": 16,
+    "ratio": 0.731104800575658,
+    "calls": 40
+   },
+   {
+    "graph": "transfer/00076.json",
+    "ops": 28,
+    "ratio": 0.877554602383954,
+    "calls": 117
+   },
+   {
+    "graph": "transfer/00077.json",
+    "ops": 28,
+    "ratio": 0.5428571428571429,
+    "calls": 75
+   },
+   {
+    "graph": "transfer/00078.json",
+    "ops": 60,
+    "ratio": 0.9728579567866067,
+    "calls": 222
+   },
+   {
+    "graph": "transfer/00079.json",
+    "ops": 61,
+    "ratio": 0.8534216002654043,
+    "calls": 155
+   },
+   {
+    "graph": "transfer/00080.json",
+    "ops": 100,
+    "ratio": 0.920947267093824,
+    "calls": 395
+   },
+   {
+    "graph": "transfer/00081.json",
+    "ops": 96,
+    "ratio": 0.8845678680775633,
+    "calls": 237
+   },
+   {
+    "graph": "transfer/00082.json",
+    "ops": 140,
+    "ratio": 0.8787556872312196,
+    "calls": 575
+   },
+   {
+    "graph": "transfer/00083.json",
+    "ops": 113,
+    "ratio": 0.7913910964439655,
+    "calls": 283
+   },
+   {
+    "graph": "transfer/00084.json",
+    "ops": 8,
+    "ratio": 0.9484793627805937,
+    "calls": 38
+   },
+   {
+    "graph": "transfer/00085.json",
+    "ops": 5,
+    "ratio": 0.16666666666666666,
+    "calls": 14
+   },
+   {
+    "graph": "transfer/00086.json",
+    "ops": 20,
+    "ratio": 0.6992280116082776,
+    "calls": 96
+   },
+   {
+    "graph": "transfer/00087.json",
+    "ops": 17,
+    "ratio": 0.5609756097560975,
+    "calls": 44
+   },
+   {
+    "graph": "transfer/00088.json",
+    "ops": 28,
+    "ratio": 0.8493975903614458,
+    "calls": 117
+   },
+   {
+    "graph": "transfer/00089.json",
+    "ops": 26,
+    "ratio": 0.9614606621952518,
+    "calls": 75
+   },
+   {
+    "graph": "transfer/00090.json",
+    "ops": 60,
+    "ratio": 0.8968024845032768,
+    "calls": 250
+   },
+   {
+    "graph": "transfer/00091.json",
+    "ops": 61,
+    "ratio": 0.9311778747957514,
+    "calls": 182
+   },
+   {
+    "graph": "transfer/00092.json",
+    "ops": 96,
+    "ratio": 0.9896060735410697,
+    "calls": 377
+   },
+   {
+    "graph": "transfer/00093.json",
+    "ops": 104,
+    "ratio": 0.9829341382015708,
+    "calls": 257
+   },
+   {
+    "graph": "transfer/00094.json",
+    "ops": 132,
+    "ratio": 0.9711815945345214,
+    "calls": 661
+   },
+   {
+    "graph": "transfer/00095.json",
+    "ops": 115,
+    "ratio": 0.9759526962407122,
+    "calls": 283
+   },
+   {
+    "graph": "transfer/00096.json",
+    "ops": 8,
+    "ratio": 0.7580645161290323,
+    "calls": 35
+   },
+   {
+    "graph": "transfer/00097.json",
+    "ops": 4,
+    "ratio": 0.41748046875,
+    "calls": 11
+   },
+   {
+    "graph": "transfer/00098.json",
+    "ops": 16,
+    "ratio": 0.9096573208722741,
+    "calls": 76
+   },
+   {
+    "graph": "transfer/00099.json",
+    "ops": 15,
+    "ratio": 0.4736842105263158,
+    "calls": 41
+   }
+  ]
+ },
+ "runs": {
+  "m4-merge-ppo-seed0": {
+   "full": {
+    "summary": {
+     "ratio": 0.7824898206447843,
+     "worst": 1.0,
+     "calls_per_op": 0.6949369402303053,
+     "ms_per_graph": 36.21634335722774,
+     "by_family": {
+      "attention": 0.8214815660760699,
+      "pointwise_dag": 0.745348824243742
+     }
+    },
+    "rows": [
+     {
+      "graph": "transfer/00000.json",
+      "ops": 8,
+      "ratio": 0.9043266828898809,
+      "calls": 8,
+      "invalid": 2,
+      "seconds": 0.002338541205972433
+     },
+     {
+      "graph": "transfer/00001.json",
+      "ops": 6,
+      "ratio": 0.39999999999999997,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.0008887909352779388
+     },
+     {
+      "graph": "transfer/00002.json",
+      "ops": 16,
+      "ratio": 0.8428163784508543,
+      "calls": 12,
+      "invalid": 0,
+      "seconds": 0.003797250334173441
+     },
+     {
+      "graph": "transfer/00003.json",
+      "ops": 16,
+      "ratio": 0.7073170731707319,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.0025551668368279934
+     },
+     {
+      "graph": "transfer/00004.json",
+      "ops": 24,
+      "ratio": 0.9247483536552151,
+      "calls": 16,
+      "invalid": 0,
+      "seconds": 0.005751791875809431
+     },
+     {
+      "graph": "transfer/00005.json",
+      "ops": 28,
+      "ratio": 0.5797250600961542,
+      "calls": 16,
+      "invalid": 0,
+      "seconds": 0.006439500022679567
+     },
+     {
+      "graph": "transfer/00006.json",
+      "ops": 60,
+      "ratio": 0.8395403499608249,
+      "calls": 39,
+      "invalid": 0,
+      "seconds": 0.027272040955722332
+     },
+     {
+      "graph": "transfer/00007.json",
+      "ops": 62,
+      "ratio": 1.0,
+      "calls": 73,
+      "invalid": 72,
+      "seconds": 0.048166874796152115
+     },
+     {
+      "graph": "transfer/00008.json",
+      "ops": 96,
+      "ratio": 0.9821157226245065,
+      "calls": 58,
+      "invalid": 0,
+      "seconds": 0.054881874937564135
+     },
+     {
+      "graph": "transfer/00009.json",
+      "ops": 100,
+      "ratio": 0.9313867134755606,
+      "calls": 62,
+      "invalid": 1,
+      "seconds": 0.049891917034983635
+     },
+     {
+      "graph": "transfer/00010.json",
+      "ops": 112,
+      "ratio": 0.9466981204150678,
+      "calls": 63,
+      "invalid": 0,
+      "seconds": 0.06827141670510173
+     },
+     {
+      "graph": "transfer/00011.json",
+      "ops": 126,
+      "ratio": 1.0,
+      "calls": 178,
+      "invalid": 177,
+      "seconds": 0.2150287083350122
+     },
+     {
+      "graph": "transfer/00012.json",
+      "ops": 8,
+      "ratio": 0.7605633802816902,
+      "calls": 8,
+      "invalid": 0,
+      "seconds": 0.0019402499310672283
+     },
+     {
+      "graph": "transfer/00013.json",
+      "ops": 4,
+      "ratio": 0.5,
+      "calls": 2,
+      "invalid": 0,
+      "seconds": 0.0005212090909481049
+     },
+     {
+      "graph": "transfer/00014.json",
+      "ops": 12,
+      "ratio": 0.8311060855263158,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.0026055420748889446
+     },
+     {
+      "graph": "transfer/00015.json",
+      "ops": 17,
+      "ratio": 0.6666666666666669,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.0029918747022747993
+     },
+     {
+      "graph": "transfer/00016.json",
+      "ops": 28,
+      "ratio": 0.46416321248212583,
+      "calls": 26,
+      "invalid": 6,
+      "seconds": 0.00933487480506301
+     },
+     {
+      "graph": "transfer/00017.json",
+      "ops": 28,
+      "ratio": 0.8357639720160669,
+      "calls": 14,
+      "invalid": 0,
+      "seconds": 0.005767083261162043
+     },
+     {
+      "graph": "transfer/00018.json",
+      "ops": 60,
+      "ratio": 0.9165797705943693,
+      "calls": 36,
+      "invalid": 0,
+      "seconds": 0.025134583935141563
+     },
+     {
+      "graph": "transfer/00019.json",
+      "ops": 63,
+      "ratio": 0.9587778770031706,
+      "calls": 39,
+      "invalid": 0,
+      "seconds": 0.02361174998804927
+     },
+     {
+      "graph": "transfer/00020.json",
+      "ops": 100,
+      "ratio": 0.9343052711279594,
+      "calls": 61,
+      "invalid": 0,
+      "seconds": 0.059379749931395054
+     },
+     {
+      "graph": "transfer/00021.json",
+      "ops": 101,
+      "ratio": 0.9680218763346464,
+      "calls": 46,
+      "invalid": 0,
+      "seconds": 0.045955666806548834
+     },
+     {
+      "graph": "transfer/00022.json",
+      "ops": 120,
+      "ratio": 0.9761397878323376,
+      "calls": 89,
+      "invalid": 0,
+      "seconds": 0.10049612494185567
+     },
+     {
+      "graph": "transfer/00023.json",
+      "ops": 124,
+      "ratio": 0.9756705906445285,
+      "calls": 55,
+      "invalid": 0,
+      "seconds": 0.06522816698998213
+     },
+     {
+      "graph": "transfer/00024.json",
+      "ops": 8,
+      "ratio": 0.7105263157894738,
+      "calls": 8,
+      "invalid": 0,
+      "seconds": 0.0017587090842425823
+     },
+     {
+      "graph": "transfer/00025.json",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 4,
+      "invalid": 4,
+      "seconds": 0.001161500345915556
+     },
+     {
+      "graph": "transfer/00026.json",
+      "ops": 12,
+      "ratio": 0.810147995097966,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.002487999852746725
+     },
+     {
+      "graph": "transfer/00027.json",
+      "ops": 16,
+      "ratio": 0.5764802631578947,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.002646166831254959
+     },
+     {
+      "graph": "transfer/00028.json",
+      "ops": 24,
+      "ratio": 0.9159181725479035,
+      "calls": 16,
+      "invalid": 0,
+      "seconds": 0.005718875210732222
+     },
+     {
+      "graph": "transfer/00029.json",
+      "ops": 27,
+      "ratio": 0.6291813926091268,
+      "calls": 16,
+      "invalid": 0,
+      "seconds": 0.0057466658763587475
+     },
+     {
+      "graph": "transfer/00030.json",
+      "ops": 60,
+      "ratio": 0.9141856392294221,
+      "calls": 37,
+      "invalid": 0,
+      "seconds": 0.024804249871522188
+     },
+     {
+      "graph": "transfer/00031.json",
+      "ops": 62,
+      "ratio": 0.7932584675380945,
+      "calls": 33,
+      "invalid": 0,
+      "seconds": 0.020437290892004967
+     },
+     {
+      "graph": "transfer/00032.json",
+      "ops": 96,
+      "ratio": 0.9814157127965509,
+      "calls": 64,
+      "invalid": 0,
+      "seconds": 0.06296995934098959
+     },
+     {
+      "graph": "transfer/00033.json",
+      "ops": 96,
+      "ratio": 0.9505065756866724,
+      "calls": 50,
+      "invalid": 0,
+      "seconds": 0.04327412508428097
+     },
+     {
+      "graph": "transfer/00034.json",
+      "ops": 144,
+      "ratio": 0.9617330692990365,
+      "calls": 108,
+      "invalid": 0,
+      "seconds": 0.150153832975775
+     },
+     {
+      "graph": "transfer/00035.json",
+      "ops": 152,
+      "ratio": 1.0,
+      "calls": 184,
+      "invalid": 176,
+      "seconds": 0.261483833193779
+     },
+     {
+      "graph": "transfer/00036.json",
+      "ops": 8,
+      "ratio": 0.87939453125,
+      "calls": 8,
+      "invalid": 0,
+      "seconds": 0.002167500089854002
+     },
+     {
+      "graph": "transfer/00037.json",
+      "ops": 6,
+      "ratio": 0.25634765625,
+      "calls": 5,
+      "invalid": 0,
+      "seconds": 0.0009236251935362816
+     },
+     {
+      "graph": "transfer/00038.json",
+      "ops": 12,
+      "ratio": 0.6096726917440156,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.0021790419705212116
+     },
+     {
+      "graph": "transfer/00039.json",
+      "ops": 19,
+      "ratio": 0.5106382978723405,
+      "calls": 12,
+      "invalid": 0,
+      "seconds": 0.003969499841332436
+     },
+     {
+      "graph": "transfer/00040.json",
+      "ops": 28,
+      "ratio": 0.7913659024225583,
+      "calls": 17,
+      "invalid": 0,
+      "seconds": 0.007138125132769346
+     },
+     {
+      "graph": "transfer/00041.json",
+      "ops": 29,
+      "ratio": 0.9013318836640392,
+      "calls": 13,
+      "invalid": 0,
+      "seconds": 0.00616829190403223
+     },
+     {
+      "graph": "transfer/00042.json",
+      "ops": 60,
+      "ratio": 0.9058509360388833,
+      "calls": 44,
+      "invalid": 0,
+      "seconds": 0.032868582755327225
+     },
+     {
+      "graph": "transfer/00043.json",
+      "ops": 63,
+      "ratio": 0.7254901960784316,
+      "calls": 29,
+      "invalid": 4,
+      "seconds": 0.021458332892507315
+     },
+     {
+      "graph": "transfer/00044.json",
+      "ops": 100,
+      "ratio": 0.5286040841206949,
+      "calls": 97,
+      "invalid": 31,
+      "seconds": 0.09453233424574137
+     },
+     {
+      "graph": "transfer/00045.json",
+      "ops": 103,
+      "ratio": 1.0,
+      "calls": 109,
+      "invalid": 86,
+      "seconds": 0.10695537505671382
+     },
+     {
+      "graph": "transfer/00046.json",
+      "ops": 124,
+      "ratio": 0.982673847626367,
+      "calls": 73,
+      "invalid": 1,
+      "seconds": 0.09102895809337497
+     },
+     {
+      "graph": "transfer/00047.json",
+      "ops": 148,
+      "ratio": 1.0,
+      "calls": 164,
+      "invalid": 156,
+      "seconds": 0.22609291691333055
+     },
+     {
+      "graph": "transfer/00048.json",
+      "ops": 8,
+      "ratio": 0.6956521739130435,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.0016256249509751797
+     },
+     {
+      "graph": "transfer/00049.json",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 6,
+      "invalid": 5,
+      "seconds": 0.0014203330501914024
+     },
+     {
+      "graph": "transfer/00050.json",
+      "ops": 20,
+      "ratio": 0.7996622464957605,
+      "calls": 14,
+      "invalid": 1,
+      "seconds": 0.005016792099922895
+     },
+     {
+      "graph": "transfer/00051.json",
+      "ops": 15,
+      "ratio": 0.5158097550675678,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.0027489159256219864
+     },
+     {
+      "graph": "transfer/00052.json",
+      "ops": 28,
+      "ratio": 0.3103243485018253,
+      "calls": 20,
+      "invalid": 0,
+      "seconds": 0.008103624917566776
+     },
+     {
+      "graph": "transfer/00053.json",
+      "ops": 32,
+      "ratio": 0.6571670160060976,
+      "calls": 19,
+      "invalid": 0,
+      "seconds": 0.007894250098615885
+     },
+     {
+      "graph": "transfer/00054.json",
+      "ops": 60,
+      "ratio": 0.857610748500357,
+      "calls": 34,
+      "invalid": 0,
+      "seconds": 0.023306834045797586
+     },
+     {
+      "graph": "transfer/00055.json",
+      "ops": 63,
+      "ratio": 0.8803997421018696,
+      "calls": 31,
+      "invalid": 1,
+      "seconds": 0.02196966717019677
+     },
+     {
+      "graph": "transfer/00056.json",
+      "ops": 96,
+      "ratio": 0.919225700207069,
+      "calls": 52,
+      "invalid": 0,
+      "seconds": 0.052056875079870224
+     },
+     {
+      "graph": "transfer/00057.json",
+      "ops": 102,
+      "ratio": 1.0,
+      "calls": 138,
+      "invalid": 137,
+      "seconds": 0.13333983393386006
+     },
+     {
+      "graph": "transfer/00058.json",
+      "ops": 124,
+      "ratio": 0.9578426264418335,
+      "calls": 66,
+      "invalid": 0,
+      "seconds": 0.08068945771083236
+     },
+     {
+      "graph": "transfer/00059.json",
+      "ops": 123,
+      "ratio": 1.0,
+      "calls": 89,
+      "invalid": 88,
+      "seconds": 0.12051195790991187
+     },
+     {
+      "graph": "transfer/00060.json",
+      "ops": 8,
+      "ratio": 0.5640272399519294,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.001525708008557558
+     },
+     {
+      "graph": "transfer/00061.json",
+      "ops": 6,
+      "ratio": 0.42857142857142855,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.0008959169499576092
+     },
+     {
+      "graph": "transfer/00062.json",
+      "ops": 16,
+      "ratio": 0.9645691770479425,
+      "calls": 13,
+      "invalid": 0,
+      "seconds": 0.004244249779731035
+     },
+     {
+      "graph": "transfer/00063.json",
+      "ops": 16,
+      "ratio": 0.5365853658536586,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.0028887088410556316
+     },
+     {
+      "graph": "transfer/00064.json",
+      "ops": 28,
+      "ratio": 0.8202944898266011,
+      "calls": 18,
+      "invalid": 2,
+      "seconds": 0.007380208000540733
+     },
+     {
+      "graph": "transfer/00065.json",
+      "ops": 30,
+      "ratio": 1.0,
+      "calls": 17,
+      "invalid": 17,
+      "seconds": 0.009447542019188404
+     },
+     {
+      "graph": "transfer/00066.json",
+      "ops": 60,
+      "ratio": 0.9172619009054452,
+      "calls": 34,
+      "invalid": 0,
+      "seconds": 0.02236691676080227
+     },
+     {
+      "graph": "transfer/00067.json",
+      "ops": 61,
+      "ratio": 0.8257166898100654,
+      "calls": 28,
+      "invalid": 0,
+      "seconds": 0.019504958763718605
+     },
+     {
+      "graph": "transfer/00068.json",
+      "ops": 100,
+      "ratio": 0.3604665051833907,
+      "calls": 70,
+      "invalid": 5,
+      "seconds": 0.07166975038126111
+     },
+     {
+      "graph": "transfer/00069.json",
+      "ops": 100,
+      "ratio": 0.9242497573795491,
+      "calls": 55,
+      "invalid": 0,
+      "seconds": 0.04861204186454415
+     },
+     {
+      "graph": "transfer/00070.json",
+      "ops": 140,
+      "ratio": 0.8748657060700861,
+      "calls": 78,
+      "invalid": 0,
+      "seconds": 0.10686920816078782
+     },
+     {
+      "graph": "transfer/00071.json",
+      "ops": 122,
+      "ratio": 1.0,
+      "calls": 40,
+      "invalid": 23,
+      "seconds": 0.06514295842498541
+     },
+     {
+      "graph": "transfer/00072.json",
+      "ops": 8,
+      "ratio": 0.8421052631578948,
+      "calls": 8,
+      "invalid": 1,
+      "seconds": 0.0019666249863803387
+     },
+     {
+      "graph": "transfer/00073.json",
+      "ops": 6,
+      "ratio": 0.8717274207691345,
+      "calls": 6,
+      "invalid": 4,
+      "seconds": 0.0013889172114431858
+     },
+     {
+      "graph": "transfer/00074.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 17,
+      "invalid": 4,
+      "seconds": 0.00534904096275568
+     },
+     {
+      "graph": "transfer/00075.json",
+      "ops": 16,
+      "ratio": 0.731104800575658,
+      "calls": 8,
+      "invalid": 0,
+      "seconds": 0.002769291866570711
+     },
+     {
+      "graph": "transfer/00076.json",
+      "ops": 28,
+      "ratio": 0.8822419902837992,
+      "calls": 18,
+      "invalid": 0,
+      "seconds": 0.008193416986614466
+     },
+     {
+      "graph": "transfer/00077.json",
+      "ops": 28,
+      "ratio": 0.5428571428571429,
+      "calls": 19,
+      "invalid": 0,
+      "seconds": 0.006376958917826414
+     },
+     {
+      "graph": "transfer/00078.json",
+      "ops": 60,
+      "ratio": 0.9745704956830435,
+      "calls": 46,
+      "invalid": 0,
+      "seconds": 0.034296042285859585
+     },
+     {
+      "graph": "transfer/00079.json",
+      "ops": 61,
+      "ratio": 0.8534216002654043,
+      "calls": 33,
+      "invalid": 0,
+      "seconds": 0.020743832923471928
+     },
+     {
+      "graph": "transfer/00080.json",
+      "ops": 100,
+      "ratio": 0.920947267093824,
+      "calls": 61,
+      "invalid": 0,
+      "seconds": 0.06623604195192456
+     },
+     {
+      "graph": "transfer/00081.json",
+      "ops": 96,
+      "ratio": 0.8845678680775633,
+      "calls": 45,
+      "invalid": 0,
+      "seconds": 0.044229083228856325
+     },
+     {
+      "graph": "transfer/00082.json",
+      "ops": 140,
+      "ratio": 0.8946667182338637,
+      "calls": 81,
+      "invalid": 0,
+      "seconds": 0.11808104114606977
+     },
+     {
+      "graph": "transfer/00083.json",
+      "ops": 113,
+      "ratio": 0.7913910964439655,
+      "calls": 57,
+      "invalid": 0,
+      "seconds": 0.058180540800094604
+     },
+     {
+      "graph": "transfer/00084.json",
+      "ops": 8,
+      "ratio": 0.9484793627805937,
+      "calls": 7,
+      "invalid": 1,
+      "seconds": 0.0018500001169741154
+     },
+     {
+      "graph": "transfer/00085.json",
+      "ops": 5,
+      "ratio": 0.16666666666666666,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.0007511251606047153
+     },
+     {
+      "graph": "transfer/00086.json",
+      "ops": 20,
+      "ratio": 0.7574970125756342,
+      "calls": 17,
+      "invalid": 1,
+      "seconds": 0.004973375238478184
+     },
+     {
+      "graph": "transfer/00087.json",
+      "ops": 17,
+      "ratio": 0.5609756097560975,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.003029082901775837
+     },
+     {
+      "graph": "transfer/00088.json",
+      "ops": 28,
+      "ratio": 0.8586312462966621,
+      "calls": 15,
+      "invalid": 0,
+      "seconds": 0.006675874814391136
+     },
+     {
+      "graph": "transfer/00089.json",
+      "ops": 26,
+      "ratio": 1.0,
+      "calls": 32,
+      "invalid": 31,
+      "seconds": 0.011990000028163195
+     },
+     {
+      "graph": "transfer/00090.json",
+      "ops": 60,
+      "ratio": 0.9066769635198425,
+      "calls": 38,
+      "invalid": 0,
+      "seconds": 0.02645199978724122
+     },
+     {
+      "graph": "transfer/00091.json",
+      "ops": 61,
+      "ratio": 1.0,
+      "calls": 68,
+      "invalid": 67,
+      "seconds": 0.043283000122755766
+     },
+     {
+      "graph": "transfer/00092.json",
+      "ops": 96,
+      "ratio": 0.9896060735410697,
+      "calls": 59,
+      "invalid": 0,
+      "seconds": 0.05845820810645819
+     },
+     {
+      "graph": "transfer/00093.json",
+      "ops": 104,
+      "ratio": 0.9829341382015708,
+      "calls": 49,
+      "invalid": 0,
+      "seconds": 0.04924237495288253
+     },
+     {
+      "graph": "transfer/00094.json",
+      "ops": 132,
+      "ratio": 0.9711815945345214,
+      "calls": 104,
+      "invalid": 34,
+      "seconds": 0.15053183399140835
+     },
+     {
+      "graph": "transfer/00095.json",
+      "ops": 115,
+      "ratio": 0.9759526962407122,
+      "calls": 53,
+      "invalid": 0,
+      "seconds": 0.06124645797535777
+     },
+     {
+      "graph": "transfer/00096.json",
+      "ops": 8,
+      "ratio": 0.8870967741935483,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.001531374640762806
+     },
+     {
+      "graph": "transfer/00097.json",
+      "ops": 4,
+      "ratio": 1.0,
+      "calls": 6,
+      "invalid": 5,
+      "seconds": 0.0012005418539047241
+     },
+     {
+      "graph": "transfer/00098.json",
+      "ops": 16,
+      "ratio": 0.9151090342679129,
+      "calls": 13,
+      "invalid": 0,
+      "seconds": 0.004219875205308199
+     },
+     {
+      "graph": "transfer/00099.json",
+      "ops": 15,
+      "ratio": 0.4736842105263158,
+      "calls": 11,
+      "invalid": 0,
+      "seconds": 0.002779499627649784
+     }
+    ]
+   },
+   "fuse_only": {
+    "summary": {
+     "ratio": 0.8166189820688188,
+     "worst": 1.0,
+     "calls_per_op": 0.48619996344361177,
+     "ms_per_graph": 27.69012661650777,
+     "by_family": {
+      "attention": 0.9109631766971137,
+      "pointwise_dag": 0.7320455743260413
+     }
+    },
+    "rows": [
+     {
+      "graph": "transfer/00000.json",
+      "ops": 8,
+      "ratio": 0.9043266828898809,
+      "calls": 4,
+      "invalid": 2,
+      "seconds": 0.0014133341610431671
+     },
+     {
+      "graph": "transfer/00001.json",
+      "ops": 6,
+      "ratio": 0.39999999999999997,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.0009095002897083759
+     },
+     {
+      "graph": "transfer/00002.json",
+      "ops": 16,
+      "ratio": 0.8428163784508543,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.0028170840814709663
+     },
+     {
+      "graph": "transfer/00003.json",
+      "ops": 16,
+      "ratio": 0.7073170731707319,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.0027055409736931324
+     },
+     {
+      "graph": "transfer/00004.json",
+      "ops": 24,
+      "ratio": 0.9247483536552151,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.004168374929577112
+     },
+     {
+      "graph": "transfer/00005.json",
+      "ops": 28,
+      "ratio": 0.5797250600961542,
+      "calls": 16,
+      "invalid": 0,
+      "seconds": 0.0070142499171197414
+     },
+     {
+      "graph": "transfer/00006.json",
+      "ops": 60,
+      "ratio": 0.8395403499608249,
+      "calls": 17,
+      "invalid": 0,
+      "seconds": 0.01760983280837536
+     },
+     {
+      "graph": "transfer/00007.json",
+      "ops": 62,
+      "ratio": 1.0,
+      "calls": 36,
+      "invalid": 36,
+      "seconds": 0.029747833032160997
+     },
+     {
+      "graph": "transfer/00008.json",
+      "ops": 96,
+      "ratio": 0.9821157226245065,
+      "calls": 28,
+      "invalid": 0,
+      "seconds": 0.038044499699026346
+     },
+     {
+      "graph": "transfer/00009.json",
+      "ops": 100,
+      "ratio": 0.9313867134755606,
+      "calls": 62,
+      "invalid": 1,
+      "seconds": 0.053463957738131285
+     },
+     {
+      "graph": "transfer/00010.json",
+      "ops": 112,
+      "ratio": 0.9466981204150678,
+      "calls": 45,
+      "invalid": 0,
+      "seconds": 0.05725695798173547
+     },
+     {
+      "graph": "transfer/00011.json",
+      "ops": 126,
+      "ratio": 1.0,
+      "calls": 52,
+      "invalid": 52,
+      "seconds": 0.08823829237371683
+     },
+     {
+      "graph": "transfer/00012.json",
+      "ops": 8,
+      "ratio": 0.7605633802816902,
+      "calls": 5,
+      "invalid": 0,
+      "seconds": 0.0015842919237911701
+     },
+     {
+      "graph": "transfer/00013.json",
+      "ops": 4,
+      "ratio": 0.5,
+      "calls": 2,
+      "invalid": 0,
+      "seconds": 0.000537083949893713
+     },
+     {
+      "graph": "transfer/00014.json",
+      "ops": 12,
+      "ratio": 0.8311060855263158,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.0023111668415367603
+     },
+     {
+      "graph": "transfer/00015.json",
+      "ops": 17,
+      "ratio": 0.6666666666666669,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.0030846670269966125
+     },
+     {
+      "graph": "transfer/00016.json",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 17,
+      "invalid": 17,
+      "seconds": 0.00912195909768343
+     },
+     {
+      "graph": "transfer/00017.json",
+      "ops": 28,
+      "ratio": 0.8357639720160669,
+      "calls": 14,
+      "invalid": 0,
+      "seconds": 0.005985208321362734
+     },
+     {
+      "graph": "transfer/00018.json",
+      "ops": 60,
+      "ratio": 0.9165797705943693,
+      "calls": 22,
+      "invalid": 0,
+      "seconds": 0.018877374939620495
+     },
+     {
+      "graph": "transfer/00019.json",
+      "ops": 63,
+      "ratio": 0.9587778770031706,
+      "calls": 39,
+      "invalid": 0,
+      "seconds": 0.02291212510317564
+     },
+     {
+      "graph": "transfer/00020.json",
+      "ops": 100,
+      "ratio": 0.9343052711279594,
+      "calls": 27,
+      "invalid": 0,
+      "seconds": 0.039057249668985605
+     },
+     {
+      "graph": "transfer/00021.json",
+      "ops": 101,
+      "ratio": 0.9680218763346464,
+      "calls": 46,
+      "invalid": 0,
+      "seconds": 0.045477291103452444
+     },
+     {
+      "graph": "transfer/00022.json",
+      "ops": 120,
+      "ratio": 0.9761397878323376,
+      "calls": 71,
+      "invalid": 0,
+      "seconds": 0.08257237495854497
+     },
+     {
+      "graph": "transfer/00023.json",
+      "ops": 124,
+      "ratio": 0.9756705906445285,
+      "calls": 55,
+      "invalid": 0,
+      "seconds": 0.06556920800358057
+     },
+     {
+      "graph": "transfer/00024.json",
+      "ops": 8,
+      "ratio": 0.7105263157894738,
+      "calls": 5,
+      "invalid": 0,
+      "seconds": 0.0015093754045665264
+     },
+     {
+      "graph": "transfer/00025.json",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 2,
+      "invalid": 2,
+      "seconds": 0.0010675000958144665
+     },
+     {
+      "graph": "transfer/00026.json",
+      "ops": 12,
+      "ratio": 0.810147995097966,
+      "calls": 8,
+      "invalid": 0,
+      "seconds": 0.0023918338119983673
+     },
+     {
+      "graph": "transfer/00027.json",
+      "ops": 16,
+      "ratio": 0.5764802631578947,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.0027562077157199383
+     },
+     {
+      "graph": "transfer/00028.json",
+      "ops": 24,
+      "ratio": 0.9159181725479035,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.00414070812985301
+     },
+     {
+      "graph": "transfer/00029.json",
+      "ops": 27,
+      "ratio": 0.6291813926091268,
+      "calls": 16,
+      "invalid": 0,
+      "seconds": 0.005887666717171669
+     },
+     {
+      "graph": "transfer/00030.json",
+      "ops": 60,
+      "ratio": 0.9141856392294221,
+      "calls": 19,
+      "invalid": 0,
+      "seconds": 0.017033874988555908
+     },
+     {
+      "graph": "transfer/00031.json",
+      "ops": 62,
+      "ratio": 0.7932584675380945,
+      "calls": 33,
+      "invalid": 0,
+      "seconds": 0.02082099998369813
+     },
+     {
+      "graph": "transfer/00032.json",
+      "ops": 96,
+      "ratio": 0.9814157127965509,
+      "calls": 34,
+      "invalid": 0,
+      "seconds": 0.04300299985334277
+     },
+     {
+      "graph": "transfer/00033.json",
+      "ops": 96,
+      "ratio": 0.9505065756866724,
+      "calls": 50,
+      "invalid": 0,
+      "seconds": 0.046336083207279444
+     },
+     {
+      "graph": "transfer/00034.json",
+      "ops": 144,
+      "ratio": 0.9617330692990365,
+      "calls": 99,
+      "invalid": 0,
+      "seconds": 0.13312862487509847
+     },
+     {
+      "graph": "transfer/00035.json",
+      "ops": 152,
+      "ratio": 1.0,
+      "calls": 103,
+      "invalid": 92,
+      "seconds": 0.16168158408254385
+     },
+     {
+      "graph": "transfer/00036.json",
+      "ops": 8,
+      "ratio": 0.87939453125,
+      "calls": 5,
+      "invalid": 0,
+      "seconds": 0.0019978750497102737
+     },
+     {
+      "graph": "transfer/00037.json",
+      "ops": 6,
+      "ratio": 0.25634765625,
+      "calls": 5,
+      "invalid": 0,
+      "seconds": 0.0010994169861078262
+     },
+     {
+      "graph": "transfer/00038.json",
+      "ops": 12,
+      "ratio": 0.9316682950659502,
+      "calls": 11,
+      "invalid": 10,
+      "seconds": 0.0036169588565826416
+     },
+     {
+      "graph": "transfer/00039.json",
+      "ops": 19,
+      "ratio": 0.5106382978723405,
+      "calls": 12,
+      "invalid": 0,
+      "seconds": 0.003987083211541176
+     },
+     {
+      "graph": "transfer/00040.json",
+      "ops": 28,
+      "ratio": 0.7913659024225583,
+      "calls": 14,
+      "invalid": 0,
+      "seconds": 0.006032583303749561
+     },
+     {
+      "graph": "transfer/00041.json",
+      "ops": 29,
+      "ratio": 0.9013318836640392,
+      "calls": 13,
+      "invalid": 0,
+      "seconds": 0.006390375085175037
+     },
+     {
+      "graph": "transfer/00042.json",
+      "ops": 60,
+      "ratio": 0.9058509360388833,
+      "calls": 18,
+      "invalid": 0,
+      "seconds": 0.019848749972879887
+     },
+     {
+      "graph": "transfer/00043.json",
+      "ops": 63,
+      "ratio": 0.7254901960784316,
+      "calls": 29,
+      "invalid": 4,
+      "seconds": 0.022451207973062992
+     },
+     {
+      "graph": "transfer/00044.json",
+      "ops": 100,
+      "ratio": 0.9995733008229198,
+      "calls": 64,
+      "invalid": 63,
+      "seconds": 0.07637104205787182
+     },
+     {
+      "graph": "transfer/00045.json",
+      "ops": 103,
+      "ratio": 1.0,
+      "calls": 43,
+      "invalid": 41,
+      "seconds": 0.05700416723266244
+     },
+     {
+      "graph": "transfer/00046.json",
+      "ops": 124,
+      "ratio": 0.982673847626367,
+      "calls": 39,
+      "invalid": 1,
+      "seconds": 0.061900250148028135
+     },
+     {
+      "graph": "transfer/00047.json",
+      "ops": 148,
+      "ratio": 1.0,
+      "calls": 78,
+      "invalid": 76,
+      "seconds": 0.13195458287373185
+     },
+     {
+      "graph": "transfer/00048.json",
+      "ops": 8,
+      "ratio": 0.9391304347826087,
+      "calls": 7,
+      "invalid": 6,
+      "seconds": 0.0022375406697392464
+     },
+     {
+      "graph": "transfer/00049.json",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 3,
+      "invalid": 3,
+      "seconds": 0.0010100416839122772
+     },
+     {
+      "graph": "transfer/00050.json",
+      "ops": 20,
+      "ratio": 0.7996622464957605,
+      "calls": 12,
+      "invalid": 1,
+      "seconds": 0.004403750412166119
+     },
+     {
+      "graph": "transfer/00051.json",
+      "ops": 15,
+      "ratio": 0.5158097550675678,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.0028387499041855335
+     },
+     {
+      "graph": "transfer/00052.json",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 17,
+      "invalid": 17,
+      "seconds": 0.009058250114321709
+     },
+     {
+      "graph": "transfer/00053.json",
+      "ops": 32,
+      "ratio": 0.6571670160060976,
+      "calls": 19,
+      "invalid": 0,
+      "seconds": 0.007790667004883289
+     },
+     {
+      "graph": "transfer/00054.json",
+      "ops": 60,
+      "ratio": 0.857610748500357,
+      "calls": 25,
+      "invalid": 0,
+      "seconds": 0.01877337507903576
+     },
+     {
+      "graph": "transfer/00055.json",
+      "ops": 63,
+      "ratio": 0.8803997421018696,
+      "calls": 31,
+      "invalid": 1,
+      "seconds": 0.0216259160079062
+     },
+     {
+      "graph": "transfer/00056.json",
+      "ops": 96,
+      "ratio": 0.919225700207069,
+      "calls": 43,
+      "invalid": 0,
+      "seconds": 0.043722416274249554
+     },
+     {
+      "graph": "transfer/00057.json",
+      "ops": 102,
+      "ratio": 1.0,
+      "calls": 52,
+      "invalid": 52,
+      "seconds": 0.06672629062086344
+     },
+     {
+      "graph": "transfer/00058.json",
+      "ops": 124,
+      "ratio": 0.9578426264418335,
+      "calls": 63,
+      "invalid": 0,
+      "seconds": 0.07581974985077977
+     },
+     {
+      "graph": "transfer/00059.json",
+      "ops": 123,
+      "ratio": 1.0,
+      "calls": 60,
+      "invalid": 47,
+      "seconds": 0.10178941674530506
+     },
+     {
+      "graph": "transfer/00060.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 6,
+      "invalid": 6,
+      "seconds": 0.002177624963223934
+     },
+     {
+      "graph": "transfer/00061.json",
+      "ops": 6,
+      "ratio": 0.42857142857142855,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.0010856660082936287
+     },
+     {
+      "graph": "transfer/00062.json",
+      "ops": 16,
+      "ratio": 0.9645691770479425,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.0027016252279281616
+     },
+     {
+      "graph": "transfer/00063.json",
+      "ops": 16,
+      "ratio": 0.5365853658536586,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.0032193753868341446
+     },
+     {
+      "graph": "transfer/00064.json",
+      "ops": 28,
+      "ratio": 0.8202944898266011,
+      "calls": 15,
+      "invalid": 2,
+      "seconds": 0.006681917235255241
+     },
+     {
+      "graph": "transfer/00065.json",
+      "ops": 30,
+      "ratio": 1.0,
+      "calls": 12,
+      "invalid": 12,
+      "seconds": 0.009191874880343676
+     },
+     {
+      "graph": "transfer/00066.json",
+      "ops": 60,
+      "ratio": 0.9172619009054452,
+      "calls": 31,
+      "invalid": 0,
+      "seconds": 0.021575750317424536
+     },
+     {
+      "graph": "transfer/00067.json",
+      "ops": 61,
+      "ratio": 0.8257166898100654,
+      "calls": 28,
+      "invalid": 0,
+      "seconds": 0.020739832893013954
+     },
+     {
+      "graph": "transfer/00068.json",
+      "ops": 100,
+      "ratio": 1.0,
+      "calls": 71,
+      "invalid": 71,
+      "seconds": 0.08006320800632238
+     },
+     {
+      "graph": "transfer/00069.json",
+      "ops": 100,
+      "ratio": 0.9242497573795491,
+      "calls": 55,
+      "invalid": 0,
+      "seconds": 0.04993500001728535
+     },
+     {
+      "graph": "transfer/00070.json",
+      "ops": 140,
+      "ratio": 0.8748657060700861,
+      "calls": 64,
+      "invalid": 0,
+      "seconds": 0.08895995793864131
+     },
+     {
+      "graph": "transfer/00071.json",
+      "ops": 122,
+      "ratio": 1.0,
+      "calls": 49,
+      "invalid": 32,
+      "seconds": 0.0790350828319788
+     },
+     {
+      "graph": "transfer/00072.json",
+      "ops": 8,
+      "ratio": 0.8421052631578948,
+      "calls": 5,
+      "invalid": 1,
+      "seconds": 0.0014999168924987316
+     },
+     {
+      "graph": "transfer/00073.json",
+      "ops": 6,
+      "ratio": 0.8717274207691345,
+      "calls": 4,
+      "invalid": 2,
+      "seconds": 0.0013007917441427708
+     },
+     {
+      "graph": "transfer/00074.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 5,
+      "invalid": 4,
+      "seconds": 0.0031038750894367695
+     },
+     {
+      "graph": "transfer/00075.json",
+      "ops": 16,
+      "ratio": 0.731104800575658,
+      "calls": 8,
+      "invalid": 0,
+      "seconds": 0.002638000063598156
+     },
+     {
+      "graph": "transfer/00076.json",
+      "ops": 28,
+      "ratio": 0.8822419902837992,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.005209167022258043
+     },
+     {
+      "graph": "transfer/00077.json",
+      "ops": 28,
+      "ratio": 0.5428571428571429,
+      "calls": 19,
+      "invalid": 0,
+      "seconds": 0.006470583379268646
+     },
+     {
+      "graph": "transfer/00078.json",
+      "ops": 60,
+      "ratio": 0.9745704956830435,
+      "calls": 16,
+      "invalid": 0,
+      "seconds": 0.0170331671833992
+     },
+     {
+      "graph": "transfer/00079.json",
+      "ops": 61,
+      "ratio": 0.8534216002654043,
+      "calls": 33,
+      "invalid": 0,
+      "seconds": 0.02008812502026558
+     },
+     {
+      "graph": "transfer/00080.json",
+      "ops": 100,
+      "ratio": 0.920947267093824,
+      "calls": 27,
+      "invalid": 0,
+      "seconds": 0.03855512477457523
+     },
+     {
+      "graph": "transfer/00081.json",
+      "ops": 96,
+      "ratio": 0.8845678680775633,
+      "calls": 45,
+      "invalid": 0,
+      "seconds": 0.04148974968120456
+     },
+     {
+      "graph": "transfer/00082.json",
+      "ops": 140,
+      "ratio": 0.8946667182338637,
+      "calls": 47,
+      "invalid": 0,
+      "seconds": 0.07781770778819919
+     },
+     {
+      "graph": "transfer/00083.json",
+      "ops": 113,
+      "ratio": 0.7913910964439655,
+      "calls": 57,
+      "invalid": 0,
+      "seconds": 0.05688200006261468
+     },
+     {
+      "graph": "transfer/00084.json",
+      "ops": 8,
+      "ratio": 0.9484793627805937,
+      "calls": 5,
+      "invalid": 2,
+      "seconds": 0.0015452499501407146
+     },
+     {
+      "graph": "transfer/00085.json",
+      "ops": 5,
+      "ratio": 0.16666666666666666,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.0007752911187708378
+     },
+     {
+      "graph": "transfer/00086.json",
+      "ops": 20,
+      "ratio": 1.0,
+      "calls": 9,
+      "invalid": 9,
+      "seconds": 0.004718957934528589
+     },
+     {
+      "graph": "transfer/00087.json",
+      "ops": 17,
+      "ratio": 0.5609756097560975,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.0031233327463269234
+     },
+     {
+      "graph": "transfer/00088.json",
+      "ops": 28,
+      "ratio": 0.8586312462966621,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.005300832912325859
+     },
+     {
+      "graph": "transfer/00089.json",
+      "ops": 26,
+      "ratio": 1.0,
+      "calls": 15,
+      "invalid": 15,
+      "seconds": 0.007728000171482563
+     },
+     {
+      "graph": "transfer/00090.json",
+      "ops": 60,
+      "ratio": 0.9066769635198425,
+      "calls": 24,
+      "invalid": 0,
+      "seconds": 0.018691749777644873
+     },
+     {
+      "graph": "transfer/00091.json",
+      "ops": 61,
+      "ratio": 0.9733998417075165,
+      "calls": 51,
+      "invalid": 46,
+      "seconds": 0.03451808309182525
+     },
+     {
+      "graph": "transfer/00092.json",
+      "ops": 96,
+      "ratio": 0.9896060735410697,
+      "calls": 25,
+      "invalid": 0,
+      "seconds": 0.035134082660079
+     },
+     {
+      "graph": "transfer/00093.json",
+      "ops": 104,
+      "ratio": 0.9829341382015708,
+      "calls": 49,
+      "invalid": 0,
+      "seconds": 0.04814375005662441
+     },
+     {
+      "graph": "transfer/00094.json",
+      "ops": 132,
+      "ratio": 0.9711815945345214,
+      "calls": 98,
+      "invalid": 66,
+      "seconds": 0.11806404078379273
+     },
+     {
+      "graph": "transfer/00095.json",
+      "ops": 115,
+      "ratio": 0.9759526962407122,
+      "calls": 53,
+      "invalid": 0,
+      "seconds": 0.05674950033426285
+     },
+     {
+      "graph": "transfer/00096.json",
+      "ops": 8,
+      "ratio": 0.8870967741935484,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.0012864996679127216
+     },
+     {
+      "graph": "transfer/00097.json",
+      "ops": 4,
+      "ratio": 0.41748046875,
+      "calls": 6,
+      "invalid": 3,
+      "seconds": 0.0009827502071857452
+     },
+     {
+      "graph": "transfer/00098.json",
+      "ops": 16,
+      "ratio": 0.9151090342679129,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.003341624978929758
+     },
+     {
+      "graph": "transfer/00099.json",
+      "ops": 15,
+      "ratio": 0.4736842105263158,
+      "calls": 11,
+      "invalid": 0,
+      "seconds": 0.0027664159424602985
+     }
+    ]
+   },
+   "tile_only": {
+    "summary": {
+     "ratio": 0.9488197397803264,
+     "worst": 1.0,
+     "calls_per_op": 0.4534819959787973,
+     "ms_per_graph": 31.150040342472494,
+     "by_family": {
+      "attention": 0.9002588985968064,
+      "pointwise_dag": 1.0
+     }
+    },
+    "rows": [
+     {
+      "graph": "transfer/00000.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 6,
+      "invalid": 0,
+      "seconds": 0.001447207760065794
+     },
+     {
+      "graph": "transfer/00001.json",
+      "ops": 6,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0006136246956884861
+     },
+     {
+      "graph": "transfer/00002.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 12,
+      "invalid": 0,
+      "seconds": 0.0037768748588860035
+     },
+     {
+      "graph": "transfer/00003.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0018162080086767673
+     },
+     {
+      "graph": "transfer/00004.json",
+      "ops": 24,
+      "ratio": 1.0,
+      "calls": 15,
+      "invalid": 0,
+      "seconds": 0.005777082871645689
+     },
+     {
+      "graph": "transfer/00005.json",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.003634124994277954
+     },
+     {
+      "graph": "transfer/00006.json",
+      "ops": 60,
+      "ratio": 1.0,
+      "calls": 36,
+      "invalid": 0,
+      "seconds": 0.027092750184237957
+     },
+     {
+      "graph": "transfer/00007.json",
+      "ops": 62,
+      "ratio": 1.0,
+      "calls": 62,
+      "invalid": 61,
+      "seconds": 0.04280266724526882
+     },
+     {
+      "graph": "transfer/00008.json",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 62,
+      "invalid": 0,
+      "seconds": 0.06287695886567235
+     },
+     {
+      "graph": "transfer/00009.json",
+      "ops": 100,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.025473415851593018
+     },
+     {
+      "graph": "transfer/00010.json",
+      "ops": 112,
+      "ratio": 1.0,
+      "calls": 64,
+      "invalid": 0,
+      "seconds": 0.07802804093807936
+     },
+     {
+      "graph": "transfer/00011.json",
+      "ops": 126,
+      "ratio": 1.0,
+      "calls": 126,
+      "invalid": 125,
+      "seconds": 0.1451418329961598
+     },
+     {
+      "graph": "transfer/00012.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 6,
+      "invalid": 0,
+      "seconds": 0.001766290981322527
+     },
+     {
+      "graph": "transfer/00013.json",
+      "ops": 4,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.00041737500578165054
+     },
+     {
+      "graph": "transfer/00014.json",
+      "ops": 12,
+      "ratio": 1.0,
+      "calls": 8,
+      "invalid": 0,
+      "seconds": 0.0022899173200130463
+     },
+     {
+      "graph": "transfer/00015.json",
+      "ops": 17,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0019493326544761658
+     },
+     {
+      "graph": "transfer/00016.json",
+      "ops": 28,
+      "ratio": 0.46416321248212583,
+      "calls": 26,
+      "invalid": 6,
+      "seconds": 0.009520124644041061
+     },
+     {
+      "graph": "transfer/00017.json",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.003707708790898323
+     },
+     {
+      "graph": "transfer/00018.json",
+      "ops": 60,
+      "ratio": 1.0,
+      "calls": 36,
+      "invalid": 0,
+      "seconds": 0.02577337482944131
+     },
+     {
+      "graph": "transfer/00019.json",
+      "ops": 63,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.01110833277925849
+     },
+     {
+      "graph": "transfer/00020.json",
+      "ops": 100,
+      "ratio": 1.0,
+      "calls": 59,
+      "invalid": 0,
+      "seconds": 0.06260525016114116
+     },
+     {
+      "graph": "transfer/00021.json",
+      "ops": 101,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.02377291675657034
+     },
+     {
+      "graph": "transfer/00022.json",
+      "ops": 120,
+      "ratio": 1.0,
+      "calls": 68,
+      "invalid": 0,
+      "seconds": 0.09204883314669132
+     },
+     {
+      "graph": "transfer/00023.json",
+      "ops": 124,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0318874167278409
+     },
+     {
+      "graph": "transfer/00024.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 5,
+      "invalid": 0,
+      "seconds": 0.0013644997961819172
+     },
+     {
+      "graph": "transfer/00025.json",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 2,
+      "invalid": 2,
+      "seconds": 0.0008406662382185459
+     },
+     {
+      "graph": "transfer/00026.json",
+      "ops": 12,
+      "ratio": 1.0,
+      "calls": 8,
+      "invalid": 0,
+      "seconds": 0.0027421251870691776
+     },
+     {
+      "graph": "transfer/00027.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0019307909533381462
+     },
+     {
+      "graph": "transfer/00028.json",
+      "ops": 24,
+      "ratio": 1.0,
+      "calls": 16,
+      "invalid": 0,
+      "seconds": 0.006249374710023403
+     },
+     {
+      "graph": "transfer/00029.json",
+      "ops": 27,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.003460874781012535
+     },
+     {
+      "graph": "transfer/00030.json",
+      "ops": 60,
+      "ratio": 0.9999999999999998,
+      "calls": 38,
+      "invalid": 0,
+      "seconds": 0.026694541797041893
+     },
+     {
+      "graph": "transfer/00031.json",
+      "ops": 62,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.010912583209574223
+     },
+     {
+      "graph": "transfer/00032.json",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 62,
+      "invalid": 0,
+      "seconds": 0.0951126660220325
+     },
+     {
+      "graph": "transfer/00033.json",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.022667208220809698
+     },
+     {
+      "graph": "transfer/00034.json",
+      "ops": 144,
+      "ratio": 1.0,
+      "calls": 74,
+      "invalid": 0,
+      "seconds": 0.12632195791229606
+     },
+     {
+      "graph": "transfer/00035.json",
+      "ops": 152,
+      "ratio": 1.0,
+      "calls": 159,
+      "invalid": 151,
+      "seconds": 0.2252016249112785
+     },
+     {
+      "graph": "transfer/00036.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 6,
+      "invalid": 0,
+      "seconds": 0.0018467088229954243
+     },
+     {
+      "graph": "transfer/00037.json",
+      "ops": 6,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.000686457846313715
+     },
+     {
+      "graph": "transfer/00038.json",
+      "ops": 12,
+      "ratio": 0.6409379579872986,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.0025166659615933895
+     },
+     {
+      "graph": "transfer/00039.json",
+      "ops": 19,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0024137916043400764
+     },
+     {
+      "graph": "transfer/00040.json",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 16,
+      "invalid": 0,
+      "seconds": 0.007934417109936476
+     },
+     {
+      "graph": "transfer/00041.json",
+      "ops": 29,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.003771041054278612
+     },
+     {
+      "graph": "transfer/00042.json",
+      "ops": 60,
+      "ratio": 1.0,
+      "calls": 42,
+      "invalid": 0,
+      "seconds": 0.03538199979811907
+     },
+     {
+      "graph": "transfer/00043.json",
+      "ops": 63,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.013041500002145767
+     },
+     {
+      "graph": "transfer/00044.json",
+      "ops": 100,
+      "ratio": 0.5286040841206949,
+      "calls": 66,
+      "invalid": 0,
+      "seconds": 0.09092199988663197
+     },
+     {
+      "graph": "transfer/00045.json",
+      "ops": 103,
+      "ratio": 1.0,
+      "calls": 97,
+      "invalid": 74,
+      "seconds": 0.12540745828300714
+     },
+     {
+      "graph": "transfer/00046.json",
+      "ops": 124,
+      "ratio": 1.0,
+      "calls": 78,
+      "invalid": 0,
+      "seconds": 0.10681816609576344
+     },
+     {
+      "graph": "transfer/00047.json",
+      "ops": 148,
+      "ratio": 1.0,
+      "calls": 137,
+      "invalid": 129,
+      "seconds": 0.19018204184249043
+     },
+     {
+      "graph": "transfer/00048.json",
+      "ops": 8,
+      "ratio": 0.6956521739130435,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.0015220409259200096
+     },
+     {
+      "graph": "transfer/00049.json",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 5,
+      "invalid": 4,
+      "seconds": 0.0011845421977341175
+     },
+     {
+      "graph": "transfer/00050.json",
+      "ops": 20,
+      "ratio": 1.0,
+      "calls": 12,
+      "invalid": 0,
+      "seconds": 0.0051395827904343605
+     },
+     {
+      "graph": "transfer/00051.json",
+      "ops": 15,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0017344169318675995
+     },
+     {
+      "graph": "transfer/00052.json",
+      "ops": 28,
+      "ratio": 0.3103243485018253,
+      "calls": 20,
+      "invalid": 0,
+      "seconds": 0.007959707640111446
+     },
+     {
+      "graph": "transfer/00053.json",
+      "ops": 32,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.004170792177319527
+     },
+     {
+      "graph": "transfer/00054.json",
+      "ops": 60,
+      "ratio": 1.0,
+      "calls": 34,
+      "invalid": 0,
+      "seconds": 0.025509666185826063
+     },
+     {
+      "graph": "transfer/00055.json",
+      "ops": 63,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.011436874978244305
+     },
+     {
+      "graph": "transfer/00056.json",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 52,
+      "invalid": 0,
+      "seconds": 0.05926158279180527
+     },
+     {
+      "graph": "transfer/00057.json",
+      "ops": 102,
+      "ratio": 1.0,
+      "calls": 102,
+      "invalid": 101,
+      "seconds": 0.10262654116377234
+     },
+     {
+      "graph": "transfer/00058.json",
+      "ops": 124,
+      "ratio": 1.0,
+      "calls": 62,
+      "invalid": 0,
+      "seconds": 0.10449766600504518
+     },
+     {
+      "graph": "transfer/00059.json",
+      "ops": 123,
+      "ratio": 1.0,
+      "calls": 42,
+      "invalid": 41,
+      "seconds": 0.0733525836840272
+     },
+     {
+      "graph": "transfer/00060.json",
+      "ops": 8,
+      "ratio": 0.5640272399519294,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.0014969580806791782
+     },
+     {
+      "graph": "transfer/00061.json",
+      "ops": 6,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0006496668793261051
+     },
+     {
+      "graph": "transfer/00062.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.004028500057756901
+     },
+     {
+      "graph": "transfer/00063.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0018516657873988152
+     },
+     {
+      "graph": "transfer/00064.json",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 16,
+      "invalid": 0,
+      "seconds": 0.008939000312238932
+     },
+     {
+      "graph": "transfer/00065.json",
+      "ops": 30,
+      "ratio": 1.0,
+      "calls": 12,
+      "invalid": 12,
+      "seconds": 0.007888833060860634
+     },
+     {
+      "graph": "transfer/00066.json",
+      "ops": 60,
+      "ratio": 1.0,
+      "calls": 32,
+      "invalid": 0,
+      "seconds": 0.023279208224266768
+     },
+     {
+      "graph": "transfer/00067.json",
+      "ops": 61,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.010450833011418581
+     },
+     {
+      "graph": "transfer/00068.json",
+      "ops": 100,
+      "ratio": 0.3604665051833907,
+      "calls": 70,
+      "invalid": 5,
+      "seconds": 0.07023079227656126
+     },
+     {
+      "graph": "transfer/00069.json",
+      "ops": 100,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.02269758377224207
+     },
+     {
+      "graph": "transfer/00070.json",
+      "ops": 140,
+      "ratio": 1.0,
+      "calls": 76,
+      "invalid": 0,
+      "seconds": 0.128604750148952
+     },
+     {
+      "graph": "transfer/00071.json",
+      "ops": 122,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.035071583930402994
+     },
+     {
+      "graph": "transfer/00072.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 6,
+      "invalid": 0,
+      "seconds": 0.0016122078523039818
+     },
+     {
+      "graph": "transfer/00073.json",
+      "ops": 6,
+      "ratio": 1.0,
+      "calls": 3,
+      "invalid": 3,
+      "seconds": 0.0010703750886023045
+     },
+     {
+      "graph": "transfer/00074.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 12,
+      "invalid": 0,
+      "seconds": 0.004349458962678909
+     },
+     {
+      "graph": "transfer/00075.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0018097502179443836
+     },
+     {
+      "graph": "transfer/00076.json",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 17,
+      "invalid": 0,
+      "seconds": 0.007652124855667353
+     },
+     {
+      "graph": "transfer/00077.json",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.003962708171457052
+     },
+     {
+      "graph": "transfer/00078.json",
+      "ops": 60,
+      "ratio": 1.0,
+      "calls": 38,
+      "invalid": 0,
+      "seconds": 0.030207582749426365
+     },
+     {
+      "graph": "transfer/00079.json",
+      "ops": 61,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.010701457969844341
+     },
+     {
+      "graph": "transfer/00080.json",
+      "ops": 100,
+      "ratio": 1.0,
+      "calls": 59,
+      "invalid": 0,
+      "seconds": 0.06596879241988063
+     },
+     {
+      "graph": "transfer/00081.json",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.021390332840383053
+     },
+     {
+      "graph": "transfer/00082.json",
+      "ops": 140,
+      "ratio": 1.0,
+      "calls": 79,
+      "invalid": 0,
+      "seconds": 0.12184995878487825
+     },
+     {
+      "graph": "transfer/00083.json",
+      "ops": 113,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.027802541851997375
+     },
+     {
+      "graph": "transfer/00084.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 6,
+      "invalid": 0,
+      "seconds": 0.002015916630625725
+     },
+     {
+      "graph": "transfer/00085.json",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0005224170163273811
+     },
+     {
+      "graph": "transfer/00086.json",
+      "ops": 20,
+      "ratio": 0.7574970125756342,
+      "calls": 17,
+      "invalid": 1,
+      "seconds": 0.005064916796982288
+     },
+     {
+      "graph": "transfer/00087.json",
+      "ops": 17,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.001979166641831398
+     },
+     {
+      "graph": "transfer/00088.json",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 13,
+      "invalid": 0,
+      "seconds": 0.006482040975242853
+     },
+     {
+      "graph": "transfer/00089.json",
+      "ops": 26,
+      "ratio": 1.0,
+      "calls": 25,
+      "invalid": 24,
+      "seconds": 0.01011862512677908
+     },
+     {
+      "graph": "transfer/00090.json",
+      "ops": 60,
+      "ratio": 1.0,
+      "calls": 34,
+      "invalid": 0,
+      "seconds": 0.02778829215094447
+     },
+     {
+      "graph": "transfer/00091.json",
+      "ops": 61,
+      "ratio": 1.0,
+      "calls": 61,
+      "invalid": 60,
+      "seconds": 0.04207733320072293
+     },
+     {
+      "graph": "transfer/00092.json",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 64,
+      "invalid": 0,
+      "seconds": 0.06814070930704474
+     },
+     {
+      "graph": "transfer/00093.json",
+      "ops": 104,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.025516333989799023
+     },
+     {
+      "graph": "transfer/00094.json",
+      "ops": 132,
+      "ratio": 1.0,
+      "calls": 70,
+      "invalid": 0,
+      "seconds": 0.10587795916944742
+     },
+     {
+      "graph": "transfer/00095.json",
+      "ops": 115,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.03028404200449586
+     },
+     {
+      "graph": "transfer/00096.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 6,
+      "invalid": 0,
+      "seconds": 0.0016979584470391273
+     },
+     {
+      "graph": "transfer/00097.json",
+      "ops": 4,
+      "ratio": 1.0,
+      "calls": 4,
+      "invalid": 3,
+      "seconds": 0.0010787500068545341
+     },
+     {
+      "graph": "transfer/00098.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.0028836247511208057
+     },
+     {
+      "graph": "transfer/00099.json",
+      "ops": 15,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0017644581384956837
+     }
+    ]
+   }
+  },
+  "m4-merge-ppo-seed1": {
+   "full": {
+    "summary": {
+     "ratio": 0.7762426618663475,
+     "worst": 1.0,
+     "calls_per_op": 0.5256808627307622,
+     "ms_per_graph": 28.580796695314348,
+     "by_family": {
+      "attention": 0.8080395609197227,
+      "pointwise_dag": 0.7456969921318186
+     }
+    },
+    "rows": [
+     {
+      "graph": "transfer/00000.json",
+      "ops": 8,
+      "ratio": 0.8795728513642006,
+      "calls": 8,
+      "invalid": 2,
+      "seconds": 0.0018552918918430805
+     },
+     {
+      "graph": "transfer/00001.json",
+      "ops": 6,
+      "ratio": 0.39999999999999997,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.0008949162438511848
+     },
+     {
+      "graph": "transfer/00002.json",
+      "ops": 16,
+      "ratio": 0.8428163784508543,
+      "calls": 5,
+      "invalid": 0,
+      "seconds": 0.002650666981935501
+     },
+     {
+      "graph": "transfer/00003.json",
+      "ops": 16,
+      "ratio": 0.7073170731707319,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.002692250069230795
+     },
+     {
+      "graph": "transfer/00004.json",
+      "ops": 24,
+      "ratio": 0.9247483536552151,
+      "calls": 13,
+      "invalid": 0,
+      "seconds": 0.005149916745722294
+     },
+     {
+      "graph": "transfer/00005.json",
+      "ops": 28,
+      "ratio": 0.5797250600961542,
+      "calls": 16,
+      "invalid": 0,
+      "seconds": 0.006265750154852867
+     },
+     {
+      "graph": "transfer/00006.json",
+      "ops": 60,
+      "ratio": 0.8395403499608249,
+      "calls": 31,
+      "invalid": 0,
+      "seconds": 0.022003458812832832
+     },
+     {
+      "graph": "transfer/00007.json",
+      "ops": 62,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.011843041982501745
+     },
+     {
+      "graph": "transfer/00008.json",
+      "ops": 96,
+      "ratio": 0.9821157226245065,
+      "calls": 54,
+      "invalid": 0,
+      "seconds": 0.05247625010088086
+     },
+     {
+      "graph": "transfer/00009.json",
+      "ops": 100,
+      "ratio": 0.9500994279822259,
+      "calls": 57,
+      "invalid": 0,
+      "seconds": 0.049854500219225883
+     },
+     {
+      "graph": "transfer/00010.json",
+      "ops": 112,
+      "ratio": 0.9442120427215837,
+      "calls": 69,
+      "invalid": 0,
+      "seconds": 0.07151833409443498
+     },
+     {
+      "graph": "transfer/00011.json",
+      "ops": 126,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.03665795782580972
+     },
+     {
+      "graph": "transfer/00012.json",
+      "ops": 8,
+      "ratio": 0.711267605633803,
+      "calls": 6,
+      "invalid": 0,
+      "seconds": 0.0015537077561020851
+     },
+     {
+      "graph": "transfer/00013.json",
+      "ops": 4,
+      "ratio": 0.5,
+      "calls": 2,
+      "invalid": 0,
+      "seconds": 0.0005096253007650375
+     },
+     {
+      "graph": "transfer/00014.json",
+      "ops": 12,
+      "ratio": 0.8057154605263158,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.0024369582533836365
+     },
+     {
+      "graph": "transfer/00015.json",
+      "ops": 17,
+      "ratio": 0.6666666666666669,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.0029989168979227543
+     },
+     {
+      "graph": "transfer/00016.json",
+      "ops": 28,
+      "ratio": 0.46416321248212583,
+      "calls": 18,
+      "invalid": 0,
+      "seconds": 0.007307084277272224
+     },
+     {
+      "graph": "transfer/00017.json",
+      "ops": 28,
+      "ratio": 0.8357639720160669,
+      "calls": 14,
+      "invalid": 0,
+      "seconds": 0.0059649585746228695
+     },
+     {
+      "graph": "transfer/00018.json",
+      "ops": 60,
+      "ratio": 0.9165797705943693,
+      "calls": 32,
+      "invalid": 0,
+      "seconds": 0.02137500001117587
+     },
+     {
+      "graph": "transfer/00019.json",
+      "ops": 63,
+      "ratio": 0.9587778770031706,
+      "calls": 39,
+      "invalid": 0,
+      "seconds": 0.022327125072479248
+     },
+     {
+      "graph": "transfer/00020.json",
+      "ops": 100,
+      "ratio": 0.9343052711279594,
+      "calls": 52,
+      "invalid": 0,
+      "seconds": 0.05460033379495144
+     },
+     {
+      "graph": "transfer/00021.json",
+      "ops": 101,
+      "ratio": 0.9680218763346464,
+      "calls": 46,
+      "invalid": 0,
+      "seconds": 0.046724250074476004
+     },
+     {
+      "graph": "transfer/00022.json",
+      "ops": 120,
+      "ratio": 0.9761397878323376,
+      "calls": 97,
+      "invalid": 0,
+      "seconds": 0.1064579589292407
+     },
+     {
+      "graph": "transfer/00023.json",
+      "ops": 124,
+      "ratio": 0.9756705906445285,
+      "calls": 55,
+      "invalid": 0,
+      "seconds": 0.06929258303716779
+     },
+     {
+      "graph": "transfer/00024.json",
+      "ops": 8,
+      "ratio": 0.6184210526315791,
+      "calls": 6,
+      "invalid": 0,
+      "seconds": 0.0017485842108726501
+     },
+     {
+      "graph": "transfer/00025.json",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 3,
+      "invalid": 2,
+      "seconds": 0.0008940408006310463
+     },
+     {
+      "graph": "transfer/00026.json",
+      "ops": 12,
+      "ratio": 0.7937222579247061,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.0025224159471690655
+     },
+     {
+      "graph": "transfer/00027.json",
+      "ops": 16,
+      "ratio": 0.5764802631578947,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.002764957956969738
+     },
+     {
+      "graph": "transfer/00028.json",
+      "ops": 24,
+      "ratio": 0.9017990537848606,
+      "calls": 11,
+      "invalid": 0,
+      "seconds": 0.005313416942954063
+     },
+     {
+      "graph": "transfer/00029.json",
+      "ops": 27,
+      "ratio": 0.6291813926091268,
+      "calls": 16,
+      "invalid": 0,
+      "seconds": 0.005758500192314386
+     },
+     {
+      "graph": "transfer/00030.json",
+      "ops": 60,
+      "ratio": 0.9141856392294221,
+      "calls": 30,
+      "invalid": 0,
+      "seconds": 0.024291125126183033
+     },
+     {
+      "graph": "transfer/00031.json",
+      "ops": 62,
+      "ratio": 0.7932584675380945,
+      "calls": 33,
+      "invalid": 0,
+      "seconds": 0.021940709091722965
+     },
+     {
+      "graph": "transfer/00032.json",
+      "ops": 96,
+      "ratio": 0.9669519135479756,
+      "calls": 55,
+      "invalid": 0,
+      "seconds": 0.05696454178541899
+     },
+     {
+      "graph": "transfer/00033.json",
+      "ops": 96,
+      "ratio": 0.9505065756866724,
+      "calls": 50,
+      "invalid": 0,
+      "seconds": 0.04538020817562938
+     },
+     {
+      "graph": "transfer/00034.json",
+      "ops": 144,
+      "ratio": 0.9617330692990365,
+      "calls": 133,
+      "invalid": 0,
+      "seconds": 0.16123408311977983
+     },
+     {
+      "graph": "transfer/00035.json",
+      "ops": 152,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.05118762468919158
+     },
+     {
+      "graph": "transfer/00036.json",
+      "ops": 8,
+      "ratio": 0.7813634738116197,
+      "calls": 6,
+      "invalid": 0,
+      "seconds": 0.0015857918187975883
+     },
+     {
+      "graph": "transfer/00037.json",
+      "ops": 6,
+      "ratio": 0.25634765625,
+      "calls": 5,
+      "invalid": 0,
+      "seconds": 0.0009165829978883266
+     },
+     {
+      "graph": "transfer/00038.json",
+      "ops": 12,
+      "ratio": 0.6409379579872986,
+      "calls": 8,
+      "invalid": 0,
+      "seconds": 0.0020667919889092445
+     },
+     {
+      "graph": "transfer/00039.json",
+      "ops": 19,
+      "ratio": 0.5106382978723405,
+      "calls": 12,
+      "invalid": 0,
+      "seconds": 0.004249958787113428
+     },
+     {
+      "graph": "transfer/00040.json",
+      "ops": 28,
+      "ratio": 0.7785325734167682,
+      "calls": 26,
+      "invalid": 0,
+      "seconds": 0.008039874956011772
+     },
+     {
+      "graph": "transfer/00041.json",
+      "ops": 29,
+      "ratio": 0.9013318836640392,
+      "calls": 13,
+      "invalid": 0,
+      "seconds": 0.0056368326768279076
+     },
+     {
+      "graph": "transfer/00042.json",
+      "ops": 60,
+      "ratio": 0.8717876217404965,
+      "calls": 24,
+      "invalid": 0,
+      "seconds": 0.021360707934945822
+     },
+     {
+      "graph": "transfer/00043.json",
+      "ops": 63,
+      "ratio": 0.7254901960784316,
+      "calls": 31,
+      "invalid": 3,
+      "seconds": 0.022775250021368265
+     },
+     {
+      "graph": "transfer/00044.json",
+      "ops": 100,
+      "ratio": 0.5286040841206949,
+      "calls": 81,
+      "invalid": 0,
+      "seconds": 0.08352275006473064
+     },
+     {
+      "graph": "transfer/00045.json",
+      "ops": 103,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.02665104065090418
+     },
+     {
+      "graph": "transfer/00046.json",
+      "ops": 124,
+      "ratio": 0.982673847626367,
+      "calls": 87,
+      "invalid": 0,
+      "seconds": 0.10500375041738153
+     },
+     {
+      "graph": "transfer/00047.json",
+      "ops": 148,
+      "ratio": 1.0,
+      "calls": 19,
+      "invalid": 19,
+      "seconds": 0.08567891595885158
+     },
+     {
+      "graph": "transfer/00048.json",
+      "ops": 8,
+      "ratio": 0.6956521739130435,
+      "calls": 6,
+      "invalid": 0,
+      "seconds": 0.001388459000736475
+     },
+     {
+      "graph": "transfer/00049.json",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.000506250187754631
+     },
+     {
+      "graph": "transfer/00050.json",
+      "ops": 20,
+      "ratio": 0.7996622464957605,
+      "calls": 14,
+      "invalid": 1,
+      "seconds": 0.004625792149454355
+     },
+     {
+      "graph": "transfer/00051.json",
+      "ops": 15,
+      "ratio": 0.5158097550675678,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.002718790899962187
+     },
+     {
+      "graph": "transfer/00052.json",
+      "ops": 28,
+      "ratio": 0.3103243485018253,
+      "calls": 18,
+      "invalid": 0,
+      "seconds": 0.007619624957442284
+     },
+     {
+      "graph": "transfer/00053.json",
+      "ops": 32,
+      "ratio": 0.6571670160060976,
+      "calls": 19,
+      "invalid": 0,
+      "seconds": 0.007525583263486624
+     },
+     {
+      "graph": "transfer/00054.json",
+      "ops": 60,
+      "ratio": 0.857610748500357,
+      "calls": 35,
+      "invalid": 0,
+      "seconds": 0.022998542059212923
+     },
+     {
+      "graph": "transfer/00055.json",
+      "ops": 63,
+      "ratio": 0.8834498834498832,
+      "calls": 29,
+      "invalid": 0,
+      "seconds": 0.020967625081539154
+     },
+     {
+      "graph": "transfer/00056.json",
+      "ops": 96,
+      "ratio": 0.919225700207069,
+      "calls": 44,
+      "invalid": 0,
+      "seconds": 0.04780512535944581
+     },
+     {
+      "graph": "transfer/00057.json",
+      "ops": 102,
+      "ratio": 1.0,
+      "calls": 3,
+      "invalid": 3,
+      "seconds": 0.027903292328119278
+     },
+     {
+      "graph": "transfer/00058.json",
+      "ops": 124,
+      "ratio": 0.9382590068006643,
+      "calls": 122,
+      "invalid": 0,
+      "seconds": 0.11856891727074981
+     },
+     {
+      "graph": "transfer/00059.json",
+      "ops": 123,
+      "ratio": 1.0,
+      "calls": 72,
+      "invalid": 28,
+      "seconds": 0.11180883320048451
+     },
+     {
+      "graph": "transfer/00060.json",
+      "ops": 8,
+      "ratio": 0.5640272399519294,
+      "calls": 6,
+      "invalid": 0,
+      "seconds": 0.00140670919790864
+     },
+     {
+      "graph": "transfer/00061.json",
+      "ops": 6,
+      "ratio": 0.42857142857142855,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.0008659996092319489
+     },
+     {
+      "graph": "transfer/00062.json",
+      "ops": 16,
+      "ratio": 0.9491116930917327,
+      "calls": 5,
+      "invalid": 0,
+      "seconds": 0.00264729093760252
+     },
+     {
+      "graph": "transfer/00063.json",
+      "ops": 16,
+      "ratio": 0.5365853658536586,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.0028497078455984592
+     },
+     {
+      "graph": "transfer/00064.json",
+      "ops": 28,
+      "ratio": 0.8180393028966623,
+      "calls": 26,
+      "invalid": 2,
+      "seconds": 0.008351291995495558
+     },
+     {
+      "graph": "transfer/00065.json",
+      "ops": 30,
+      "ratio": 1.0,
+      "calls": 16,
+      "invalid": 1,
+      "seconds": 0.007557583972811699
+     },
+     {
+      "graph": "transfer/00066.json",
+      "ops": 60,
+      "ratio": 0.9164477146593525,
+      "calls": 58,
+      "invalid": 0,
+      "seconds": 0.029295042157173157
+     },
+     {
+      "graph": "transfer/00067.json",
+      "ops": 61,
+      "ratio": 0.8257166898100654,
+      "calls": 28,
+      "invalid": 0,
+      "seconds": 0.01961070904508233
+     },
+     {
+      "graph": "transfer/00068.json",
+      "ops": 100,
+      "ratio": 0.3604665051833907,
+      "calls": 60,
+      "invalid": 0,
+      "seconds": 0.06569320801645517
+     },
+     {
+      "graph": "transfer/00069.json",
+      "ops": 100,
+      "ratio": 0.9242497573795491,
+      "calls": 55,
+      "invalid": 0,
+      "seconds": 0.05023766681551933
+     },
+     {
+      "graph": "transfer/00070.json",
+      "ops": 140,
+      "ratio": 0.8748657060700861,
+      "calls": 80,
+      "invalid": 0,
+      "seconds": 0.1110721668228507
+     },
+     {
+      "graph": "transfer/00071.json",
+      "ops": 122,
+      "ratio": 1.0,
+      "calls": 91,
+      "invalid": 18,
+      "seconds": 0.11759166605770588
+     },
+     {
+      "graph": "transfer/00072.json",
+      "ops": 8,
+      "ratio": 0.736842105263158,
+      "calls": 6,
+      "invalid": 1,
+      "seconds": 0.0015654577873647213
+     },
+     {
+      "graph": "transfer/00073.json",
+      "ops": 6,
+      "ratio": 0.8717274207691345,
+      "calls": 5,
+      "invalid": 2,
+      "seconds": 0.0013123326934874058
+     },
+     {
+      "graph": "transfer/00074.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 19,
+      "invalid": 3,
+      "seconds": 0.00546733383089304
+     },
+     {
+      "graph": "transfer/00075.json",
+      "ops": 16,
+      "ratio": 0.731104800575658,
+      "calls": 8,
+      "invalid": 0,
+      "seconds": 0.002660375088453293
+     },
+     {
+      "graph": "transfer/00076.json",
+      "ops": 28,
+      "ratio": 0.877554602383954,
+      "calls": 17,
+      "invalid": 0,
+      "seconds": 0.0065469578839838505
+     },
+     {
+      "graph": "transfer/00077.json",
+      "ops": 28,
+      "ratio": 0.5428571428571429,
+      "calls": 19,
+      "invalid": 0,
+      "seconds": 0.006469166837632656
+     },
+     {
+      "graph": "transfer/00078.json",
+      "ops": 60,
+      "ratio": 0.9728579567866067,
+      "calls": 18,
+      "invalid": 0,
+      "seconds": 0.018329082988202572
+     },
+     {
+      "graph": "transfer/00079.json",
+      "ops": 61,
+      "ratio": 0.8534216002654043,
+      "calls": 33,
+      "invalid": 0,
+      "seconds": 0.02071095770224929
+     },
+     {
+      "graph": "transfer/00080.json",
+      "ops": 100,
+      "ratio": 0.9209472670938238,
+      "calls": 52,
+      "invalid": 0,
+      "seconds": 0.055456374771893024
+     },
+     {
+      "graph": "transfer/00081.json",
+      "ops": 96,
+      "ratio": 0.8845678680775633,
+      "calls": 45,
+      "invalid": 0,
+      "seconds": 0.04287091689184308
+     },
+     {
+      "graph": "transfer/00082.json",
+      "ops": 140,
+      "ratio": 0.8787556872312196,
+      "calls": 92,
+      "invalid": 0,
+      "seconds": 0.11910229222849011
+     },
+     {
+      "graph": "transfer/00083.json",
+      "ops": 113,
+      "ratio": 0.7913910964439655,
+      "calls": 57,
+      "invalid": 0,
+      "seconds": 0.05910620791837573
+     },
+     {
+      "graph": "transfer/00084.json",
+      "ops": 8,
+      "ratio": 0.9484793627805937,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.0017268341034650803
+     },
+     {
+      "graph": "transfer/00085.json",
+      "ops": 5,
+      "ratio": 0.16666666666666666,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.0007392498664557934
+     },
+     {
+      "graph": "transfer/00086.json",
+      "ops": 20,
+      "ratio": 0.7574970125756342,
+      "calls": 14,
+      "invalid": 0,
+      "seconds": 0.0044585419818758965
+     },
+     {
+      "graph": "transfer/00087.json",
+      "ops": 17,
+      "ratio": 0.5609756097560975,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.0030862498097121716
+     },
+     {
+      "graph": "transfer/00088.json",
+      "ops": 28,
+      "ratio": 0.8493975903614458,
+      "calls": 17,
+      "invalid": 0,
+      "seconds": 0.006602624896913767
+     },
+     {
+      "graph": "transfer/00089.json",
+      "ops": 26,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0034807915799319744
+     },
+     {
+      "graph": "transfer/00090.json",
+      "ops": 60,
+      "ratio": 0.8968024845032768,
+      "calls": 42,
+      "invalid": 0,
+      "seconds": 0.02508733281865716
+     },
+     {
+      "graph": "transfer/00091.json",
+      "ops": 61,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.01145383296534419
+     },
+     {
+      "graph": "transfer/00092.json",
+      "ops": 96,
+      "ratio": 0.9896060735410697,
+      "calls": 50,
+      "invalid": 0,
+      "seconds": 0.05310950009152293
+     },
+     {
+      "graph": "transfer/00093.json",
+      "ops": 104,
+      "ratio": 0.9829341382015708,
+      "calls": 51,
+      "invalid": 0,
+      "seconds": 0.054377750027924776
+     },
+     {
+      "graph": "transfer/00094.json",
+      "ops": 132,
+      "ratio": 0.9711815945345214,
+      "calls": 102,
+      "invalid": 2,
+      "seconds": 0.1402866248972714
+     },
+     {
+      "graph": "transfer/00095.json",
+      "ops": 115,
+      "ratio": 0.9759526962407122,
+      "calls": 53,
+      "invalid": 0,
+      "seconds": 0.06079316698014736
+     },
+     {
+      "graph": "transfer/00096.json",
+      "ops": 8,
+      "ratio": 0.7580645161290324,
+      "calls": 6,
+      "invalid": 0,
+      "seconds": 0.001496416050940752
+     },
+     {
+      "graph": "transfer/00097.json",
+      "ops": 4,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0004465831443667412
+     },
+     {
+      "graph": "transfer/00098.json",
+      "ops": 16,
+      "ratio": 0.9096573208722741,
+      "calls": 15,
+      "invalid": 0,
+      "seconds": 0.003980792127549648
+     },
+     {
+      "graph": "transfer/00099.json",
+      "ops": 15,
+      "ratio": 0.4736842105263158,
+      "calls": 11,
+      "invalid": 0,
+      "seconds": 0.0028407499194145203
+     }
+    ]
+   },
+   "fuse_only": {
+    "summary": {
+     "ratio": 0.814622965284596,
+     "worst": 1.0,
+     "calls_per_op": 0.46243831109486383,
+     "ms_per_graph": 26.271314504556358,
+     "by_family": {
+      "attention": 0.9125251846810354,
+      "pointwise_dag": 0.7272243952379538
+     }
+    },
+    "rows": [
+     {
+      "graph": "transfer/00000.json",
+      "ops": 8,
+      "ratio": 0.9043266828898809,
+      "calls": 4,
+      "invalid": 2,
+      "seconds": 0.0014117499813437462
+     },
+     {
+      "graph": "transfer/00001.json",
+      "ops": 6,
+      "ratio": 0.39999999999999997,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.000894750002771616
+     },
+     {
+      "graph": "transfer/00002.json",
+      "ops": 16,
+      "ratio": 0.8428163784508543,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.0022568749263882637
+     },
+     {
+      "graph": "transfer/00003.json",
+      "ops": 16,
+      "ratio": 0.7073170731707319,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.0026697078719735146
+     },
+     {
+      "graph": "transfer/00004.json",
+      "ops": 24,
+      "ratio": 0.9247483536552151,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.004177416209131479
+     },
+     {
+      "graph": "transfer/00005.json",
+      "ops": 28,
+      "ratio": 0.5797250600961542,
+      "calls": 16,
+      "invalid": 0,
+      "seconds": 0.006227083969861269
+     },
+     {
+      "graph": "transfer/00006.json",
+      "ops": 60,
+      "ratio": 0.8395403499608249,
+      "calls": 17,
+      "invalid": 0,
+      "seconds": 0.016574958339333534
+     },
+     {
+      "graph": "transfer/00007.json",
+      "ops": 62,
+      "ratio": 0.9888911188617737,
+      "calls": 40,
+      "invalid": 17,
+      "seconds": 0.030644958838820457
+     },
+     {
+      "graph": "transfer/00008.json",
+      "ops": 96,
+      "ratio": 0.9821157226245065,
+      "calls": 28,
+      "invalid": 0,
+      "seconds": 0.03710883390158415
+     },
+     {
+      "graph": "transfer/00009.json",
+      "ops": 100,
+      "ratio": 0.9313867134755606,
+      "calls": 62,
+      "invalid": 1,
+      "seconds": 0.05000375024974346
+     },
+     {
+      "graph": "transfer/00010.json",
+      "ops": 112,
+      "ratio": 0.9466981204150678,
+      "calls": 45,
+      "invalid": 0,
+      "seconds": 0.05429312493652105
+     },
+     {
+      "graph": "transfer/00011.json",
+      "ops": 126,
+      "ratio": 1.0,
+      "calls": 96,
+      "invalid": 45,
+      "seconds": 0.12387749971821904
+     },
+     {
+      "graph": "transfer/00012.json",
+      "ops": 8,
+      "ratio": 0.7605633802816902,
+      "calls": 5,
+      "invalid": 0,
+      "seconds": 0.0015833750367164612
+     },
+     {
+      "graph": "transfer/00013.json",
+      "ops": 4,
+      "ratio": 0.5,
+      "calls": 2,
+      "invalid": 0,
+      "seconds": 0.0005245842039585114
+     },
+     {
+      "graph": "transfer/00014.json",
+      "ops": 12,
+      "ratio": 0.8311060855263158,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.0023010829463601112
+     },
+     {
+      "graph": "transfer/00015.json",
+      "ops": 17,
+      "ratio": 0.6666666666666669,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.0030819172970950603
+     },
+     {
+      "graph": "transfer/00016.json",
+      "ops": 28,
+      "ratio": 0.997977265733886,
+      "calls": 2,
+      "invalid": 1,
+      "seconds": 0.004218457732349634
+     },
+     {
+      "graph": "transfer/00017.json",
+      "ops": 28,
+      "ratio": 0.8357639720160669,
+      "calls": 14,
+      "invalid": 0,
+      "seconds": 0.006001042202115059
+     },
+     {
+      "graph": "transfer/00018.json",
+      "ops": 60,
+      "ratio": 0.9165797705943693,
+      "calls": 22,
+      "invalid": 0,
+      "seconds": 0.018162208143621683
+     },
+     {
+      "graph": "transfer/00019.json",
+      "ops": 63,
+      "ratio": 0.9587778770031706,
+      "calls": 39,
+      "invalid": 0,
+      "seconds": 0.022651665844023228
+     },
+     {
+      "graph": "transfer/00020.json",
+      "ops": 100,
+      "ratio": 0.9343052711279594,
+      "calls": 27,
+      "invalid": 0,
+      "seconds": 0.038893125019967556
+     },
+     {
+      "graph": "transfer/00021.json",
+      "ops": 101,
+      "ratio": 0.9680218763346464,
+      "calls": 46,
+      "invalid": 0,
+      "seconds": 0.046857208013534546
+     },
+     {
+      "graph": "transfer/00022.json",
+      "ops": 120,
+      "ratio": 0.9761397878323376,
+      "calls": 71,
+      "invalid": 0,
+      "seconds": 0.08232262497767806
+     },
+     {
+      "graph": "transfer/00023.json",
+      "ops": 124,
+      "ratio": 0.9756705906445285,
+      "calls": 55,
+      "invalid": 0,
+      "seconds": 0.06487350026145577
+     },
+     {
+      "graph": "transfer/00024.json",
+      "ops": 8,
+      "ratio": 0.7105263157894738,
+      "calls": 5,
+      "invalid": 0,
+      "seconds": 0.0015185419470071793
+     },
+     {
+      "graph": "transfer/00025.json",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0005079591646790504
+     },
+     {
+      "graph": "transfer/00026.json",
+      "ops": 12,
+      "ratio": 0.810147995097966,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.00228479178622365
+     },
+     {
+      "graph": "transfer/00027.json",
+      "ops": 16,
+      "ratio": 0.5764802631578947,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.0027659996412694454
+     },
+     {
+      "graph": "transfer/00028.json",
+      "ops": 24,
+      "ratio": 0.9159181725479035,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.004168916959315538
+     },
+     {
+      "graph": "transfer/00029.json",
+      "ops": 27,
+      "ratio": 0.6291813926091268,
+      "calls": 16,
+      "invalid": 0,
+      "seconds": 0.005927583202719688
+     },
+     {
+      "graph": "transfer/00030.json",
+      "ops": 60,
+      "ratio": 0.9141856392294221,
+      "calls": 19,
+      "invalid": 0,
+      "seconds": 0.01697329105809331
+     },
+     {
+      "graph": "transfer/00031.json",
+      "ops": 62,
+      "ratio": 0.7932584675380945,
+      "calls": 33,
+      "invalid": 0,
+      "seconds": 0.0209243749268353
+     },
+     {
+      "graph": "transfer/00032.json",
+      "ops": 96,
+      "ratio": 0.9814157127965509,
+      "calls": 34,
+      "invalid": 0,
+      "seconds": 0.04207149986177683
+     },
+     {
+      "graph": "transfer/00033.json",
+      "ops": 96,
+      "ratio": 0.9505065756866724,
+      "calls": 50,
+      "invalid": 0,
+      "seconds": 0.043773125391453505
+     },
+     {
+      "graph": "transfer/00034.json",
+      "ops": 144,
+      "ratio": 0.9617330692990365,
+      "calls": 99,
+      "invalid": 0,
+      "seconds": 0.12636070884764194
+     },
+     {
+      "graph": "transfer/00035.json",
+      "ops": 152,
+      "ratio": 1.0,
+      "calls": 96,
+      "invalid": 40,
+      "seconds": 0.15445150015875697
+     },
+     {
+      "graph": "transfer/00036.json",
+      "ops": 8,
+      "ratio": 0.87939453125,
+      "calls": 5,
+      "invalid": 0,
+      "seconds": 0.0015968750230967999
+     },
+     {
+      "graph": "transfer/00037.json",
+      "ops": 6,
+      "ratio": 0.25634765625,
+      "calls": 5,
+      "invalid": 0,
+      "seconds": 0.0009649167768657207
+     },
+     {
+      "graph": "transfer/00038.json",
+      "ops": 12,
+      "ratio": 0.9923630617977529,
+      "calls": 2,
+      "invalid": 1,
+      "seconds": 0.0017046667635440826
+     },
+     {
+      "graph": "transfer/00039.json",
+      "ops": 19,
+      "ratio": 0.5106382978723405,
+      "calls": 12,
+      "invalid": 0,
+      "seconds": 0.0036556250415742397
+     },
+     {
+      "graph": "transfer/00040.json",
+      "ops": 28,
+      "ratio": 0.7913659024225583,
+      "calls": 14,
+      "invalid": 0,
+      "seconds": 0.006252792198210955
+     },
+     {
+      "graph": "transfer/00041.json",
+      "ops": 29,
+      "ratio": 0.9013318836640392,
+      "calls": 13,
+      "invalid": 0,
+      "seconds": 0.005983332637697458
+     },
+     {
+      "graph": "transfer/00042.json",
+      "ops": 60,
+      "ratio": 0.9058509360388833,
+      "calls": 18,
+      "invalid": 0,
+      "seconds": 0.018171499948948622
+     },
+     {
+      "graph": "transfer/00043.json",
+      "ops": 63,
+      "ratio": 0.7254901960784316,
+      "calls": 29,
+      "invalid": 4,
+      "seconds": 0.022053041961044073
+     },
+     {
+      "graph": "transfer/00044.json",
+      "ops": 100,
+      "ratio": 0.9995733008229198,
+      "calls": 34,
+      "invalid": 32,
+      "seconds": 0.049433957785367966
+     },
+     {
+      "graph": "transfer/00045.json",
+      "ops": 103,
+      "ratio": 1.0,
+      "calls": 63,
+      "invalid": 23,
+      "seconds": 0.0691972910426557
+     },
+     {
+      "graph": "transfer/00046.json",
+      "ops": 124,
+      "ratio": 0.9821577409542754,
+      "calls": 40,
+      "invalid": 1,
+      "seconds": 0.0606910833157599
+     },
+     {
+      "graph": "transfer/00047.json",
+      "ops": 148,
+      "ratio": 0.9973261506223784,
+      "calls": 73,
+      "invalid": 35,
+      "seconds": 0.12526912475004792
+     },
+     {
+      "graph": "transfer/00048.json",
+      "ops": 8,
+      "ratio": 0.9999223602484472,
+      "calls": 2,
+      "invalid": 1,
+      "seconds": 0.001248832792043686
+     },
+     {
+      "graph": "transfer/00049.json",
+      "ops": 5,
+      "ratio": 0.5833333333333334,
+      "calls": 3,
+      "invalid": 1,
+      "seconds": 0.0007972498424351215
+     },
+     {
+      "graph": "transfer/00050.json",
+      "ops": 20,
+      "ratio": 0.7996622464957605,
+      "calls": 11,
+      "invalid": 1,
+      "seconds": 0.004240583628416061
+     },
+     {
+      "graph": "transfer/00051.json",
+      "ops": 15,
+      "ratio": 0.5158097550675678,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.0027887909673154354
+     },
+     {
+      "graph": "transfer/00052.json",
+      "ops": 28,
+      "ratio": 0.9983843568149784,
+      "calls": 2,
+      "invalid": 1,
+      "seconds": 0.004226666875183582
+     },
+     {
+      "graph": "transfer/00053.json",
+      "ops": 32,
+      "ratio": 0.6571670160060976,
+      "calls": 19,
+      "invalid": 0,
+      "seconds": 0.007877416908740997
+     },
+     {
+      "graph": "transfer/00054.json",
+      "ops": 60,
+      "ratio": 0.857610748500357,
+      "calls": 25,
+      "invalid": 0,
+      "seconds": 0.0205355416983366
+     },
+     {
+      "graph": "transfer/00055.json",
+      "ops": 63,
+      "ratio": 0.8803997421018696,
+      "calls": 31,
+      "invalid": 1,
+      "seconds": 0.021717750001698732
+     },
+     {
+      "graph": "transfer/00056.json",
+      "ops": 96,
+      "ratio": 0.919225700207069,
+      "calls": 43,
+      "invalid": 0,
+      "seconds": 0.04424637509509921
+     },
+     {
+      "graph": "transfer/00057.json",
+      "ops": 102,
+      "ratio": 0.9993835314839278,
+      "calls": 62,
+      "invalid": 30,
+      "seconds": 0.07193083269521594
+     },
+     {
+      "graph": "transfer/00058.json",
+      "ops": 124,
+      "ratio": 0.9578426264418335,
+      "calls": 63,
+      "invalid": 0,
+      "seconds": 0.07342670811340213
+     },
+     {
+      "graph": "transfer/00059.json",
+      "ops": 123,
+      "ratio": 0.9929831357547532,
+      "calls": 36,
+      "invalid": 28,
+      "seconds": 0.06363462517037988
+     },
+     {
+      "graph": "transfer/00060.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.000891583040356636
+     },
+     {
+      "graph": "transfer/00061.json",
+      "ops": 6,
+      "ratio": 0.42857142857142855,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.0008846246637403965
+     },
+     {
+      "graph": "transfer/00062.json",
+      "ops": 16,
+      "ratio": 0.9645691770479425,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.0024381666444242
+     },
+     {
+      "graph": "transfer/00063.json",
+      "ops": 16,
+      "ratio": 0.5365853658536586,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.003004583064466715
+     },
+     {
+      "graph": "transfer/00064.json",
+      "ops": 28,
+      "ratio": 0.8202944898266011,
+      "calls": 14,
+      "invalid": 2,
+      "seconds": 0.006523416843265295
+     },
+     {
+      "graph": "transfer/00065.json",
+      "ops": 30,
+      "ratio": 0.8818495008680554,
+      "calls": 16,
+      "invalid": 7,
+      "seconds": 0.008355124853551388
+     },
+     {
+      "graph": "transfer/00066.json",
+      "ops": 60,
+      "ratio": 0.9172619009054452,
+      "calls": 31,
+      "invalid": 0,
+      "seconds": 0.021158166229724884
+     },
+     {
+      "graph": "transfer/00067.json",
+      "ops": 61,
+      "ratio": 0.8257166898100654,
+      "calls": 28,
+      "invalid": 0,
+      "seconds": 0.019371207803487778
+     },
+     {
+      "graph": "transfer/00068.json",
+      "ops": 100,
+      "ratio": 1.0,
+      "calls": 6,
+      "invalid": 3,
+      "seconds": 0.027957625221461058
+     },
+     {
+      "graph": "transfer/00069.json",
+      "ops": 100,
+      "ratio": 0.9242497573795491,
+      "calls": 55,
+      "invalid": 0,
+      "seconds": 0.048628333024680614
+     },
+     {
+      "graph": "transfer/00070.json",
+      "ops": 140,
+      "ratio": 0.8748657060700861,
+      "calls": 64,
+      "invalid": 0,
+      "seconds": 0.08918745815753937
+     },
+     {
+      "graph": "transfer/00071.json",
+      "ops": 122,
+      "ratio": 1.0,
+      "calls": 49,
+      "invalid": 32,
+      "seconds": 0.0772343329153955
+     },
+     {
+      "graph": "transfer/00072.json",
+      "ops": 8,
+      "ratio": 0.8421052631578948,
+      "calls": 4,
+      "invalid": 1,
+      "seconds": 0.0014826669357717037
+     },
+     {
+      "graph": "transfer/00073.json",
+      "ops": 6,
+      "ratio": 0.8717274207691345,
+      "calls": 3,
+      "invalid": 2,
+      "seconds": 0.001146041788160801
+     },
+     {
+      "graph": "transfer/00074.json",
+      "ops": 16,
+      "ratio": 0.9837398373983742,
+      "calls": 5,
+      "invalid": 3,
+      "seconds": 0.0029491670429706573
+     },
+     {
+      "graph": "transfer/00075.json",
+      "ops": 16,
+      "ratio": 0.731104800575658,
+      "calls": 8,
+      "invalid": 0,
+      "seconds": 0.002728249877691269
+     },
+     {
+      "graph": "transfer/00076.json",
+      "ops": 28,
+      "ratio": 0.8822419902837992,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.005345541052520275
+     },
+     {
+      "graph": "transfer/00077.json",
+      "ops": 28,
+      "ratio": 0.5428571428571429,
+      "calls": 19,
+      "invalid": 0,
+      "seconds": 0.00658279238268733
+     },
+     {
+      "graph": "transfer/00078.json",
+      "ops": 60,
+      "ratio": 0.9745704956830435,
+      "calls": 16,
+      "invalid": 0,
+      "seconds": 0.018164665903896093
+     },
+     {
+      "graph": "transfer/00079.json",
+      "ops": 61,
+      "ratio": 0.8534216002654043,
+      "calls": 33,
+      "invalid": 0,
+      "seconds": 0.020811667200177908
+     },
+     {
+      "graph": "transfer/00080.json",
+      "ops": 100,
+      "ratio": 0.920947267093824,
+      "calls": 27,
+      "invalid": 0,
+      "seconds": 0.039085709024220705
+     },
+     {
+      "graph": "transfer/00081.json",
+      "ops": 96,
+      "ratio": 0.8845678680775633,
+      "calls": 45,
+      "invalid": 0,
+      "seconds": 0.04202537517994642
+     },
+     {
+      "graph": "transfer/00082.json",
+      "ops": 140,
+      "ratio": 0.8946667182338637,
+      "calls": 47,
+      "invalid": 0,
+      "seconds": 0.07599391601979733
+     },
+     {
+      "graph": "transfer/00083.json",
+      "ops": 113,
+      "ratio": 0.7913910964439655,
+      "calls": 57,
+      "invalid": 0,
+      "seconds": 0.05678920820355415
+     },
+     {
+      "graph": "transfer/00084.json",
+      "ops": 8,
+      "ratio": 0.9484793627805937,
+      "calls": 4,
+      "invalid": 1,
+      "seconds": 0.0013158749788999557
+     },
+     {
+      "graph": "transfer/00085.json",
+      "ops": 5,
+      "ratio": 0.16666666666666666,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.0007436247542500496
+     },
+     {
+      "graph": "transfer/00086.json",
+      "ops": 20,
+      "ratio": 0.980576999677548,
+      "calls": 2,
+      "invalid": 1,
+      "seconds": 0.0027064159512519836
+     },
+     {
+      "graph": "transfer/00087.json",
+      "ops": 17,
+      "ratio": 0.5609756097560975,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.0030012503266334534
+     },
+     {
+      "graph": "transfer/00088.json",
+      "ops": 28,
+      "ratio": 0.8586312462966621,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.0051434580236673355
+     },
+     {
+      "graph": "transfer/00089.json",
+      "ops": 26,
+      "ratio": 0.9614606621952518,
+      "calls": 16,
+      "invalid": 5,
+      "seconds": 0.006946166977286339
+     },
+     {
+      "graph": "transfer/00090.json",
+      "ops": 60,
+      "ratio": 0.9066769635198425,
+      "calls": 24,
+      "invalid": 0,
+      "seconds": 0.018580500036478043
+     },
+     {
+      "graph": "transfer/00091.json",
+      "ops": 61,
+      "ratio": 0.9311778747957514,
+      "calls": 46,
+      "invalid": 20,
+      "seconds": 0.03210454061627388
+     },
+     {
+      "graph": "transfer/00092.json",
+      "ops": 96,
+      "ratio": 0.9896060735410697,
+      "calls": 25,
+      "invalid": 0,
+      "seconds": 0.03460737504065037
+     },
+     {
+      "graph": "transfer/00093.json",
+      "ops": 104,
+      "ratio": 0.9829341382015708,
+      "calls": 49,
+      "invalid": 0,
+      "seconds": 0.04725770791992545
+     },
+     {
+      "graph": "transfer/00094.json",
+      "ops": 132,
+      "ratio": 0.9711815945345214,
+      "calls": 89,
+      "invalid": 57,
+      "seconds": 0.10748124960809946
+     },
+     {
+      "graph": "transfer/00095.json",
+      "ops": 115,
+      "ratio": 0.9759526962407122,
+      "calls": 53,
+      "invalid": 0,
+      "seconds": 0.055816332809627056
+     },
+     {
+      "graph": "transfer/00096.json",
+      "ops": 8,
+      "ratio": 0.8870967741935484,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.0012705828994512558
+     },
+     {
+      "graph": "transfer/00097.json",
+      "ops": 4,
+      "ratio": 0.647900390625,
+      "calls": 2,
+      "invalid": 0,
+      "seconds": 0.0005164160393178463
+     },
+     {
+      "graph": "transfer/00098.json",
+      "ops": 16,
+      "ratio": 0.9151090342679129,
+      "calls": 10,
+      "invalid": 1,
+      "seconds": 0.0032206657342612743
+     },
+     {
+      "graph": "transfer/00099.json",
+      "ops": 15,
+      "ratio": 0.4736842105263158,
+      "calls": 11,
+      "invalid": 0,
+      "seconds": 0.0026942910626530647
+     }
+    ]
+   },
+   "tile_only": {
+    "summary": {
+     "ratio": 0.9488197397803264,
+     "worst": 1.0,
+     "calls_per_op": 0.1783951745567538,
+     "ms_per_graph": 21.50917454622686,
+     "by_family": {
+      "attention": 0.9002588985968064,
+      "pointwise_dag": 1.0
+     }
+    },
+    "rows": [
+     {
+      "graph": "transfer/00000.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 5,
+      "invalid": 0,
+      "seconds": 0.0013130833394825459
+     },
+     {
+      "graph": "transfer/00001.json",
+      "ops": 6,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0006377082318067551
+     },
+     {
+      "graph": "transfer/00002.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 2,
+      "invalid": 0,
+      "seconds": 0.0021890830248594284
+     },
+     {
+      "graph": "transfer/00003.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0018408331088721752
+     },
+     {
+      "graph": "transfer/00004.json",
+      "ops": 24,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.003007334191352129
+     },
+     {
+      "graph": "transfer/00005.json",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0036946251057088375
+     },
+     {
+      "graph": "transfer/00006.json",
+      "ops": 60,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.010849250014871359
+     },
+     {
+      "graph": "transfer/00007.json",
+      "ops": 62,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.011426874902099371
+     },
+     {
+      "graph": "transfer/00008.json",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.022854541894048452
+     },
+     {
+      "graph": "transfer/00009.json",
+      "ops": 100,
+      "ratio": 1.0,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.026377040892839432
+     },
+     {
+      "graph": "transfer/00010.json",
+      "ops": 112,
+      "ratio": 1.0,
+      "calls": 12,
+      "invalid": 0,
+      "seconds": 0.042247832752764225
+     },
+     {
+      "graph": "transfer/00011.json",
+      "ops": 126,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.036423665937036276
+     },
+     {
+      "graph": "transfer/00012.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0008831671439111233
+     },
+     {
+      "graph": "transfer/00013.json",
+      "ops": 4,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0004075421020388603
+     },
+     {
+      "graph": "transfer/00014.json",
+      "ops": 12,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0013401252217590809
+     },
+     {
+      "graph": "transfer/00015.json",
+      "ops": 17,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0019865003414452076
+     },
+     {
+      "graph": "transfer/00016.json",
+      "ops": 28,
+      "ratio": 0.46416321248212583,
+      "calls": 18,
+      "invalid": 0,
+      "seconds": 0.007611167151480913
+     },
+     {
+      "graph": "transfer/00017.json",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0038133333437144756
+     },
+     {
+      "graph": "transfer/00018.json",
+      "ops": 60,
+      "ratio": 1.0,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.01484333397820592
+     },
+     {
+      "graph": "transfer/00019.json",
+      "ops": 63,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.011911750305444002
+     },
+     {
+      "graph": "transfer/00020.json",
+      "ops": 100,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.02468691673129797
+     },
+     {
+      "graph": "transfer/00021.json",
+      "ops": 101,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.025046000257134438
+     },
+     {
+      "graph": "transfer/00022.json",
+      "ops": 120,
+      "ratio": 1.0,
+      "calls": 22,
+      "invalid": 0,
+      "seconds": 0.05820062477141619
+     },
+     {
+      "graph": "transfer/00023.json",
+      "ops": 124,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.03581587504595518
+     },
+     {
+      "graph": "transfer/00024.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0008850409649312496
+     },
+     {
+      "graph": "transfer/00025.json",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 3,
+      "invalid": 2,
+      "seconds": 0.0008867918513715267
+     },
+     {
+      "graph": "transfer/00026.json",
+      "ops": 12,
+      "ratio": 1.0,
+      "calls": 1,
+      "invalid": 0,
+      "seconds": 0.0015634577721357346
+     },
+     {
+      "graph": "transfer/00027.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0018727080896496773
+     },
+     {
+      "graph": "transfer/00028.json",
+      "ops": 24,
+      "ratio": 1.0,
+      "calls": 2,
+      "invalid": 0,
+      "seconds": 0.0034759161062538624
+     },
+     {
+      "graph": "transfer/00029.json",
+      "ops": 27,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0037857498973608017
+     },
+     {
+      "graph": "transfer/00030.json",
+      "ops": 60,
+      "ratio": 0.9999999999999998,
+      "calls": 39,
+      "invalid": 0,
+      "seconds": 0.027539334259927273
+     },
+     {
+      "graph": "transfer/00031.json",
+      "ops": 62,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.011761832982301712
+     },
+     {
+      "graph": "transfer/00032.json",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.026591625064611435
+     },
+     {
+      "graph": "transfer/00033.json",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.023135707713663578
+     },
+     {
+      "graph": "transfer/00034.json",
+      "ops": 144,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.04582804162055254
+     },
+     {
+      "graph": "transfer/00035.json",
+      "ops": 152,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.049495500046759844
+     },
+     {
+      "graph": "transfer/00036.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0008767079561948776
+     },
+     {
+      "graph": "transfer/00037.json",
+      "ops": 6,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0006143338978290558
+     },
+     {
+      "graph": "transfer/00038.json",
+      "ops": 12,
+      "ratio": 0.6409379579872986,
+      "calls": 8,
+      "invalid": 0,
+      "seconds": 0.002119667362421751
+     },
+     {
+      "graph": "transfer/00039.json",
+      "ops": 19,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0023181247524917126
+     },
+     {
+      "graph": "transfer/00040.json",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0037878332659602165
+     },
+     {
+      "graph": "transfer/00041.json",
+      "ops": 29,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.003944874741137028
+     },
+     {
+      "graph": "transfer/00042.json",
+      "ops": 60,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.010859750211238861
+     },
+     {
+      "graph": "transfer/00043.json",
+      "ops": 63,
+      "ratio": 1.0,
+      "calls": 2,
+      "invalid": 0,
+      "seconds": 0.012597042135894299
+     },
+     {
+      "graph": "transfer/00044.json",
+      "ops": 100,
+      "ratio": 0.5286040841206949,
+      "calls": 81,
+      "invalid": 0,
+      "seconds": 0.07922150008380413
+     },
+     {
+      "graph": "transfer/00045.json",
+      "ops": 103,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.027834666892886162
+     },
+     {
+      "graph": "transfer/00046.json",
+      "ops": 124,
+      "ratio": 1.0,
+      "calls": 124,
+      "invalid": 0,
+      "seconds": 0.16959591675549746
+     },
+     {
+      "graph": "transfer/00047.json",
+      "ops": 148,
+      "ratio": 1.0,
+      "calls": 19,
+      "invalid": 19,
+      "seconds": 0.09354012506082654
+     },
+     {
+      "graph": "transfer/00048.json",
+      "ops": 8,
+      "ratio": 0.6956521739130435,
+      "calls": 6,
+      "invalid": 0,
+      "seconds": 0.001578624825924635
+     },
+     {
+      "graph": "transfer/00049.json",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.000681957695633173
+     },
+     {
+      "graph": "transfer/00050.json",
+      "ops": 20,
+      "ratio": 1.0,
+      "calls": 16,
+      "invalid": 0,
+      "seconds": 0.005909792147576809
+     },
+     {
+      "graph": "transfer/00051.json",
+      "ops": 15,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0018068752251565456
+     },
+     {
+      "graph": "transfer/00052.json",
+      "ops": 28,
+      "ratio": 0.3103243485018253,
+      "calls": 18,
+      "invalid": 0,
+      "seconds": 0.007809875067323446
+     },
+     {
+      "graph": "transfer/00053.json",
+      "ops": 32,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.004762332886457443
+     },
+     {
+      "graph": "transfer/00054.json",
+      "ops": 60,
+      "ratio": 1.0,
+      "calls": 12,
+      "invalid": 0,
+      "seconds": 0.016961541026830673
+     },
+     {
+      "graph": "transfer/00055.json",
+      "ops": 63,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.012573124840855598
+     },
+     {
+      "graph": "transfer/00056.json",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 62,
+      "invalid": 0,
+      "seconds": 0.07489879196509719
+     },
+     {
+      "graph": "transfer/00057.json",
+      "ops": 102,
+      "ratio": 1.0,
+      "calls": 3,
+      "invalid": 3,
+      "seconds": 0.029734500218182802
+     },
+     {
+      "graph": "transfer/00058.json",
+      "ops": 124,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.040464417077600956
+     },
+     {
+      "graph": "transfer/00059.json",
+      "ops": 123,
+      "ratio": 1.0,
+      "calls": 62,
+      "invalid": 18,
+      "seconds": 0.10649950010702014
+     },
+     {
+      "graph": "transfer/00060.json",
+      "ops": 8,
+      "ratio": 0.5640272399519294,
+      "calls": 6,
+      "invalid": 0,
+      "seconds": 0.001710166223347187
+     },
+     {
+      "graph": "transfer/00061.json",
+      "ops": 6,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0006230408325791359
+     },
+     {
+      "graph": "transfer/00062.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.001784750260412693
+     },
+     {
+      "graph": "transfer/00063.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0018070000223815441
+     },
+     {
+      "graph": "transfer/00064.json",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 6,
+      "invalid": 0,
+      "seconds": 0.005627791862934828
+     },
+     {
+      "graph": "transfer/00065.json",
+      "ops": 30,
+      "ratio": 1.0,
+      "calls": 16,
+      "invalid": 1,
+      "seconds": 0.007943832781165838
+     },
+     {
+      "graph": "transfer/00066.json",
+      "ops": 60,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.012310666963458061
+     },
+     {
+      "graph": "transfer/00067.json",
+      "ops": 61,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.012109708040952682
+     },
+     {
+      "graph": "transfer/00068.json",
+      "ops": 100,
+      "ratio": 0.3604665051833907,
+      "calls": 60,
+      "invalid": 0,
+      "seconds": 0.06615162501111627
+     },
+     {
+      "graph": "transfer/00069.json",
+      "ops": 100,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.02728458307683468
+     },
+     {
+      "graph": "transfer/00070.json",
+      "ops": 140,
+      "ratio": 1.0,
+      "calls": 73,
+      "invalid": 0,
+      "seconds": 0.13930325023829937
+     },
+     {
+      "graph": "transfer/00071.json",
+      "ops": 122,
+      "ratio": 1.0,
+      "calls": 67,
+      "invalid": 0,
+      "seconds": 0.1100950832478702
+     },
+     {
+      "graph": "transfer/00072.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0011457083746790886
+     },
+     {
+      "graph": "transfer/00073.json",
+      "ops": 6,
+      "ratio": 1.0,
+      "calls": 3,
+      "invalid": 1,
+      "seconds": 0.0011977502144873142
+     },
+     {
+      "graph": "transfer/00074.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 15,
+      "invalid": 0,
+      "seconds": 0.004859500098973513
+     },
+     {
+      "graph": "transfer/00075.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.001890166662633419
+     },
+     {
+      "graph": "transfer/00076.json",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0037726671434938908
+     },
+     {
+      "graph": "transfer/00077.json",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0038967919535934925
+     },
+     {
+      "graph": "transfer/00078.json",
+      "ops": 60,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.010938790626823902
+     },
+     {
+      "graph": "transfer/00079.json",
+      "ops": 61,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.012783375103026628
+     },
+     {
+      "graph": "transfer/00080.json",
+      "ops": 100,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.02620420791208744
+     },
+     {
+      "graph": "transfer/00081.json",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.023319042287766933
+     },
+     {
+      "graph": "transfer/00082.json",
+      "ops": 140,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.04457829240709543
+     },
+     {
+      "graph": "transfer/00083.json",
+      "ops": 113,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.030864458065479994
+     },
+     {
+      "graph": "transfer/00084.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 6,
+      "invalid": 0,
+      "seconds": 0.0020543341524899006
+     },
+     {
+      "graph": "transfer/00085.json",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0007784157060086727
+     },
+     {
+      "graph": "transfer/00086.json",
+      "ops": 20,
+      "ratio": 0.7574970125756342,
+      "calls": 14,
+      "invalid": 0,
+      "seconds": 0.0045424578711390495
+     },
+     {
+      "graph": "transfer/00087.json",
+      "ops": 17,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0021440419368445873
+     },
+     {
+      "graph": "transfer/00088.json",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0037887077778577805
+     },
+     {
+      "graph": "transfer/00089.json",
+      "ops": 26,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0034212921746075153
+     },
+     {
+      "graph": "transfer/00090.json",
+      "ops": 60,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.011293749790638685
+     },
+     {
+      "graph": "transfer/00091.json",
+      "ops": 61,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.011312833055853844
+     },
+     {
+      "graph": "transfer/00092.json",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 44,
+      "invalid": 0,
+      "seconds": 0.055864082649350166
+     },
+     {
+      "graph": "transfer/00093.json",
+      "ops": 104,
+      "ratio": 1.0,
+      "calls": 1,
+      "invalid": 0,
+      "seconds": 0.02654904080554843
+     },
+     {
+      "graph": "transfer/00094.json",
+      "ops": 132,
+      "ratio": 1.0,
+      "calls": 132,
+      "invalid": 0,
+      "seconds": 0.18390508322045207
+     },
+     {
+      "graph": "transfer/00095.json",
+      "ops": 115,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.030965832993388176
+     },
+     {
+      "graph": "transfer/00096.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0008598328568041325
+     },
+     {
+      "graph": "transfer/00097.json",
+      "ops": 4,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.00041229091584682465
+     },
+     {
+      "graph": "transfer/00098.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0018812501803040504
+     },
+     {
+      "graph": "transfer/00099.json",
+      "ops": 15,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.001720166765153408
+     }
+    ]
+   }
+  },
+  "m4-merge-ppo-seed2": {
+   "full": {
+    "summary": {
+     "ratio": 0.7740743522965943,
+     "worst": 1.0,
+     "calls_per_op": 0.4818131968561506,
+     "ms_per_graph": 27.598457015119493,
+     "by_family": {
+      "attention": 0.8039069538901505,
+      "pointwise_dag": 0.745348824243742
+     }
+    },
+    "rows": [
+     {
+      "graph": "transfer/00000.json",
+      "ops": 8,
+      "ratio": 0.792136710125542,
+      "calls": 7,
+      "invalid": 1,
+      "seconds": 0.0016507082618772984
+     },
+     {
+      "graph": "transfer/00001.json",
+      "ops": 6,
+      "ratio": 0.39999999999999997,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.0008174171671271324
+     },
+     {
+      "graph": "transfer/00002.json",
+      "ops": 16,
+      "ratio": 0.7820160209028089,
+      "calls": 6,
+      "invalid": 0,
+      "seconds": 0.0025380421429872513
+     },
+     {
+      "graph": "transfer/00003.json",
+      "ops": 16,
+      "ratio": 0.7073170731707319,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.002483209129422903
+     },
+     {
+      "graph": "transfer/00004.json",
+      "ops": 24,
+      "ratio": 0.9247483536552151,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.0039578331634402275
+     },
+     {
+      "graph": "transfer/00005.json",
+      "ops": 28,
+      "ratio": 0.5797250600961542,
+      "calls": 16,
+      "invalid": 0,
+      "seconds": 0.005807582754641771
+     },
+     {
+      "graph": "transfer/00006.json",
+      "ops": 60,
+      "ratio": 0.8395403499608249,
+      "calls": 17,
+      "invalid": 0,
+      "seconds": 0.016080125235021114
+     },
+     {
+      "graph": "transfer/00007.json",
+      "ops": 62,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.011151166632771492
+     },
+     {
+      "graph": "transfer/00008.json",
+      "ops": 96,
+      "ratio": 0.9821157226245065,
+      "calls": 33,
+      "invalid": 0,
+      "seconds": 0.04408691683784127
+     },
+     {
+      "graph": "transfer/00009.json",
+      "ops": 100,
+      "ratio": 0.9313867134755606,
+      "calls": 70,
+      "invalid": 1,
+      "seconds": 0.057433166075497866
+     },
+     {
+      "graph": "transfer/00010.json",
+      "ops": 112,
+      "ratio": 0.9442120427215837,
+      "calls": 50,
+      "invalid": 0,
+      "seconds": 0.06298204232007265
+     },
+     {
+      "graph": "transfer/00011.json",
+      "ops": 126,
+      "ratio": 1.0,
+      "calls": 19,
+      "invalid": 19,
+      "seconds": 0.053248916286975145
+     },
+     {
+      "graph": "transfer/00012.json",
+      "ops": 8,
+      "ratio": 0.711267605633803,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.0012423750013113022
+     },
+     {
+      "graph": "transfer/00013.json",
+      "ops": 4,
+      "ratio": 0.5,
+      "calls": 2,
+      "invalid": 0,
+      "seconds": 0.0009443331509828568
+     },
+     {
+      "graph": "transfer/00014.json",
+      "ops": 12,
+      "ratio": 0.8057154605263158,
+      "calls": 5,
+      "invalid": 0,
+      "seconds": 0.001788499765098095
+     },
+     {
+      "graph": "transfer/00015.json",
+      "ops": 17,
+      "ratio": 0.6666666666666669,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.0030499999411404133
+     },
+     {
+      "graph": "transfer/00016.json",
+      "ops": 28,
+      "ratio": 0.46416321248212583,
+      "calls": 18,
+      "invalid": 0,
+      "seconds": 0.008063457906246185
+     },
+     {
+      "graph": "transfer/00017.json",
+      "ops": 28,
+      "ratio": 0.8357639720160669,
+      "calls": 14,
+      "invalid": 0,
+      "seconds": 0.006138000171631575
+     },
+     {
+      "graph": "transfer/00018.json",
+      "ops": 60,
+      "ratio": 0.9165797705943693,
+      "calls": 31,
+      "invalid": 0,
+      "seconds": 0.02152204094454646
+     },
+     {
+      "graph": "transfer/00019.json",
+      "ops": 63,
+      "ratio": 0.9587778770031706,
+      "calls": 39,
+      "invalid": 0,
+      "seconds": 0.02179341623559594
+     },
+     {
+      "graph": "transfer/00020.json",
+      "ops": 100,
+      "ratio": 0.9343052711279594,
+      "calls": 27,
+      "invalid": 0,
+      "seconds": 0.04043387481942773
+     },
+     {
+      "graph": "transfer/00021.json",
+      "ops": 101,
+      "ratio": 0.9680218763346464,
+      "calls": 48,
+      "invalid": 0,
+      "seconds": 0.05176604073494673
+     },
+     {
+      "graph": "transfer/00022.json",
+      "ops": 120,
+      "ratio": 0.9761397878323376,
+      "calls": 51,
+      "invalid": 0,
+      "seconds": 0.07184233283624053
+     },
+     {
+      "graph": "transfer/00023.json",
+      "ops": 124,
+      "ratio": 0.9756705906445285,
+      "calls": 55,
+      "invalid": 0,
+      "seconds": 0.07369800005108118
+     },
+     {
+      "graph": "transfer/00024.json",
+      "ops": 8,
+      "ratio": 0.6184210526315791,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.001678250264376402
+     },
+     {
+      "graph": "transfer/00025.json",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.0006932909600436687
+     },
+     {
+      "graph": "transfer/00026.json",
+      "ops": 12,
+      "ratio": 0.7937222579247061,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.0027534998953342438
+     },
+     {
+      "graph": "transfer/00027.json",
+      "ops": 16,
+      "ratio": 0.5764802631578947,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.0027526658959686756
+     },
+     {
+      "graph": "transfer/00028.json",
+      "ops": 24,
+      "ratio": 0.8982937298425346,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.004446541424840689
+     },
+     {
+      "graph": "transfer/00029.json",
+      "ops": 27,
+      "ratio": 0.6291813926091268,
+      "calls": 16,
+      "invalid": 0,
+      "seconds": 0.006995792035013437
+     },
+     {
+      "graph": "transfer/00030.json",
+      "ops": 60,
+      "ratio": 0.9141856392294221,
+      "calls": 52,
+      "invalid": 0,
+      "seconds": 0.036388625390827656
+     },
+     {
+      "graph": "transfer/00031.json",
+      "ops": 62,
+      "ratio": 0.7932584675380945,
+      "calls": 33,
+      "invalid": 0,
+      "seconds": 0.022625333163887262
+     },
+     {
+      "graph": "transfer/00032.json",
+      "ops": 96,
+      "ratio": 0.966951913547976,
+      "calls": 35,
+      "invalid": 0,
+      "seconds": 0.04711283324286342
+     },
+     {
+      "graph": "transfer/00033.json",
+      "ops": 96,
+      "ratio": 0.9505065756866724,
+      "calls": 50,
+      "invalid": 0,
+      "seconds": 0.047011665999889374
+     },
+     {
+      "graph": "transfer/00034.json",
+      "ops": 144,
+      "ratio": 0.9617330692990365,
+      "calls": 67,
+      "invalid": 0,
+      "seconds": 0.0952588333748281
+     },
+     {
+      "graph": "transfer/00035.json",
+      "ops": 152,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.04873587470501661
+     },
+     {
+      "graph": "transfer/00036.json",
+      "ops": 8,
+      "ratio": 0.7813634738116197,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.001274583861231804
+     },
+     {
+      "graph": "transfer/00037.json",
+      "ops": 6,
+      "ratio": 0.25634765625,
+      "calls": 5,
+      "invalid": 0,
+      "seconds": 0.0009267497807741165
+     },
+     {
+      "graph": "transfer/00038.json",
+      "ops": 12,
+      "ratio": 0.6409379579872986,
+      "calls": 8,
+      "invalid": 0,
+      "seconds": 0.00214095925912261
+     },
+     {
+      "graph": "transfer/00039.json",
+      "ops": 19,
+      "ratio": 0.5106382978723405,
+      "calls": 12,
+      "invalid": 0,
+      "seconds": 0.0037014163099229336
+     },
+     {
+      "graph": "transfer/00040.json",
+      "ops": 28,
+      "ratio": 0.7785325734167682,
+      "calls": 13,
+      "invalid": 0,
+      "seconds": 0.005879290867596865
+     },
+     {
+      "graph": "transfer/00041.json",
+      "ops": 29,
+      "ratio": 0.9013318836640392,
+      "calls": 13,
+      "invalid": 0,
+      "seconds": 0.005726334173232317
+     },
+     {
+      "graph": "transfer/00042.json",
+      "ops": 60,
+      "ratio": 0.8717876217404965,
+      "calls": 13,
+      "invalid": 0,
+      "seconds": 0.014780375175178051
+     },
+     {
+      "graph": "transfer/00043.json",
+      "ops": 63,
+      "ratio": 0.7254901960784316,
+      "calls": 30,
+      "invalid": 4,
+      "seconds": 0.02036187518388033
+     },
+     {
+      "graph": "transfer/00044.json",
+      "ops": 100,
+      "ratio": 0.5286040841206949,
+      "calls": 81,
+      "invalid": 0,
+      "seconds": 0.07709920825436711
+     },
+     {
+      "graph": "transfer/00045.json",
+      "ops": 103,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0261804168112576
+     },
+     {
+      "graph": "transfer/00046.json",
+      "ops": 124,
+      "ratio": 0.9838871389338711,
+      "calls": 132,
+      "invalid": 22,
+      "seconds": 0.1595706669613719
+     },
+     {
+      "graph": "transfer/00047.json",
+      "ops": 148,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.050787792075425386
+     },
+     {
+      "graph": "transfer/00048.json",
+      "ops": 8,
+      "ratio": 0.6956521739130435,
+      "calls": 6,
+      "invalid": 0,
+      "seconds": 0.0014386670663952827
+     },
+     {
+      "graph": "transfer/00049.json",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0004999581724405289
+     },
+     {
+      "graph": "transfer/00050.json",
+      "ops": 20,
+      "ratio": 0.8302866176993428,
+      "calls": 18,
+      "invalid": 4,
+      "seconds": 0.0052761659026145935
+     },
+     {
+      "graph": "transfer/00051.json",
+      "ops": 15,
+      "ratio": 0.5158097550675678,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.0026829163543879986
+     },
+     {
+      "graph": "transfer/00052.json",
+      "ops": 28,
+      "ratio": 0.3103243485018253,
+      "calls": 18,
+      "invalid": 0,
+      "seconds": 0.006935957819223404
+     },
+     {
+      "graph": "transfer/00053.json",
+      "ops": 32,
+      "ratio": 0.6571670160060976,
+      "calls": 19,
+      "invalid": 0,
+      "seconds": 0.007374584209173918
+     },
+     {
+      "graph": "transfer/00054.json",
+      "ops": 60,
+      "ratio": 0.8559031617265708,
+      "calls": 38,
+      "invalid": 0,
+      "seconds": 0.02239945810288191
+     },
+     {
+      "graph": "transfer/00055.json",
+      "ops": 63,
+      "ratio": 0.8803997421018696,
+      "calls": 44,
+      "invalid": 0,
+      "seconds": 0.025987624656409025
+     },
+     {
+      "graph": "transfer/00056.json",
+      "ops": 96,
+      "ratio": 0.9186894014520528,
+      "calls": 93,
+      "invalid": 0,
+      "seconds": 0.07234491594135761
+     },
+     {
+      "graph": "transfer/00057.json",
+      "ops": 102,
+      "ratio": 1.0,
+      "calls": 52,
+      "invalid": 52,
+      "seconds": 0.06436091661453247
+     },
+     {
+      "graph": "transfer/00058.json",
+      "ops": 124,
+      "ratio": 0.9382590068006643,
+      "calls": 61,
+      "invalid": 0,
+      "seconds": 0.07518070843070745
+     },
+     {
+      "graph": "transfer/00059.json",
+      "ops": 123,
+      "ratio": 1.0,
+      "calls": 93,
+      "invalid": 26,
+      "seconds": 0.14255845826119184
+     },
+     {
+      "graph": "transfer/00060.json",
+      "ops": 8,
+      "ratio": 0.5640272399519294,
+      "calls": 6,
+      "invalid": 0,
+      "seconds": 0.0016175000928342342
+     },
+     {
+      "graph": "transfer/00061.json",
+      "ops": 6,
+      "ratio": 0.42857142857142855,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.0009112497791647911
+     },
+     {
+      "graph": "transfer/00062.json",
+      "ops": 16,
+      "ratio": 0.9491116930917327,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.0023095831274986267
+     },
+     {
+      "graph": "transfer/00063.json",
+      "ops": 16,
+      "ratio": 0.5365853658536586,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.0029813749715685844
+     },
+     {
+      "graph": "transfer/00064.json",
+      "ops": 28,
+      "ratio": 0.8180393028966623,
+      "calls": 14,
+      "invalid": 1,
+      "seconds": 0.00622833427041769
+     },
+     {
+      "graph": "transfer/00065.json",
+      "ops": 30,
+      "ratio": 1.0,
+      "calls": 11,
+      "invalid": 6,
+      "seconds": 0.006718957796692848
+     },
+     {
+      "graph": "transfer/00066.json",
+      "ops": 60,
+      "ratio": 0.9164477146593525,
+      "calls": 29,
+      "invalid": 0,
+      "seconds": 0.020785875152796507
+     },
+     {
+      "graph": "transfer/00067.json",
+      "ops": 61,
+      "ratio": 0.8257166898100654,
+      "calls": 28,
+      "invalid": 0,
+      "seconds": 0.02106720767915249
+     },
+     {
+      "graph": "transfer/00068.json",
+      "ops": 100,
+      "ratio": 0.3604665051833907,
+      "calls": 60,
+      "invalid": 0,
+      "seconds": 0.06658233283087611
+     },
+     {
+      "graph": "transfer/00069.json",
+      "ops": 100,
+      "ratio": 0.9242497573795491,
+      "calls": 55,
+      "invalid": 0,
+      "seconds": 0.05181587487459183
+     },
+     {
+      "graph": "transfer/00070.json",
+      "ops": 140,
+      "ratio": 0.8744304357443043,
+      "calls": 97,
+      "invalid": 0,
+      "seconds": 0.12073108274489641
+     },
+     {
+      "graph": "transfer/00071.json",
+      "ops": 122,
+      "ratio": 1.0,
+      "calls": 32,
+      "invalid": 9,
+      "seconds": 0.060834458097815514
+     },
+     {
+      "graph": "transfer/00072.json",
+      "ops": 8,
+      "ratio": 0.736842105263158,
+      "calls": 3,
+      "invalid": 1,
+      "seconds": 0.0014232504181563854
+     },
+     {
+      "graph": "transfer/00073.json",
+      "ops": 6,
+      "ratio": 0.8717274207691345,
+      "calls": 4,
+      "invalid": 1,
+      "seconds": 0.0013417908921837807
+     },
+     {
+      "graph": "transfer/00074.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 16,
+      "invalid": 2,
+      "seconds": 0.005257667042315006
+     },
+     {
+      "graph": "transfer/00075.json",
+      "ops": 16,
+      "ratio": 0.731104800575658,
+      "calls": 8,
+      "invalid": 0,
+      "seconds": 0.002903458196669817
+     },
+     {
+      "graph": "transfer/00076.json",
+      "ops": 28,
+      "ratio": 0.877554602383954,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.005539416801184416
+     },
+     {
+      "graph": "transfer/00077.json",
+      "ops": 28,
+      "ratio": 0.5428571428571429,
+      "calls": 19,
+      "invalid": 0,
+      "seconds": 0.0069638327695429325
+     },
+     {
+      "graph": "transfer/00078.json",
+      "ops": 60,
+      "ratio": 0.9728579567866067,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.014904499985277653
+     },
+     {
+      "graph": "transfer/00079.json",
+      "ops": 61,
+      "ratio": 0.8534216002654043,
+      "calls": 33,
+      "invalid": 0,
+      "seconds": 0.020784457679837942
+     },
+     {
+      "graph": "transfer/00080.json",
+      "ops": 100,
+      "ratio": 0.920947267093824,
+      "calls": 27,
+      "invalid": 0,
+      "seconds": 0.04245962481945753
+     },
+     {
+      "graph": "transfer/00081.json",
+      "ops": 96,
+      "ratio": 0.8845678680775633,
+      "calls": 45,
+      "invalid": 0,
+      "seconds": 0.04522012500092387
+     },
+     {
+      "graph": "transfer/00082.json",
+      "ops": 140,
+      "ratio": 0.8787556872312196,
+      "calls": 47,
+      "invalid": 0,
+      "seconds": 0.0782909169793129
+     },
+     {
+      "graph": "transfer/00083.json",
+      "ops": 113,
+      "ratio": 0.7913910964439655,
+      "calls": 61,
+      "invalid": 0,
+      "seconds": 0.05836212495341897
+     },
+     {
+      "graph": "transfer/00084.json",
+      "ops": 8,
+      "ratio": 0.8508327299058653,
+      "calls": 6,
+      "invalid": 1,
+      "seconds": 0.0015579997561872005
+     },
+     {
+      "graph": "transfer/00085.json",
+      "ops": 5,
+      "ratio": 0.16666666666666666,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.0007099583745002747
+     },
+     {
+      "graph": "transfer/00086.json",
+      "ops": 20,
+      "ratio": 0.7574970125756342,
+      "calls": 14,
+      "invalid": 0,
+      "seconds": 0.004259208217263222
+     },
+     {
+      "graph": "transfer/00087.json",
+      "ops": 17,
+      "ratio": 0.5609756097560975,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.0029532918706536293
+     },
+     {
+      "graph": "transfer/00088.json",
+      "ops": 28,
+      "ratio": 0.8493975903614458,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.005082416348159313
+     },
+     {
+      "graph": "transfer/00089.json",
+      "ops": 26,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.003304834011942148
+     },
+     {
+      "graph": "transfer/00090.json",
+      "ops": 60,
+      "ratio": 0.8968024845032768,
+      "calls": 22,
+      "invalid": 0,
+      "seconds": 0.017440957948565483
+     },
+     {
+      "graph": "transfer/00091.json",
+      "ops": 61,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.010988291818648577
+     },
+     {
+      "graph": "transfer/00092.json",
+      "ops": 96,
+      "ratio": 0.9896060735410697,
+      "calls": 56,
+      "invalid": 0,
+      "seconds": 0.053217750042676926
+     },
+     {
+      "graph": "transfer/00093.json",
+      "ops": 104,
+      "ratio": 0.9829341382015708,
+      "calls": 63,
+      "invalid": 0,
+      "seconds": 0.054354249965399504
+     },
+     {
+      "graph": "transfer/00094.json",
+      "ops": 132,
+      "ratio": 0.9711815945345214,
+      "calls": 164,
+      "invalid": 33,
+      "seconds": 0.21629437524825335
+     },
+     {
+      "graph": "transfer/00095.json",
+      "ops": 115,
+      "ratio": 0.9759526962407122,
+      "calls": 53,
+      "invalid": 0,
+      "seconds": 0.05989120900630951
+     },
+     {
+      "graph": "transfer/00096.json",
+      "ops": 8,
+      "ratio": 0.7580645161290324,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.0011037909425795078
+     },
+     {
+      "graph": "transfer/00097.json",
+      "ops": 4,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.00041341688483953476
+     },
+     {
+      "graph": "transfer/00098.json",
+      "ops": 16,
+      "ratio": 0.9096573208722744,
+      "calls": 8,
+      "invalid": 0,
+      "seconds": 0.0031075417064130306
+     },
+     {
+      "graph": "transfer/00099.json",
+      "ops": 15,
+      "ratio": 0.4736842105263158,
+      "calls": 11,
+      "invalid": 0,
+      "seconds": 0.0026887082494795322
+     }
+    ]
+   },
+   "fuse_only": {
+    "summary": {
+     "ratio": 0.8090066477682526,
+     "worst": 1.0,
+     "calls_per_op": 0.45658928897824896,
+     "ms_per_graph": 27.06115797162056,
+     "by_family": {
+      "attention": 0.8898392027970158,
+      "pointwise_dag": 0.7355168822366707
+     }
+    },
+    "rows": [
+     {
+      "graph": "transfer/00000.json",
+      "ops": 8,
+      "ratio": 0.792136710125542,
+      "calls": 4,
+      "invalid": 2,
+      "seconds": 0.0013667079620063305
+     },
+     {
+      "graph": "transfer/00001.json",
+      "ops": 6,
+      "ratio": 0.39999999999999997,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.0008647921495139599
+     },
+     {
+      "graph": "transfer/00002.json",
+      "ops": 16,
+      "ratio": 0.7820160209028089,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.0021520419977605343
+     },
+     {
+      "graph": "transfer/00003.json",
+      "ops": 16,
+      "ratio": 0.7073170731707319,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.0025840001180768013
+     },
+     {
+      "graph": "transfer/00004.json",
+      "ops": 24,
+      "ratio": 0.9247483536552151,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.004439959302544594
+     },
+     {
+      "graph": "transfer/00005.json",
+      "ops": 28,
+      "ratio": 0.5797250600961542,
+      "calls": 16,
+      "invalid": 0,
+      "seconds": 0.005781666841357946
+     },
+     {
+      "graph": "transfer/00006.json",
+      "ops": 60,
+      "ratio": 0.8395403499608249,
+      "calls": 17,
+      "invalid": 0,
+      "seconds": 0.01628591725602746
+     },
+     {
+      "graph": "transfer/00007.json",
+      "ops": 62,
+      "ratio": 0.9888911188617737,
+      "calls": 41,
+      "invalid": 21,
+      "seconds": 0.03152558393776417
+     },
+     {
+      "graph": "transfer/00008.json",
+      "ops": 96,
+      "ratio": 0.9821157226245065,
+      "calls": 28,
+      "invalid": 0,
+      "seconds": 0.035194416996091604
+     },
+     {
+      "graph": "transfer/00009.json",
+      "ops": 100,
+      "ratio": 0.9313867134755606,
+      "calls": 62,
+      "invalid": 1,
+      "seconds": 0.04896516678854823
+     },
+     {
+      "graph": "transfer/00010.json",
+      "ops": 112,
+      "ratio": 0.9442120427215837,
+      "calls": 45,
+      "invalid": 0,
+      "seconds": 0.05357737513259053
+     },
+     {
+      "graph": "transfer/00011.json",
+      "ops": 126,
+      "ratio": 1.0,
+      "calls": 94,
+      "invalid": 47,
+      "seconds": 0.12327274959534407
+     },
+     {
+      "graph": "transfer/00012.json",
+      "ops": 8,
+      "ratio": 0.711267605633803,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.001144499983638525
+     },
+     {
+      "graph": "transfer/00013.json",
+      "ops": 4,
+      "ratio": 0.5,
+      "calls": 2,
+      "invalid": 0,
+      "seconds": 0.0004929173737764359
+     },
+     {
+      "graph": "transfer/00014.json",
+      "ops": 12,
+      "ratio": 0.8057154605263158,
+      "calls": 5,
+      "invalid": 0,
+      "seconds": 0.0017365417443215847
+     },
+     {
+      "graph": "transfer/00015.json",
+      "ops": 17,
+      "ratio": 0.6666666666666669,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.002852166071534157
+     },
+     {
+      "graph": "transfer/00016.json",
+      "ops": 28,
+      "ratio": 0.997977265733886,
+      "calls": 1,
+      "invalid": 0,
+      "seconds": 0.003672749735414982
+     },
+     {
+      "graph": "transfer/00017.json",
+      "ops": 28,
+      "ratio": 0.8357639720160669,
+      "calls": 14,
+      "invalid": 0,
+      "seconds": 0.0056397500447928905
+     },
+     {
+      "graph": "transfer/00018.json",
+      "ops": 60,
+      "ratio": 0.9165797705943693,
+      "calls": 22,
+      "invalid": 0,
+      "seconds": 0.017509167082607746
+     },
+     {
+      "graph": "transfer/00019.json",
+      "ops": 63,
+      "ratio": 0.9587778770031706,
+      "calls": 39,
+      "invalid": 0,
+      "seconds": 0.021459166891872883
+     },
+     {
+      "graph": "transfer/00020.json",
+      "ops": 100,
+      "ratio": 0.9343052711279594,
+      "calls": 27,
+      "invalid": 0,
+      "seconds": 0.03692374983802438
+     },
+     {
+      "graph": "transfer/00021.json",
+      "ops": 101,
+      "ratio": 0.9680218763346464,
+      "calls": 46,
+      "invalid": 0,
+      "seconds": 0.044056374579668045
+     },
+     {
+      "graph": "transfer/00022.json",
+      "ops": 120,
+      "ratio": 0.9761397878323376,
+      "calls": 49,
+      "invalid": 0,
+      "seconds": 0.06078787473961711
+     },
+     {
+      "graph": "transfer/00023.json",
+      "ops": 124,
+      "ratio": 0.9756705906445285,
+      "calls": 55,
+      "invalid": 0,
+      "seconds": 0.06737554213032126
+     },
+     {
+      "graph": "transfer/00024.json",
+      "ops": 8,
+      "ratio": 0.6184210526315791,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.0012262910604476929
+     },
+     {
+      "graph": "transfer/00025.json",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 1,
+      "invalid": 1,
+      "seconds": 0.000805750023573637
+     },
+     {
+      "graph": "transfer/00026.json",
+      "ops": 12,
+      "ratio": 0.7937222579247061,
+      "calls": 7,
+      "invalid": 1,
+      "seconds": 0.002857332583516836
+     },
+     {
+      "graph": "transfer/00027.json",
+      "ops": 16,
+      "ratio": 0.5764802631578947,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.0026653753593564034
+     },
+     {
+      "graph": "transfer/00028.json",
+      "ops": 24,
+      "ratio": 0.8982937298425346,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.004225458018481731
+     },
+     {
+      "graph": "transfer/00029.json",
+      "ops": 27,
+      "ratio": 0.6291813926091268,
+      "calls": 16,
+      "invalid": 0,
+      "seconds": 0.006540833972394466
+     },
+     {
+      "graph": "transfer/00030.json",
+      "ops": 60,
+      "ratio": 0.9141856392294223,
+      "calls": 19,
+      "invalid": 0,
+      "seconds": 0.017643750179558992
+     },
+     {
+      "graph": "transfer/00031.json",
+      "ops": 62,
+      "ratio": 0.7932584675380945,
+      "calls": 33,
+      "invalid": 0,
+      "seconds": 0.021952417213469744
+     },
+     {
+      "graph": "transfer/00032.json",
+      "ops": 96,
+      "ratio": 0.966951913547976,
+      "calls": 28,
+      "invalid": 0,
+      "seconds": 0.03798537468537688
+     },
+     {
+      "graph": "transfer/00033.json",
+      "ops": 96,
+      "ratio": 0.9505065756866724,
+      "calls": 50,
+      "invalid": 0,
+      "seconds": 0.04603016609326005
+     },
+     {
+      "graph": "transfer/00034.json",
+      "ops": 144,
+      "ratio": 0.9617330692990365,
+      "calls": 67,
+      "invalid": 0,
+      "seconds": 0.09358187485486269
+     },
+     {
+      "graph": "transfer/00035.json",
+      "ops": 152,
+      "ratio": 1.0,
+      "calls": 100,
+      "invalid": 54,
+      "seconds": 0.15799783309921622
+     },
+     {
+      "graph": "transfer/00036.json",
+      "ops": 8,
+      "ratio": 0.7813634738116197,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.0014017503708600998
+     },
+     {
+      "graph": "transfer/00037.json",
+      "ops": 6,
+      "ratio": 0.25634765625,
+      "calls": 5,
+      "invalid": 0,
+      "seconds": 0.0009078332222998142
+     },
+     {
+      "graph": "transfer/00038.json",
+      "ops": 12,
+      "ratio": 0.9316682950659502,
+      "calls": 1,
+      "invalid": 0,
+      "seconds": 0.001377750188112259
+     },
+     {
+      "graph": "transfer/00039.json",
+      "ops": 19,
+      "ratio": 0.5106382978723405,
+      "calls": 12,
+      "invalid": 0,
+      "seconds": 0.0035217078402638435
+     },
+     {
+      "graph": "transfer/00040.json",
+      "ops": 28,
+      "ratio": 0.7785325734167682,
+      "calls": 13,
+      "invalid": 0,
+      "seconds": 0.005637999624013901
+     },
+     {
+      "graph": "transfer/00041.json",
+      "ops": 29,
+      "ratio": 0.9013318836640392,
+      "calls": 13,
+      "invalid": 0,
+      "seconds": 0.00569724990054965
+     },
+     {
+      "graph": "transfer/00042.json",
+      "ops": 60,
+      "ratio": 0.8717876217404965,
+      "calls": 13,
+      "invalid": 0,
+      "seconds": 0.01439866703003645
+     },
+     {
+      "graph": "transfer/00043.json",
+      "ops": 63,
+      "ratio": 0.7254901960784316,
+      "calls": 29,
+      "invalid": 4,
+      "seconds": 0.02005650009959936
+     },
+     {
+      "graph": "transfer/00044.json",
+      "ops": 100,
+      "ratio": 0.9980087371736259,
+      "calls": 29,
+      "invalid": 20,
+      "seconds": 0.04280345793813467
+     },
+     {
+      "graph": "transfer/00045.json",
+      "ops": 103,
+      "ratio": 1.0,
+      "calls": 68,
+      "invalid": 34,
+      "seconds": 0.07666162494570017
+     },
+     {
+      "graph": "transfer/00046.json",
+      "ops": 124,
+      "ratio": 0.9833360511004806,
+      "calls": 62,
+      "invalid": 23,
+      "seconds": 0.08846112480387092
+     },
+     {
+      "graph": "transfer/00047.json",
+      "ops": 148,
+      "ratio": 0.9973261506223784,
+      "calls": 98,
+      "invalid": 52,
+      "seconds": 0.15097587509080768
+     },
+     {
+      "graph": "transfer/00048.json",
+      "ops": 8,
+      "ratio": 0.9391304347826087,
+      "calls": 1,
+      "invalid": 0,
+      "seconds": 0.0010275831446051598
+     },
+     {
+      "graph": "transfer/00049.json",
+      "ops": 5,
+      "ratio": 0.7137858072916669,
+      "calls": 4,
+      "invalid": 2,
+      "seconds": 0.0009121252223849297
+     },
+     {
+      "graph": "transfer/00050.json",
+      "ops": 20,
+      "ratio": 0.8302866176993428,
+      "calls": 13,
+      "invalid": 4,
+      "seconds": 0.00480783311650157
+     },
+     {
+      "graph": "transfer/00051.json",
+      "ops": 15,
+      "ratio": 0.5158097550675678,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.0026865839026868343
+     },
+     {
+      "graph": "transfer/00052.json",
+      "ops": 28,
+      "ratio": 0.9983843568149784,
+      "calls": 1,
+      "invalid": 0,
+      "seconds": 0.0037012500688433647
+     },
+     {
+      "graph": "transfer/00053.json",
+      "ops": 32,
+      "ratio": 0.6571670160060976,
+      "calls": 19,
+      "invalid": 0,
+      "seconds": 0.007372249849140644
+     },
+     {
+      "graph": "transfer/00054.json",
+      "ops": 60,
+      "ratio": 0.8559031617265708,
+      "calls": 25,
+      "invalid": 0,
+      "seconds": 0.01773650012910366
+     },
+     {
+      "graph": "transfer/00055.json",
+      "ops": 63,
+      "ratio": 0.8803997421018696,
+      "calls": 30,
+      "invalid": 0,
+      "seconds": 0.01964249974116683
+     },
+     {
+      "graph": "transfer/00056.json",
+      "ops": 96,
+      "ratio": 0.9186894014520528,
+      "calls": 43,
+      "invalid": 0,
+      "seconds": 0.041231625247746706
+     },
+     {
+      "graph": "transfer/00057.json",
+      "ops": 102,
+      "ratio": 1.0,
+      "calls": 35,
+      "invalid": 26,
+      "seconds": 0.05025420896708965
+     },
+     {
+      "graph": "transfer/00058.json",
+      "ops": 124,
+      "ratio": 0.9382590068006643,
+      "calls": 62,
+      "invalid": 0,
+      "seconds": 0.08006891701370478
+     },
+     {
+      "graph": "transfer/00059.json",
+      "ops": 123,
+      "ratio": 0.9929831357547532,
+      "calls": 85,
+      "invalid": 44,
+      "seconds": 0.124098917003721
+     },
+     {
+      "graph": "transfer/00060.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0010378332808613777
+     },
+     {
+      "graph": "transfer/00061.json",
+      "ops": 6,
+      "ratio": 0.42857142857142855,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.0009003751911222935
+     },
+     {
+      "graph": "transfer/00062.json",
+      "ops": 16,
+      "ratio": 0.9491116930917327,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.002173499669879675
+     },
+     {
+      "graph": "transfer/00063.json",
+      "ops": 16,
+      "ratio": 0.5365853658536586,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.0030623329803347588
+     },
+     {
+      "graph": "transfer/00064.json",
+      "ops": 28,
+      "ratio": 0.8180393028966623,
+      "calls": 14,
+      "invalid": 2,
+      "seconds": 0.006415999960154295
+     },
+     {
+      "graph": "transfer/00065.json",
+      "ops": 30,
+      "ratio": 0.9722222222222221,
+      "calls": 7,
+      "invalid": 5,
+      "seconds": 0.007330875378102064
+     },
+     {
+      "graph": "transfer/00066.json",
+      "ops": 60,
+      "ratio": 0.9164477146593525,
+      "calls": 29,
+      "invalid": 0,
+      "seconds": 0.020353457890450954
+     },
+     {
+      "graph": "transfer/00067.json",
+      "ops": 61,
+      "ratio": 0.8257166898100654,
+      "calls": 28,
+      "invalid": 0,
+      "seconds": 0.021131041925400496
+     },
+     {
+      "graph": "transfer/00068.json",
+      "ops": 100,
+      "ratio": 1.0,
+      "calls": 6,
+      "invalid": 3,
+      "seconds": 0.031051707919687033
+     },
+     {
+      "graph": "transfer/00069.json",
+      "ops": 100,
+      "ratio": 0.9242497573795491,
+      "calls": 55,
+      "invalid": 0,
+      "seconds": 0.05074579128995538
+     },
+     {
+      "graph": "transfer/00070.json",
+      "ops": 140,
+      "ratio": 0.8744304357443043,
+      "calls": 62,
+      "invalid": 0,
+      "seconds": 0.08952887495979667
+     },
+     {
+      "graph": "transfer/00071.json",
+      "ops": 122,
+      "ratio": 1.0,
+      "calls": 33,
+      "invalid": 16,
+      "seconds": 0.0641978750936687
+     },
+     {
+      "graph": "transfer/00072.json",
+      "ops": 8,
+      "ratio": 0.736842105263158,
+      "calls": 4,
+      "invalid": 2,
+      "seconds": 0.001596958376467228
+     },
+     {
+      "graph": "transfer/00073.json",
+      "ops": 6,
+      "ratio": 0.8717274207691345,
+      "calls": 5,
+      "invalid": 2,
+      "seconds": 0.0013792910613119602
+     },
+     {
+      "graph": "transfer/00074.json",
+      "ops": 16,
+      "ratio": 0.9837398373983742,
+      "calls": 3,
+      "invalid": 2,
+      "seconds": 0.0031454586423933506
+     },
+     {
+      "graph": "transfer/00075.json",
+      "ops": 16,
+      "ratio": 0.731104800575658,
+      "calls": 8,
+      "invalid": 0,
+      "seconds": 0.0027710841968655586
+     },
+     {
+      "graph": "transfer/00076.json",
+      "ops": 28,
+      "ratio": 0.877554602383954,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.006737458985298872
+     },
+     {
+      "graph": "transfer/00077.json",
+      "ops": 28,
+      "ratio": 0.5428571428571429,
+      "calls": 19,
+      "invalid": 0,
+      "seconds": 0.007265709340572357
+     },
+     {
+      "graph": "transfer/00078.json",
+      "ops": 60,
+      "ratio": 0.9728579567866067,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.014437375124543905
+     },
+     {
+      "graph": "transfer/00079.json",
+      "ops": 61,
+      "ratio": 0.8534216002654043,
+      "calls": 33,
+      "invalid": 0,
+      "seconds": 0.020815417170524597
+     },
+     {
+      "graph": "transfer/00080.json",
+      "ops": 100,
+      "ratio": 0.920947267093824,
+      "calls": 27,
+      "invalid": 0,
+      "seconds": 0.04201620817184448
+     },
+     {
+      "graph": "transfer/00081.json",
+      "ops": 96,
+      "ratio": 0.8845678680775633,
+      "calls": 45,
+      "invalid": 0,
+      "seconds": 0.04581195814535022
+     },
+     {
+      "graph": "transfer/00082.json",
+      "ops": 140,
+      "ratio": 0.8787556872312196,
+      "calls": 47,
+      "invalid": 0,
+      "seconds": 0.08640829101204872
+     },
+     {
+      "graph": "transfer/00083.json",
+      "ops": 113,
+      "ratio": 0.7913910964439655,
+      "calls": 57,
+      "invalid": 0,
+      "seconds": 0.06113091669976711
+     },
+     {
+      "graph": "transfer/00084.json",
+      "ops": 8,
+      "ratio": 0.8508327299058653,
+      "calls": 4,
+      "invalid": 1,
+      "seconds": 0.0013431250117719173
+     },
+     {
+      "graph": "transfer/00085.json",
+      "ops": 5,
+      "ratio": 0.16666666666666666,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.0007220837287604809
+     },
+     {
+      "graph": "transfer/00086.json",
+      "ops": 20,
+      "ratio": 0.980576999677548,
+      "calls": 2,
+      "invalid": 1,
+      "seconds": 0.002648832742124796
+     },
+     {
+      "graph": "transfer/00087.json",
+      "ops": 17,
+      "ratio": 0.5609756097560975,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.0036026667803525925
+     },
+     {
+      "graph": "transfer/00088.json",
+      "ops": 28,
+      "ratio": 0.8493975903614458,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.005694041959941387
+     },
+     {
+      "graph": "transfer/00089.json",
+      "ops": 26,
+      "ratio": 0.981830441108627,
+      "calls": 24,
+      "invalid": 12,
+      "seconds": 0.010503250174224377
+     },
+     {
+      "graph": "transfer/00090.json",
+      "ops": 60,
+      "ratio": 0.8968024845032768,
+      "calls": 22,
+      "invalid": 0,
+      "seconds": 0.019085916690528393
+     },
+     {
+      "graph": "transfer/00091.json",
+      "ops": 61,
+      "ratio": 0.9607843137254899,
+      "calls": 50,
+      "invalid": 26,
+      "seconds": 0.03945891559123993
+     },
+     {
+      "graph": "transfer/00092.json",
+      "ops": 96,
+      "ratio": 0.9896060735410697,
+      "calls": 25,
+      "invalid": 0,
+      "seconds": 0.0390970828011632
+     },
+     {
+      "graph": "transfer/00093.json",
+      "ops": 104,
+      "ratio": 0.9829341382015708,
+      "calls": 49,
+      "invalid": 0,
+      "seconds": 0.05335833365097642
+     },
+     {
+      "graph": "transfer/00094.json",
+      "ops": 132,
+      "ratio": 0.9711815945345214,
+      "calls": 85,
+      "invalid": 34,
+      "seconds": 0.1248655840754509
+     },
+     {
+      "graph": "transfer/00095.json",
+      "ops": 115,
+      "ratio": 0.9759526962407122,
+      "calls": 53,
+      "invalid": 0,
+      "seconds": 0.057863874826580286
+     },
+     {
+      "graph": "transfer/00096.json",
+      "ops": 8,
+      "ratio": 0.7580645161290324,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.0010763341560959816
+     },
+     {
+      "graph": "transfer/00097.json",
+      "ops": 4,
+      "ratio": 0.8030273437500001,
+      "calls": 5,
+      "invalid": 3,
+      "seconds": 0.0009540421888232231
+     },
+     {
+      "graph": "transfer/00098.json",
+      "ops": 16,
+      "ratio": 0.9096573208722744,
+      "calls": 9,
+      "invalid": 1,
+      "seconds": 0.0030478336848318577
+     },
+     {
+      "graph": "transfer/00099.json",
+      "ops": 15,
+      "ratio": 0.4736842105263158,
+      "calls": 11,
+      "invalid": 0,
+      "seconds": 0.002732916735112667
+     }
+    ]
+   },
+   "tile_only": {
+    "summary": {
+     "ratio": 0.9488197397803264,
+     "worst": 1.0,
+     "calls_per_op": 0.17510509961615792,
+     "ms_per_graph": 21.120659168809652,
+     "by_family": {
+      "attention": 0.9002588985968064,
+      "pointwise_dag": 1.0
+     }
+    },
+    "rows": [
+     {
+      "graph": "transfer/00000.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 5,
+      "invalid": 0,
+      "seconds": 0.001191374845802784
+     },
+     {
+      "graph": "transfer/00001.json",
+      "ops": 6,
+      "ratio": 1.0,
+      "calls": 1,
+      "invalid": 0,
+      "seconds": 0.000710959080606699
+     },
+     {
+      "graph": "transfer/00002.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 2,
+      "invalid": 0,
+      "seconds": 0.002095333766192198
+     },
+     {
+      "graph": "transfer/00003.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0018559168092906475
+     },
+     {
+      "graph": "transfer/00004.json",
+      "ops": 24,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0031067500822246075
+     },
+     {
+      "graph": "transfer/00005.json",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0037763332948088646
+     },
+     {
+      "graph": "transfer/00006.json",
+      "ops": 60,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.011328499764204025
+     },
+     {
+      "graph": "transfer/00007.json",
+      "ops": 62,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.011900083161890507
+     },
+     {
+      "graph": "transfer/00008.json",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 16,
+      "invalid": 0,
+      "seconds": 0.03746420796960592
+     },
+     {
+      "graph": "transfer/00009.json",
+      "ops": 100,
+      "ratio": 1.0,
+      "calls": 29,
+      "invalid": 0,
+      "seconds": 0.045794207602739334
+     },
+     {
+      "graph": "transfer/00010.json",
+      "ops": 112,
+      "ratio": 1.0,
+      "calls": 12,
+      "invalid": 0,
+      "seconds": 0.04312845878303051
+     },
+     {
+      "graph": "transfer/00011.json",
+      "ops": 126,
+      "ratio": 1.0,
+      "calls": 19,
+      "invalid": 19,
+      "seconds": 0.054627500008791685
+     },
+     {
+      "graph": "transfer/00012.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0009053749963641167
+     },
+     {
+      "graph": "transfer/00013.json",
+      "ops": 4,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0004307916387915611
+     },
+     {
+      "graph": "transfer/00014.json",
+      "ops": 12,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0014802911318838596
+     },
+     {
+      "graph": "transfer/00015.json",
+      "ops": 17,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.00201245816424489
+     },
+     {
+      "graph": "transfer/00016.json",
+      "ops": 28,
+      "ratio": 0.46416321248212583,
+      "calls": 18,
+      "invalid": 0,
+      "seconds": 0.008109166752547026
+     },
+     {
+      "graph": "transfer/00017.json",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.004078916739672422
+     },
+     {
+      "graph": "transfer/00018.json",
+      "ops": 60,
+      "ratio": 1.0,
+      "calls": 1,
+      "invalid": 0,
+      "seconds": 0.012639167252928019
+     },
+     {
+      "graph": "transfer/00019.json",
+      "ops": 63,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.012169583234935999
+     },
+     {
+      "graph": "transfer/00020.json",
+      "ops": 100,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.024674249812960625
+     },
+     {
+      "graph": "transfer/00021.json",
+      "ops": 101,
+      "ratio": 1.0,
+      "calls": 1,
+      "invalid": 0,
+      "seconds": 0.027807666920125484
+     },
+     {
+      "graph": "transfer/00022.json",
+      "ops": 120,
+      "ratio": 1.0,
+      "calls": 24,
+      "invalid": 0,
+      "seconds": 0.05875912494957447
+     },
+     {
+      "graph": "transfer/00023.json",
+      "ops": 124,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.03575929161161184
+     },
+     {
+      "graph": "transfer/00024.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0012666662223637104
+     },
+     {
+      "graph": "transfer/00025.json",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.0007315827533602715
+     },
+     {
+      "graph": "transfer/00026.json",
+      "ops": 12,
+      "ratio": 1.0,
+      "calls": 2,
+      "invalid": 0,
+      "seconds": 0.0015771668404340744
+     },
+     {
+      "graph": "transfer/00027.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0018405420705676079
+     },
+     {
+      "graph": "transfer/00028.json",
+      "ops": 24,
+      "ratio": 1.0,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.0035559581592679024
+     },
+     {
+      "graph": "transfer/00029.json",
+      "ops": 27,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.004018416162580252
+     },
+     {
+      "graph": "transfer/00030.json",
+      "ops": 60,
+      "ratio": 0.9999999999999998,
+      "calls": 40,
+      "invalid": 0,
+      "seconds": 0.030665709171444178
+     },
+     {
+      "graph": "transfer/00031.json",
+      "ops": 62,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.013112707994878292
+     },
+     {
+      "graph": "transfer/00032.json",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.033424749970436096
+     },
+     {
+      "graph": "transfer/00033.json",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.025440667290240526
+     },
+     {
+      "graph": "transfer/00034.json",
+      "ops": 144,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.04940995899960399
+     },
+     {
+      "graph": "transfer/00035.json",
+      "ops": 152,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.052884082775563
+     },
+     {
+      "graph": "transfer/00036.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0009617907926440239
+     },
+     {
+      "graph": "transfer/00037.json",
+      "ops": 6,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0007080831564962864
+     },
+     {
+      "graph": "transfer/00038.json",
+      "ops": 12,
+      "ratio": 0.6409379579872986,
+      "calls": 8,
+      "invalid": 0,
+      "seconds": 0.002560084220021963
+     },
+     {
+      "graph": "transfer/00039.json",
+      "ops": 19,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.002355959266424179
+     },
+     {
+      "graph": "transfer/00040.json",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0038772919215261936
+     },
+     {
+      "graph": "transfer/00041.json",
+      "ops": 29,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.004675624892115593
+     },
+     {
+      "graph": "transfer/00042.json",
+      "ops": 60,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.011567416600883007
+     },
+     {
+      "graph": "transfer/00043.json",
+      "ops": 63,
+      "ratio": 1.0,
+      "calls": 1,
+      "invalid": 0,
+      "seconds": 0.013084250036627054
+     },
+     {
+      "graph": "transfer/00044.json",
+      "ops": 100,
+      "ratio": 0.5286040841206949,
+      "calls": 81,
+      "invalid": 0,
+      "seconds": 0.08173708291724324
+     },
+     {
+      "graph": "transfer/00045.json",
+      "ops": 103,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0264229578897357
+     },
+     {
+      "graph": "transfer/00046.json",
+      "ops": 124,
+      "ratio": 1.0,
+      "calls": 110,
+      "invalid": 0,
+      "seconds": 0.15776041615754366
+     },
+     {
+      "graph": "transfer/00047.json",
+      "ops": 148,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.05426466604694724
+     },
+     {
+      "graph": "transfer/00048.json",
+      "ops": 8,
+      "ratio": 0.6956521739130435,
+      "calls": 6,
+      "invalid": 0,
+      "seconds": 0.0015252083539962769
+     },
+     {
+      "graph": "transfer/00049.json",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0004983330145478249
+     },
+     {
+      "graph": "transfer/00050.json",
+      "ops": 20,
+      "ratio": 1.0,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.0042760418727993965
+     },
+     {
+      "graph": "transfer/00051.json",
+      "ops": 15,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0021082498133182526
+     },
+     {
+      "graph": "transfer/00052.json",
+      "ops": 28,
+      "ratio": 0.3103243485018253,
+      "calls": 18,
+      "invalid": 0,
+      "seconds": 0.008509541861712933
+     },
+     {
+      "graph": "transfer/00053.json",
+      "ops": 32,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.005026957951486111
+     },
+     {
+      "graph": "transfer/00054.json",
+      "ops": 60,
+      "ratio": 1.0,
+      "calls": 18,
+      "invalid": 0,
+      "seconds": 0.01882004225626588
+     },
+     {
+      "graph": "transfer/00055.json",
+      "ops": 63,
+      "ratio": 1.0,
+      "calls": 26,
+      "invalid": 0,
+      "seconds": 0.02455633319914341
+     },
+     {
+      "graph": "transfer/00056.json",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 31,
+      "invalid": 0,
+      "seconds": 0.04706883430480957
+     },
+     {
+      "graph": "transfer/00057.json",
+      "ops": 102,
+      "ratio": 1.0,
+      "calls": 52,
+      "invalid": 52,
+      "seconds": 0.06017487496137619
+     },
+     {
+      "graph": "transfer/00058.json",
+      "ops": 124,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.035240208730101585
+     },
+     {
+      "graph": "transfer/00059.json",
+      "ops": 123,
+      "ratio": 1.0,
+      "calls": 66,
+      "invalid": 0,
+      "seconds": 0.11709929211065173
+     },
+     {
+      "graph": "transfer/00060.json",
+      "ops": 8,
+      "ratio": 0.5640272399519294,
+      "calls": 6,
+      "invalid": 0,
+      "seconds": 0.0013254592195153236
+     },
+     {
+      "graph": "transfer/00061.json",
+      "ops": 6,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0006197919137775898
+     },
+     {
+      "graph": "transfer/00062.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0017752498388290405
+     },
+     {
+      "graph": "transfer/00063.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0017889589071273804
+     },
+     {
+      "graph": "transfer/00064.json",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.004506832920014858
+     },
+     {
+      "graph": "transfer/00065.json",
+      "ops": 30,
+      "ratio": 1.0,
+      "calls": 11,
+      "invalid": 6,
+      "seconds": 0.006626749876886606
+     },
+     {
+      "graph": "transfer/00066.json",
+      "ops": 60,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0109353750012815
+     },
+     {
+      "graph": "transfer/00067.json",
+      "ops": 61,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.011386665981262922
+     },
+     {
+      "graph": "transfer/00068.json",
+      "ops": 100,
+      "ratio": 0.3604665051833907,
+      "calls": 60,
+      "invalid": 0,
+      "seconds": 0.06225566705688834
+     },
+     {
+      "graph": "transfer/00069.json",
+      "ops": 100,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.02435337472707033
+     },
+     {
+      "graph": "transfer/00070.json",
+      "ops": 140,
+      "ratio": 1.0,
+      "calls": 54,
+      "invalid": 0,
+      "seconds": 0.10802299994975328
+     },
+     {
+      "graph": "transfer/00071.json",
+      "ops": 122,
+      "ratio": 1.0,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.036728665698319674
+     },
+     {
+      "graph": "transfer/00072.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0008796672336757183
+     },
+     {
+      "graph": "transfer/00073.json",
+      "ops": 6,
+      "ratio": 1.0,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.0012957085855305195
+     },
+     {
+      "graph": "transfer/00074.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 14,
+      "invalid": 0,
+      "seconds": 0.004544540774077177
+     },
+     {
+      "graph": "transfer/00075.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0018681250512599945
+     },
+     {
+      "graph": "transfer/00076.json",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0037127919495105743
+     },
+     {
+      "graph": "transfer/00077.json",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.003783916123211384
+     },
+     {
+      "graph": "transfer/00078.json",
+      "ops": 60,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.01099645858630538
+     },
+     {
+      "graph": "transfer/00079.json",
+      "ops": 61,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.011324957944452763
+     },
+     {
+      "graph": "transfer/00080.json",
+      "ops": 100,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.024433167185634375
+     },
+     {
+      "graph": "transfer/00081.json",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.022836334072053432
+     },
+     {
+      "graph": "transfer/00082.json",
+      "ops": 140,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.04281074972823262
+     },
+     {
+      "graph": "transfer/00083.json",
+      "ops": 113,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.030319332610815763
+     },
+     {
+      "graph": "transfer/00084.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.0012140837498009205
+     },
+     {
+      "graph": "transfer/00085.json",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0005104998126626015
+     },
+     {
+      "graph": "transfer/00086.json",
+      "ops": 20,
+      "ratio": 0.7574970125756342,
+      "calls": 14,
+      "invalid": 0,
+      "seconds": 0.004347959067672491
+     },
+     {
+      "graph": "transfer/00087.json",
+      "ops": 17,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.001998125109821558
+     },
+     {
+      "graph": "transfer/00088.json",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0037868330255150795
+     },
+     {
+      "graph": "transfer/00089.json",
+      "ops": 26,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0033932910300791264
+     },
+     {
+      "graph": "transfer/00090.json",
+      "ops": 60,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0110816671513021
+     },
+     {
+      "graph": "transfer/00091.json",
+      "ops": 61,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.011334457900375128
+     },
+     {
+      "graph": "transfer/00092.json",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 34,
+      "invalid": 0,
+      "seconds": 0.04940758319571614
+     },
+     {
+      "graph": "transfer/00093.json",
+      "ops": 104,
+      "ratio": 1.0,
+      "calls": 17,
+      "invalid": 0,
+      "seconds": 0.037308957893401384
+     },
+     {
+      "graph": "transfer/00094.json",
+      "ops": 132,
+      "ratio": 1.0,
+      "calls": 124,
+      "invalid": 0,
+      "seconds": 0.2112532090395689
+     },
+     {
+      "graph": "transfer/00095.json",
+      "ops": 115,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.03353575011715293
+     },
+     {
+      "graph": "transfer/00096.json",
+      "ops": 8,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.001008249819278717
+     },
+     {
+      "graph": "transfer/00097.json",
+      "ops": 4,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0004674582742154598
+     },
+     {
+      "graph": "transfer/00098.json",
+      "ops": 16,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0019809999503195286
+     },
+     {
+      "graph": "transfer/00099.json",
+      "ops": 15,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.001691791694611311
+     }
+    ]
+   }
+  }
+ }
+}

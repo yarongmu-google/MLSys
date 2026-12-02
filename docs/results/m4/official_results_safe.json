@@ -1,0 +1,3116 @@
+{
+ "split": "official",
+ "safe": true,
+ "graphs": 19,
+ "greedy": {
+  "summary": {
+   "ratio": 0.8275838332126108,
+   "worst": 0.9868499011241838,
+   "calls_per_op": 4.280851063829787,
+   "ms_per_graph": 0.0,
+   "by_family": {
+    "official": 0.8275838332126108
+   }
+  },
+  "rows": [
+   {
+    "graph": "benchmark/2",
+    "ops": 5,
+    "ratio": 0.7218424479166665,
+    "calls": 15
+   },
+   {
+    "graph": "benchmark/3",
+    "ops": 4,
+    "ratio": 0.6363636363636364,
+    "calls": 22
+   },
+   {
+    "graph": "benchmark/4",
+    "ops": 5,
+    "ratio": 0.8181818181818181,
+    "calls": 24
+   },
+   {
+    "graph": "benchmark/6",
+    "ops": 17,
+    "ratio": 0.6944444444444444,
+    "calls": 77
+   },
+   {
+    "graph": "benchmark/7",
+    "ops": 15,
+    "ratio": 0.7857142857142857,
+    "calls": 52
+   },
+   {
+    "graph": "benchmark/8",
+    "ops": 20,
+    "ratio": 0.6239316239316238,
+    "calls": 106
+   },
+   {
+    "graph": "benchmark/10",
+    "ops": 28,
+    "ratio": 0.822878228782288,
+    "calls": 104
+   },
+   {
+    "graph": "benchmark/11",
+    "ops": 26,
+    "ratio": 0.6620714738249994,
+    "calls": 135
+   },
+   {
+    "graph": "benchmark/12",
+    "ops": 31,
+    "ratio": 0.8064516129032258,
+    "calls": 145
+   },
+   {
+    "graph": "benchmark/14",
+    "ops": 63,
+    "ratio": 0.8549506087755571,
+    "calls": 300
+   },
+   {
+    "graph": "benchmark/15",
+    "ops": 61,
+    "ratio": 0.8741721854304638,
+    "calls": 257
+   },
+   {
+    "graph": "benchmark/16",
+    "ops": 63,
+    "ratio": 0.9004918071548482,
+    "calls": 213
+   },
+   {
+    "graph": "benchmark/18",
+    "ops": 96,
+    "ratio": 0.9618123984372302,
+    "calls": 496
+   },
+   {
+    "graph": "benchmark/19",
+    "ops": 103,
+    "ratio": 0.9785824404940395,
+    "calls": 310
+   },
+   {
+    "graph": "benchmark/20",
+    "ops": 103,
+    "ratio": 0.9166337983262077,
+    "calls": 465
+   },
+   {
+    "graph": "benchmark/21",
+    "ops": 152,
+    "ratio": 0.9779764842089278,
+    "calls": 688
+   },
+   {
+    "graph": "benchmark/22",
+    "ops": 150,
+    "ratio": 0.9280593572968369,
+    "calls": 645
+   },
+   {
+    "graph": "benchmark/23",
+    "ops": 121,
+    "ratio": 0.9386760776193733,
+    "calls": 574
+   },
+   {
+    "graph": "benchmark/24",
+    "ops": 112,
+    "ratio": 0.9868499011241838,
+    "calls": 402
+   }
+  ]
+ },
+ "runs": {
+  "m4-pen0-seed0": {
+   "full": {
+    "summary": {
+     "ratio": 0.8593024253572386,
+     "worst": 1.0,
+     "calls_per_op": 0.5063829787234042,
+     "ms_per_graph": 27.339681909468613,
+     "by_family": {
+      "official": 0.8593024253572386
+     }
+    },
+    "rows": [
+     {
+      "graph": "benchmark/2",
+      "ops": 5,
+      "ratio": 0.7218424479166665,
+      "calls": 3,
+      "invalid": 1,
+      "seconds": 0.0011198329739272594
+     },
+     {
+      "graph": "benchmark/3",
+      "ops": 4,
+      "ratio": 0.6363636363636362,
+      "calls": 3,
+      "invalid": 1,
+      "seconds": 0.0005075829103589058
+     },
+     {
+      "graph": "benchmark/4",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 3,
+      "invalid": 3,
+      "seconds": 0.0005893749184906483
+     },
+     {
+      "graph": "benchmark/6",
+      "ops": 17,
+      "ratio": 1.0,
+      "calls": 9,
+      "invalid": 9,
+      "seconds": 0.002815375104546547
+     },
+     {
+      "graph": "benchmark/7",
+      "ops": 15,
+      "ratio": 0.8571428571428572,
+      "calls": 8,
+      "invalid": 3,
+      "seconds": 0.002489957958459854
+     },
+     {
+      "graph": "benchmark/8",
+      "ops": 20,
+      "ratio": 0.6410256410256409,
+      "calls": 20,
+      "invalid": 5,
+      "seconds": 0.004794541746377945
+     },
+     {
+      "graph": "benchmark/10",
+      "ops": 28,
+      "ratio": 0.85239852398524,
+      "calls": 9,
+      "invalid": 1,
+      "seconds": 0.004596458747982979
+     },
+     {
+      "graph": "benchmark/11",
+      "ops": 26,
+      "ratio": 0.6620714738249994,
+      "calls": 19,
+      "invalid": 3,
+      "seconds": 0.005265708081424236
+     },
+     {
+      "graph": "benchmark/12",
+      "ops": 31,
+      "ratio": 0.8064516129032258,
+      "calls": 21,
+      "invalid": 0,
+      "seconds": 0.006484624929726124
+     },
+     {
+      "graph": "benchmark/14",
+      "ops": 63,
+      "ratio": 0.8549506087755571,
+      "calls": 44,
+      "invalid": 0,
+      "seconds": 0.02134579187259078
+     },
+     {
+      "graph": "benchmark/15",
+      "ops": 61,
+      "ratio": 0.8741721854304638,
+      "calls": 25,
+      "invalid": 6,
+      "seconds": 0.016996165737509727
+     },
+     {
+      "graph": "benchmark/16",
+      "ops": 63,
+      "ratio": 0.9004918071548482,
+      "calls": 15,
+      "invalid": 1,
+      "seconds": 0.014478957746177912
+     },
+     {
+      "graph": "benchmark/18",
+      "ops": 96,
+      "ratio": 0.9618123984372302,
+      "calls": 64,
+      "invalid": 16,
+      "seconds": 0.04808149999007583
+     },
+     {
+      "graph": "benchmark/19",
+      "ops": 103,
+      "ratio": 0.9785824404940395,
+      "calls": 20,
+      "invalid": 1,
+      "seconds": 0.031232084147632122
+     },
+     {
+      "graph": "benchmark/20",
+      "ops": 103,
+      "ratio": 0.9166337983262077,
+      "calls": 53,
+      "invalid": 0,
+      "seconds": 0.046520333737134933
+     },
+     {
+      "graph": "benchmark/21",
+      "ops": 152,
+      "ratio": 0.9779764842089278,
+      "calls": 80,
+      "invalid": 8,
+      "seconds": 0.10163462534546852
+     },
+     {
+      "graph": "benchmark/22",
+      "ops": 150,
+      "ratio": 0.9280593572968369,
+      "calls": 75,
+      "invalid": 0,
+      "seconds": 0.09363670879974961
+     },
+     {
+      "graph": "benchmark/23",
+      "ops": 121,
+      "ratio": 0.9386760776193733,
+      "calls": 86,
+      "invalid": 0,
+      "seconds": 0.07041379064321518
+     },
+     {
+      "graph": "benchmark/24",
+      "ops": 112,
+      "ratio": 0.9868499011241838,
+      "calls": 38,
+      "invalid": 3,
+      "seconds": 0.04645054088905454
+     }
+    ]
+   },
+   "fuse_only": {
+    "summary": {
+     "ratio": 0.9081661333434861,
+     "worst": 1.0,
+     "calls_per_op": 0.4927659574468085,
+     "ms_per_graph": 28.83851751194973,
+     "by_family": {
+      "official": 0.9081661333434861
+     }
+    },
+    "rows": [
+     {
+      "graph": "benchmark/2",
+      "ops": 5,
+      "ratio": 0.7218424479166665,
+      "calls": 3,
+      "invalid": 1,
+      "seconds": 0.0006077499128878117
+     },
+     {
+      "graph": "benchmark/3",
+      "ops": 4,
+      "ratio": 1.0,
+      "calls": 2,
+      "invalid": 2,
+      "seconds": 0.0004541249945759773
+     },
+     {
+      "graph": "benchmark/4",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 3,
+      "invalid": 3,
+      "seconds": 0.000618459191173315
+     },
+     {
+      "graph": "benchmark/6",
+      "ops": 17,
+      "ratio": 1.0,
+      "calls": 9,
+      "invalid": 9,
+      "seconds": 0.0029459171928465366
+     },
+     {
+      "graph": "benchmark/7",
+      "ops": 15,
+      "ratio": 1.0,
+      "calls": 4,
+      "invalid": 4,
+      "seconds": 0.0019693332724273205
+     },
+     {
+      "graph": "benchmark/8",
+      "ops": 20,
+      "ratio": 1.0,
+      "calls": 9,
+      "invalid": 9,
+      "seconds": 0.0033003329299390316
+     },
+     {
+      "graph": "benchmark/10",
+      "ops": 28,
+      "ratio": 0.85239852398524,
+      "calls": 9,
+      "invalid": 1,
+      "seconds": 0.004686375148594379
+     },
+     {
+      "graph": "benchmark/11",
+      "ops": 26,
+      "ratio": 0.6620714738249994,
+      "calls": 19,
+      "invalid": 3,
+      "seconds": 0.005514166317880154
+     },
+     {
+      "graph": "benchmark/12",
+      "ops": 31,
+      "ratio": 0.8064516129032258,
+      "calls": 21,
+      "invalid": 0,
+      "seconds": 0.00681187491863966
+     },
+     {
+      "graph": "benchmark/14",
+      "ops": 63,
+      "ratio": 0.8549506087755571,
+      "calls": 44,
+      "invalid": 0,
+      "seconds": 0.02224224992096424
+     },
+     {
+      "graph": "benchmark/15",
+      "ops": 61,
+      "ratio": 0.8741721854304638,
+      "calls": 25,
+      "invalid": 6,
+      "seconds": 0.01912904204800725
+     },
+     {
+      "graph": "benchmark/16",
+      "ops": 63,
+      "ratio": 0.9004918071548482,
+      "calls": 15,
+      "invalid": 1,
+      "seconds": 0.015486374963074923
+     },
+     {
+      "graph": "benchmark/18",
+      "ops": 96,
+      "ratio": 0.9618123984372302,
+      "calls": 64,
+      "invalid": 16,
+      "seconds": 0.049299582839012146
+     },
+     {
+      "graph": "benchmark/19",
+      "ops": 103,
+      "ratio": 0.9785824404940395,
+      "calls": 20,
+      "invalid": 1,
+      "seconds": 0.03215679107233882
+     },
+     {
+      "graph": "benchmark/20",
+      "ops": 103,
+      "ratio": 0.9166337983262077,
+      "calls": 53,
+      "invalid": 0,
+      "seconds": 0.04683000035583973
+     },
+     {
+      "graph": "benchmark/21",
+      "ops": 152,
+      "ratio": 0.9779764842089278,
+      "calls": 80,
+      "invalid": 8,
+      "seconds": 0.10310129215940833
+     },
+     {
+      "graph": "benchmark/22",
+      "ops": 150,
+      "ratio": 0.9280593572968369,
+      "calls": 75,
+      "invalid": 0,
+      "seconds": 0.11267241602763534
+     },
+     {
+      "graph": "benchmark/23",
+      "ops": 121,
+      "ratio": 0.9386760776193733,
+      "calls": 86,
+      "invalid": 0,
+      "seconds": 0.0732802078127861
+     },
+     {
+      "graph": "benchmark/24",
+      "ops": 112,
+      "ratio": 0.9868499011241838,
+      "calls": 38,
+      "invalid": 3,
+      "seconds": 0.04682554164901376
+     }
+    ]
+   },
+   "tile_only": {
+    "summary": {
+     "ratio": 0.9366772820147733,
+     "worst": 1.0,
+     "calls_per_op": 0.030638297872340424,
+     "ms_per_graph": 12.598530756995865,
+     "by_family": {
+      "official": 0.9366772820147733
+     }
+    },
+    "rows": [
+     {
+      "graph": "benchmark/2",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 1,
+      "invalid": 1,
+      "seconds": 0.0004987078718841076
+     },
+     {
+      "graph": "benchmark/3",
+      "ops": 4,
+      "ratio": 0.6363636363636362,
+      "calls": 3,
+      "invalid": 1,
+      "seconds": 0.0004967497661709785
+     },
+     {
+      "graph": "benchmark/4",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0005044168792665005
+     },
+     {
+      "graph": "benchmark/6",
+      "ops": 17,
+      "ratio": 0.8611111111111113,
+      "calls": 6,
+      "invalid": 1,
+      "seconds": 0.0025744582526385784
+     },
+     {
+      "graph": "benchmark/7",
+      "ops": 15,
+      "ratio": 0.8214285714285715,
+      "calls": 6,
+      "invalid": 1,
+      "seconds": 0.0021593747660517693
+     },
+     {
+      "graph": "benchmark/8",
+      "ops": 20,
+      "ratio": 0.6410256410256409,
+      "calls": 20,
+      "invalid": 5,
+      "seconds": 0.0049827080219984055
+     },
+     {
+      "graph": "benchmark/10",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.003092708997428417
+     },
+     {
+      "graph": "benchmark/11",
+      "ops": 26,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0028347079642117023
+     },
+     {
+      "graph": "benchmark/12",
+      "ops": 31,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0035539581440389156
+     },
+     {
+      "graph": "benchmark/14",
+      "ops": 63,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.009763166774064302
+     },
+     {
+      "graph": "benchmark/15",
+      "ops": 61,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.00896187499165535
+     },
+     {
+      "graph": "benchmark/16",
+      "ops": 63,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.009355292189866304
+     },
+     {
+      "graph": "benchmark/18",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.01904258318245411
+     },
+     {
+      "graph": "benchmark/19",
+      "ops": 103,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.02055170899257064
+     },
+     {
+      "graph": "benchmark/20",
+      "ops": 103,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.02060758415609598
+     },
+     {
+      "graph": "benchmark/21",
+      "ops": 152,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.04005141695961356
+     },
+     {
+      "graph": "benchmark/22",
+      "ops": 150,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0391972498036921
+     },
+     {
+      "graph": "benchmark/23",
+      "ops": 121,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.027141499798744917
+     },
+     {
+      "graph": "benchmark/24",
+      "ops": 112,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.024001916870474815
+     }
+    ]
+   }
+  },
+  "m4-pen0-seed1": {
+   "full": {
+    "summary": {
+     "ratio": 0.8561094835906952,
+     "worst": 1.0,
+     "calls_per_op": 0.5208510638297872,
+     "ms_per_graph": 27.467760992677587,
+     "by_family": {
+      "official": 0.8561094835906952
+     }
+    },
+    "rows": [
+     {
+      "graph": "benchmark/2",
+      "ops": 5,
+      "ratio": 0.7218424479166665,
+      "calls": 4,
+      "invalid": 2,
+      "seconds": 0.0006868750788271427
+     },
+     {
+      "graph": "benchmark/3",
+      "ops": 4,
+      "ratio": 0.6363636363636362,
+      "calls": 4,
+      "invalid": 2,
+      "seconds": 0.0005151666700839996
+     },
+     {
+      "graph": "benchmark/4",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 4,
+      "invalid": 3,
+      "seconds": 0.0006218752823770046
+     },
+     {
+      "graph": "benchmark/6",
+      "ops": 17,
+      "ratio": 0.9722222222222221,
+      "calls": 12,
+      "invalid": 11,
+      "seconds": 0.0031443750485777855
+     },
+     {
+      "graph": "benchmark/7",
+      "ops": 15,
+      "ratio": 0.8214285714285715,
+      "calls": 7,
+      "invalid": 2,
+      "seconds": 0.002190458122640848
+     },
+     {
+      "graph": "benchmark/8",
+      "ops": 20,
+      "ratio": 0.6410256410256409,
+      "calls": 20,
+      "invalid": 5,
+      "seconds": 0.004818957764655352
+     },
+     {
+      "graph": "benchmark/10",
+      "ops": 28,
+      "ratio": 0.85239852398524,
+      "calls": 15,
+      "invalid": 1,
+      "seconds": 0.005417916923761368
+     },
+     {
+      "graph": "benchmark/11",
+      "ops": 26,
+      "ratio": 0.6620714738249994,
+      "calls": 25,
+      "invalid": 3,
+      "seconds": 0.006199916824698448
+     },
+     {
+      "graph": "benchmark/12",
+      "ops": 31,
+      "ratio": 0.8064516129032258,
+      "calls": 21,
+      "invalid": 0,
+      "seconds": 0.006537541747093201
+     },
+     {
+      "graph": "benchmark/14",
+      "ops": 63,
+      "ratio": 0.8549506087755571,
+      "calls": 44,
+      "invalid": 0,
+      "seconds": 0.021491207648068666
+     },
+     {
+      "graph": "benchmark/15",
+      "ops": 61,
+      "ratio": 0.8741721854304638,
+      "calls": 25,
+      "invalid": 6,
+      "seconds": 0.01704904204234481
+     },
+     {
+      "graph": "benchmark/16",
+      "ops": 63,
+      "ratio": 0.9004918071548482,
+      "calls": 15,
+      "invalid": 1,
+      "seconds": 0.014458084013313055
+     },
+     {
+      "graph": "benchmark/18",
+      "ops": 96,
+      "ratio": 0.9618123984372302,
+      "calls": 64,
+      "invalid": 16,
+      "seconds": 0.04786341683939099
+     },
+     {
+      "graph": "benchmark/19",
+      "ops": 103,
+      "ratio": 0.9785824404940395,
+      "calls": 20,
+      "invalid": 1,
+      "seconds": 0.03065108275040984
+     },
+     {
+      "graph": "benchmark/20",
+      "ops": 103,
+      "ratio": 0.9166337983262077,
+      "calls": 53,
+      "invalid": 0,
+      "seconds": 0.04661591723561287
+     },
+     {
+      "graph": "benchmark/21",
+      "ops": 152,
+      "ratio": 0.9779764842089278,
+      "calls": 80,
+      "invalid": 8,
+      "seconds": 0.1022413750179112
+     },
+     {
+      "graph": "benchmark/22",
+      "ops": 150,
+      "ratio": 0.9280593572968369,
+      "calls": 75,
+      "invalid": 0,
+      "seconds": 0.09412849973887205
+     },
+     {
+      "graph": "benchmark/23",
+      "ops": 121,
+      "ratio": 0.9386760776193733,
+      "calls": 86,
+      "invalid": 0,
+      "seconds": 0.07164679188281298
+     },
+     {
+      "graph": "benchmark/24",
+      "ops": 112,
+      "ratio": 0.9868499011241838,
+      "calls": 38,
+      "invalid": 3,
+      "seconds": 0.04560895822942257
+     }
+    ]
+   },
+   "fuse_only": {
+    "summary": {
+     "ratio": 0.9081661333434861,
+     "worst": 1.0,
+     "calls_per_op": 0.4927659574468085,
+     "ms_per_graph": 27.78018648295026,
+     "by_family": {
+      "official": 0.9081661333434861
+     }
+    },
+    "rows": [
+     {
+      "graph": "benchmark/2",
+      "ops": 5,
+      "ratio": 0.7218424479166665,
+      "calls": 3,
+      "invalid": 1,
+      "seconds": 0.0005808337591588497
+     },
+     {
+      "graph": "benchmark/3",
+      "ops": 4,
+      "ratio": 1.0,
+      "calls": 2,
+      "invalid": 2,
+      "seconds": 0.00043341703712940216
+     },
+     {
+      "graph": "benchmark/4",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 3,
+      "invalid": 3,
+      "seconds": 0.0005951249040663242
+     },
+     {
+      "graph": "benchmark/6",
+      "ops": 17,
+      "ratio": 1.0,
+      "calls": 9,
+      "invalid": 9,
+      "seconds": 0.0028307908214628696
+     },
+     {
+      "graph": "benchmark/7",
+      "ops": 15,
+      "ratio": 1.0,
+      "calls": 4,
+      "invalid": 4,
+      "seconds": 0.0018672090955078602
+     },
+     {
+      "graph": "benchmark/8",
+      "ops": 20,
+      "ratio": 1.0,
+      "calls": 9,
+      "invalid": 9,
+      "seconds": 0.003248124849051237
+     },
+     {
+      "graph": "benchmark/10",
+      "ops": 28,
+      "ratio": 0.85239852398524,
+      "calls": 9,
+      "invalid": 1,
+      "seconds": 0.004538167268037796
+     },
+     {
+      "graph": "benchmark/11",
+      "ops": 26,
+      "ratio": 0.6620714738249994,
+      "calls": 19,
+      "invalid": 3,
+      "seconds": 0.0054350001737475395
+     },
+     {
+      "graph": "benchmark/12",
+      "ops": 31,
+      "ratio": 0.8064516129032258,
+      "calls": 21,
+      "invalid": 0,
+      "seconds": 0.006695874966681004
+     },
+     {
+      "graph": "benchmark/14",
+      "ops": 63,
+      "ratio": 0.8549506087755571,
+      "calls": 44,
+      "invalid": 0,
+      "seconds": 0.021766499616205692
+     },
+     {
+      "graph": "benchmark/15",
+      "ops": 61,
+      "ratio": 0.8741721854304638,
+      "calls": 25,
+      "invalid": 6,
+      "seconds": 0.017589999828487635
+     },
+     {
+      "graph": "benchmark/16",
+      "ops": 63,
+      "ratio": 0.9004918071548482,
+      "calls": 15,
+      "invalid": 1,
+      "seconds": 0.01485875016078353
+     },
+     {
+      "graph": "benchmark/18",
+      "ops": 96,
+      "ratio": 0.9618123984372302,
+      "calls": 64,
+      "invalid": 16,
+      "seconds": 0.048744541592895985
+     },
+     {
+      "graph": "benchmark/19",
+      "ops": 103,
+      "ratio": 0.9785824404940395,
+      "calls": 20,
+      "invalid": 1,
+      "seconds": 0.03195691714063287
+     },
+     {
+      "graph": "benchmark/20",
+      "ops": 103,
+      "ratio": 0.9166337983262077,
+      "calls": 53,
+      "invalid": 0,
+      "seconds": 0.047245957888662815
+     },
+     {
+      "graph": "benchmark/21",
+      "ops": 152,
+      "ratio": 0.9779764842089278,
+      "calls": 80,
+      "invalid": 8,
+      "seconds": 0.10275133326649666
+     },
+     {
+      "graph": "benchmark/22",
+      "ops": 150,
+      "ratio": 0.9280593572968369,
+      "calls": 75,
+      "invalid": 0,
+      "seconds": 0.09415654186159372
+     },
+     {
+      "graph": "benchmark/23",
+      "ops": 121,
+      "ratio": 0.9386760776193733,
+      "calls": 86,
+      "invalid": 0,
+      "seconds": 0.07188733387738466
+     },
+     {
+      "graph": "benchmark/24",
+      "ops": 112,
+      "ratio": 0.9868499011241838,
+      "calls": 38,
+      "invalid": 3,
+      "seconds": 0.050641125068068504
+     }
+    ]
+   },
+   "tile_only": {
+    "summary": {
+     "ratio": 0.9316729329614498,
+     "worst": 1.0,
+     "calls_per_op": 0.05446808510638298,
+     "ms_per_graph": 13.674563556713494,
+     "by_family": {
+      "official": 0.9316729329614498
+     }
+    },
+    "rows": [
+     {
+      "graph": "benchmark/2",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 2,
+      "invalid": 2,
+      "seconds": 0.0005672089755535126
+     },
+     {
+      "graph": "benchmark/3",
+      "ops": 4,
+      "ratio": 0.6363636363636362,
+      "calls": 4,
+      "invalid": 2,
+      "seconds": 0.0005379589274525642
+     },
+     {
+      "graph": "benchmark/4",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.000587207730859518
+     },
+     {
+      "graph": "benchmark/6",
+      "ops": 17,
+      "ratio": 0.7777777777777779,
+      "calls": 12,
+      "invalid": 4,
+      "seconds": 0.003226709086447954
+     },
+     {
+      "graph": "benchmark/7",
+      "ops": 15,
+      "ratio": 0.8214285714285715,
+      "calls": 6,
+      "invalid": 1,
+      "seconds": 0.002179000061005354
+     },
+     {
+      "graph": "benchmark/8",
+      "ops": 20,
+      "ratio": 0.6410256410256409,
+      "calls": 20,
+      "invalid": 5,
+      "seconds": 0.004926665686070919
+     },
+     {
+      "graph": "benchmark/10",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.004982832819223404
+     },
+     {
+      "graph": "benchmark/11",
+      "ops": 26,
+      "ratio": 1.0,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.004189707804471254
+     },
+     {
+      "graph": "benchmark/12",
+      "ops": 31,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.003455499652773142
+     },
+     {
+      "graph": "benchmark/14",
+      "ops": 63,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.009726041927933693
+     },
+     {
+      "graph": "benchmark/15",
+      "ops": 61,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.009247417096048594
+     },
+     {
+      "graph": "benchmark/16",
+      "ops": 63,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.009666374884545803
+     },
+     {
+      "graph": "benchmark/18",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.020537333097308874
+     },
+     {
+      "graph": "benchmark/19",
+      "ops": 103,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.020979040767997503
+     },
+     {
+      "graph": "benchmark/20",
+      "ops": 103,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.022297457791864872
+     },
+     {
+      "graph": "benchmark/21",
+      "ops": 152,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.04530350025743246
+     },
+     {
+      "graph": "benchmark/22",
+      "ops": 150,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.041360500268638134
+     },
+     {
+      "graph": "benchmark/23",
+      "ops": 121,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.02948729181662202
+     },
+     {
+      "graph": "benchmark/24",
+      "ops": 112,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.026558958925306797
+     }
+    ]
+   }
+  },
+  "m4-pen0-seed2": {
+   "full": {
+    "summary": {
+     "ratio": 0.84446221650935,
+     "worst": 0.9868499011241838,
+     "calls_per_op": 0.7446808510638298,
+     "ms_per_graph": 40.18751539191917,
+     "by_family": {
+      "official": 0.84446221650935
+     }
+    },
+    "rows": [
+     {
+      "graph": "benchmark/2",
+      "ops": 5,
+      "ratio": 0.8122151692708331,
+      "calls": 3,
+      "invalid": 2,
+      "seconds": 0.0007754168473184109
+     },
+     {
+      "graph": "benchmark/3",
+      "ops": 4,
+      "ratio": 0.6363636363636362,
+      "calls": 4,
+      "invalid": 2,
+      "seconds": 0.0006182091310620308
+     },
+     {
+      "graph": "benchmark/4",
+      "ops": 5,
+      "ratio": 0.8787878787878789,
+      "calls": 4,
+      "invalid": 2,
+      "seconds": 0.0006831251084804535
+     },
+     {
+      "graph": "benchmark/6",
+      "ops": 17,
+      "ratio": 0.7777777777777779,
+      "calls": 12,
+      "invalid": 4,
+      "seconds": 0.003516749944537878
+     },
+     {
+      "graph": "benchmark/7",
+      "ops": 15,
+      "ratio": 0.8214285714285715,
+      "calls": 6,
+      "invalid": 1,
+      "seconds": 0.002514542080461979
+     },
+     {
+      "graph": "benchmark/8",
+      "ops": 20,
+      "ratio": 0.6410256410256409,
+      "calls": 20,
+      "invalid": 5,
+      "seconds": 0.005187917035073042
+     },
+     {
+      "graph": "benchmark/10",
+      "ops": 28,
+      "ratio": 0.822878228782288,
+      "calls": 13,
+      "invalid": 1,
+      "seconds": 0.005316500086337328
+     },
+     {
+      "graph": "benchmark/11",
+      "ops": 26,
+      "ratio": 0.6620714738249994,
+      "calls": 26,
+      "invalid": 0,
+      "seconds": 0.006788874976336956
+     },
+     {
+      "graph": "benchmark/12",
+      "ops": 31,
+      "ratio": 0.8064516129032258,
+      "calls": 31,
+      "invalid": 0,
+      "seconds": 0.009052834007889032
+     },
+     {
+      "graph": "benchmark/14",
+      "ops": 63,
+      "ratio": 0.8565931541465657,
+      "calls": 63,
+      "invalid": 0,
+      "seconds": 0.03225299995392561
+     },
+     {
+      "graph": "benchmark/15",
+      "ops": 61,
+      "ratio": 0.8741721854304638,
+      "calls": 43,
+      "invalid": 6,
+      "seconds": 0.02714183321222663
+     },
+     {
+      "graph": "benchmark/16",
+      "ops": 63,
+      "ratio": 0.9004918071548482,
+      "calls": 24,
+      "invalid": 1,
+      "seconds": 0.02122587477788329
+     },
+     {
+      "graph": "benchmark/18",
+      "ops": 96,
+      "ratio": 0.9618123984372302,
+      "calls": 88,
+      "invalid": 16,
+      "seconds": 0.07014383282512426
+     },
+     {
+      "graph": "benchmark/19",
+      "ops": 103,
+      "ratio": 0.9859062509922069,
+      "calls": 24,
+      "invalid": 0,
+      "seconds": 0.04396012471988797
+     },
+     {
+      "graph": "benchmark/20",
+      "ops": 103,
+      "ratio": 0.9166337983262077,
+      "calls": 103,
+      "invalid": 0,
+      "seconds": 0.08268116600811481
+     },
+     {
+      "graph": "benchmark/21",
+      "ops": 152,
+      "ratio": 0.9779764842089278,
+      "calls": 112,
+      "invalid": 8,
+      "seconds": 0.1362053332850337
+     },
+     {
+      "graph": "benchmark/22",
+      "ops": 150,
+      "ratio": 0.9280593572968369,
+      "calls": 135,
+      "invalid": 0,
+      "seconds": 0.15388029115274549
+     },
+     {
+      "graph": "benchmark/23",
+      "ops": 121,
+      "ratio": 0.9386760776193733,
+      "calls": 121,
+      "invalid": 0,
+      "seconds": 0.09776054229587317
+     },
+     {
+      "graph": "benchmark/24",
+      "ops": 112,
+      "ratio": 0.9868499011241838,
+      "calls": 43,
+      "invalid": 0,
+      "seconds": 0.06385662499815226
+     }
+    ]
+   },
+   "fuse_only": {
+    "summary": {
+     "ratio": 0.8974891962569453,
+     "worst": 1.0,
+     "calls_per_op": 0.48936170212765956,
+     "ms_per_graph": 29.855101026202504,
+     "by_family": {
+      "official": 0.8974891962569453
+     }
+    },
+    "rows": [
+     {
+      "graph": "benchmark/2",
+      "ops": 5,
+      "ratio": 0.7218424479166665,
+      "calls": 3,
+      "invalid": 1,
+      "seconds": 0.0010376251302659512
+     },
+     {
+      "graph": "benchmark/3",
+      "ops": 4,
+      "ratio": 1.0,
+      "calls": 1,
+      "invalid": 1,
+      "seconds": 0.00042016711086034775
+     },
+     {
+      "graph": "benchmark/4",
+      "ops": 5,
+      "ratio": 0.8787878787878789,
+      "calls": 3,
+      "invalid": 2,
+      "seconds": 0.0006188750267028809
+     },
+     {
+      "graph": "benchmark/6",
+      "ops": 17,
+      "ratio": 0.8333333333333334,
+      "calls": 9,
+      "invalid": 5,
+      "seconds": 0.0026757088489830494
+     },
+     {
+      "graph": "benchmark/7",
+      "ops": 15,
+      "ratio": 1.0,
+      "calls": 4,
+      "invalid": 4,
+      "seconds": 0.0023636254481971264
+     },
+     {
+      "graph": "benchmark/8",
+      "ops": 20,
+      "ratio": 1.0,
+      "calls": 8,
+      "invalid": 8,
+      "seconds": 0.003449500072747469
+     },
+     {
+      "graph": "benchmark/10",
+      "ops": 28,
+      "ratio": 0.822878228782288,
+      "calls": 10,
+      "invalid": 1,
+      "seconds": 0.005754499696195126
+     },
+     {
+      "graph": "benchmark/11",
+      "ops": 26,
+      "ratio": 0.6944881150714504,
+      "calls": 19,
+      "invalid": 0,
+      "seconds": 0.00669087516143918
+     },
+     {
+      "graph": "benchmark/12",
+      "ops": 31,
+      "ratio": 0.8064516129032258,
+      "calls": 21,
+      "invalid": 0,
+      "seconds": 0.0076484158635139465
+     },
+     {
+      "graph": "benchmark/14",
+      "ops": 63,
+      "ratio": 0.8864174132781985,
+      "calls": 44,
+      "invalid": 0,
+      "seconds": 0.02438254188746214
+     },
+     {
+      "graph": "benchmark/15",
+      "ops": 61,
+      "ratio": 0.8741721854304638,
+      "calls": 25,
+      "invalid": 6,
+      "seconds": 0.019221833907067776
+     },
+     {
+      "graph": "benchmark/16",
+      "ops": 63,
+      "ratio": 0.9030805334216064,
+      "calls": 15,
+      "invalid": 1,
+      "seconds": 0.015761875081807375
+     },
+     {
+      "graph": "benchmark/18",
+      "ops": 96,
+      "ratio": 0.962643268333161,
+      "calls": 64,
+      "invalid": 16,
+      "seconds": 0.04984233435243368
+     },
+     {
+      "graph": "benchmark/19",
+      "ops": 103,
+      "ratio": 0.9909440165949923,
+      "calls": 20,
+      "invalid": 0,
+      "seconds": 0.03707558289170265
+     },
+     {
+      "graph": "benchmark/20",
+      "ops": 103,
+      "ratio": 0.9214070891561745,
+      "calls": 53,
+      "invalid": 0,
+      "seconds": 0.0494016669690609
+     },
+     {
+      "graph": "benchmark/21",
+      "ops": 152,
+      "ratio": 0.9779764842089278,
+      "calls": 80,
+      "invalid": 8,
+      "seconds": 0.10920483386144042
+     },
+     {
+      "graph": "benchmark/22",
+      "ops": 150,
+      "ratio": 0.9288043001453855,
+      "calls": 75,
+      "invalid": 0,
+      "seconds": 0.099394999910146
+     },
+     {
+      "graph": "benchmark/23",
+      "ops": 121,
+      "ratio": 0.9536739090896363,
+      "calls": 86,
+      "invalid": 0,
+      "seconds": 0.07672358304262161
+     },
+     {
+      "graph": "benchmark/24",
+      "ops": 112,
+      "ratio": 0.9868499011241838,
+      "calls": 35,
+      "invalid": 0,
+      "seconds": 0.05557837523519993
+     }
+    ]
+   },
+   "tile_only": {
+    "summary": {
+     "ratio": 0.9316729329614498,
+     "worst": 1.0,
+     "calls_per_op": 0.05531914893617021,
+     "ms_per_graph": 14.926379497506117,
+     "by_family": {
+      "official": 0.9316729329614498
+     }
+    },
+    "rows": [
+     {
+      "graph": "benchmark/2",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 2,
+      "invalid": 2,
+      "seconds": 0.0006238329224288464
+     },
+     {
+      "graph": "benchmark/3",
+      "ops": 4,
+      "ratio": 0.6363636363636362,
+      "calls": 4,
+      "invalid": 2,
+      "seconds": 0.0005806251429021358
+     },
+     {
+      "graph": "benchmark/4",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.0007522078230977058
+     },
+     {
+      "graph": "benchmark/6",
+      "ops": 17,
+      "ratio": 0.7777777777777779,
+      "calls": 12,
+      "invalid": 4,
+      "seconds": 0.0032961671240627766
+     },
+     {
+      "graph": "benchmark/7",
+      "ops": 15,
+      "ratio": 0.8214285714285715,
+      "calls": 6,
+      "invalid": 1,
+      "seconds": 0.003025459125638008
+     },
+     {
+      "graph": "benchmark/8",
+      "ops": 20,
+      "ratio": 0.6410256410256409,
+      "calls": 20,
+      "invalid": 5,
+      "seconds": 0.005137584172189236
+     },
+     {
+      "graph": "benchmark/10",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.005084916017949581
+     },
+     {
+      "graph": "benchmark/11",
+      "ops": 26,
+      "ratio": 1.0,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.004252458922564983
+     },
+     {
+      "graph": "benchmark/12",
+      "ops": 31,
+      "ratio": 1.0,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.006326291710138321
+     },
+     {
+      "graph": "benchmark/14",
+      "ops": 63,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.01242820918560028
+     },
+     {
+      "graph": "benchmark/15",
+      "ops": 61,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.011761666741222143
+     },
+     {
+      "graph": "benchmark/16",
+      "ops": 63,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.01080579124391079
+     },
+     {
+      "graph": "benchmark/18",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.021249374840408564
+     },
+     {
+      "graph": "benchmark/19",
+      "ops": 103,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.023921375162899494
+     },
+     {
+      "graph": "benchmark/20",
+      "ops": 103,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.023916875012218952
+     },
+     {
+      "graph": "benchmark/21",
+      "ops": 152,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.04612012533470988
+     },
+     {
+      "graph": "benchmark/22",
+      "ops": 150,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.045274125412106514
+     },
+     {
+      "graph": "benchmark/23",
+      "ops": 121,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.031665791757404804
+     },
+     {
+      "graph": "benchmark/24",
+      "ops": 112,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.027378332801163197
+     }
+    ]
+   }
+  },
+  "m4merge-seed0": {
+   "full": {
+    "summary": {
+     "ratio": 0.835968755452076,
+     "worst": 0.9868499011241838,
+     "calls_per_op": 0.7761702127659574,
+     "ms_per_graph": 42.58939699809018,
+     "by_family": {
+      "official": 0.835968755452076
+     }
+    },
+    "rows": [
+     {
+      "graph": "benchmark/2",
+      "ops": 5,
+      "ratio": 0.7218424479166665,
+      "calls": 3,
+      "invalid": 1,
+      "seconds": 0.0008264589123427868
+     },
+     {
+      "graph": "benchmark/3",
+      "ops": 4,
+      "ratio": 0.6363636363636362,
+      "calls": 5,
+      "invalid": 3,
+      "seconds": 0.000974792055785656
+     },
+     {
+      "graph": "benchmark/4",
+      "ops": 5,
+      "ratio": 0.8787878787878789,
+      "calls": 5,
+      "invalid": 2,
+      "seconds": 0.0009496673010289669
+     },
+     {
+      "graph": "benchmark/6",
+      "ops": 17,
+      "ratio": 0.7222222222222222,
+      "calls": 17,
+      "invalid": 9,
+      "seconds": 0.004977416712790728
+     },
+     {
+      "graph": "benchmark/7",
+      "ops": 15,
+      "ratio": 0.8214285714285715,
+      "calls": 11,
+      "invalid": 5,
+      "seconds": 0.003334957640618086
+     },
+     {
+      "graph": "benchmark/8",
+      "ops": 20,
+      "ratio": 0.6410256410256409,
+      "calls": 15,
+      "invalid": 0,
+      "seconds": 0.004592833109200001
+     },
+     {
+      "graph": "benchmark/10",
+      "ops": 28,
+      "ratio": 0.822878228782288,
+      "calls": 13,
+      "invalid": 2,
+      "seconds": 0.006241666618734598
+     },
+     {
+      "graph": "benchmark/11",
+      "ops": 26,
+      "ratio": 0.6620714738249994,
+      "calls": 29,
+      "invalid": 0,
+      "seconds": 0.008019417058676481
+     },
+     {
+      "graph": "benchmark/12",
+      "ops": 31,
+      "ratio": 0.8064516129032258,
+      "calls": 31,
+      "invalid": 0,
+      "seconds": 0.00924300029873848
+     },
+     {
+      "graph": "benchmark/14",
+      "ops": 63,
+      "ratio": 0.8565931541465657,
+      "calls": 64,
+      "invalid": 0,
+      "seconds": 0.034809958189725876
+     },
+     {
+      "graph": "benchmark/15",
+      "ops": 61,
+      "ratio": 0.8741721854304638,
+      "calls": 43,
+      "invalid": 6,
+      "seconds": 0.028666167054325342
+     },
+     {
+      "graph": "benchmark/16",
+      "ops": 63,
+      "ratio": 0.9004918071548482,
+      "calls": 25,
+      "invalid": 1,
+      "seconds": 0.02272400027140975
+     },
+     {
+      "graph": "benchmark/18",
+      "ops": 96,
+      "ratio": 0.9618123984372302,
+      "calls": 104,
+      "invalid": 16,
+      "seconds": 0.07663324987515807
+     },
+     {
+      "graph": "benchmark/19",
+      "ops": 103,
+      "ratio": 0.9859062509922069,
+      "calls": 24,
+      "invalid": 0,
+      "seconds": 0.04352995799854398
+     },
+     {
+      "graph": "benchmark/20",
+      "ops": 103,
+      "ratio": 0.9166337983262077,
+      "calls": 103,
+      "invalid": 0,
+      "seconds": 0.07474099984392524
+     },
+     {
+      "graph": "benchmark/21",
+      "ops": 152,
+      "ratio": 0.9779764842089278,
+      "calls": 120,
+      "invalid": 8,
+      "seconds": 0.16963783325627446
+     },
+     {
+      "graph": "benchmark/22",
+      "ops": 150,
+      "ratio": 0.9280593572968369,
+      "calls": 135,
+      "invalid": 0,
+      "seconds": 0.15674674976617098
+     },
+     {
+      "graph": "benchmark/23",
+      "ops": 121,
+      "ratio": 0.9386760776193733,
+      "calls": 122,
+      "invalid": 0,
+      "seconds": 0.09910000022500753
+     },
+     {
+      "graph": "benchmark/24",
+      "ops": 112,
+      "ratio": 0.9868499011241838,
+      "calls": 43,
+      "invalid": 0,
+      "seconds": 0.0634494167752564
+     }
+    ]
+   },
+   "fuse_only": {
+    "summary": {
+     "ratio": 0.8966751269977246,
+     "worst": 1.0,
+     "calls_per_op": 0.49106382978723406,
+     "ms_per_graph": 31.527956187921134,
+     "by_family": {
+      "official": 0.8966751269977246
+     }
+    },
+    "rows": [
+     {
+      "graph": "benchmark/2",
+      "ops": 5,
+      "ratio": 0.7218424479166665,
+      "calls": 3,
+      "invalid": 1,
+      "seconds": 0.0007862919010221958
+     },
+     {
+      "graph": "benchmark/3",
+      "ops": 4,
+      "ratio": 1.0,
+      "calls": 2,
+      "invalid": 2,
+      "seconds": 0.0006988337263464928
+     },
+     {
+      "graph": "benchmark/4",
+      "ops": 5,
+      "ratio": 0.8787878787878789,
+      "calls": 3,
+      "invalid": 2,
+      "seconds": 0.0009180828928947449
+     },
+     {
+      "graph": "benchmark/6",
+      "ops": 17,
+      "ratio": 0.8333333333333334,
+      "calls": 9,
+      "invalid": 5,
+      "seconds": 0.0035170409828424454
+     },
+     {
+      "graph": "benchmark/7",
+      "ops": 15,
+      "ratio": 1.0,
+      "calls": 4,
+      "invalid": 4,
+      "seconds": 0.002916833385825157
+     },
+     {
+      "graph": "benchmark/8",
+      "ops": 20,
+      "ratio": 0.982905982905983,
+      "calls": 9,
+      "invalid": 8,
+      "seconds": 0.004947250243276358
+     },
+     {
+      "graph": "benchmark/10",
+      "ops": 28,
+      "ratio": 0.822878228782288,
+      "calls": 10,
+      "invalid": 1,
+      "seconds": 0.005920791067183018
+     },
+     {
+      "graph": "benchmark/11",
+      "ops": 26,
+      "ratio": 0.6944881150714504,
+      "calls": 19,
+      "invalid": 0,
+      "seconds": 0.006644208915531635
+     },
+     {
+      "graph": "benchmark/12",
+      "ops": 31,
+      "ratio": 0.8064516129032258,
+      "calls": 21,
+      "invalid": 0,
+      "seconds": 0.007508874870836735
+     },
+     {
+      "graph": "benchmark/14",
+      "ops": 63,
+      "ratio": 0.8864174132781985,
+      "calls": 44,
+      "invalid": 0,
+      "seconds": 0.025308665819466114
+     },
+     {
+      "graph": "benchmark/15",
+      "ops": 61,
+      "ratio": 0.8741721854304638,
+      "calls": 25,
+      "invalid": 6,
+      "seconds": 0.01960291713476181
+     },
+     {
+      "graph": "benchmark/16",
+      "ops": 63,
+      "ratio": 0.9030805334216064,
+      "calls": 15,
+      "invalid": 1,
+      "seconds": 0.01632370799779892
+     },
+     {
+      "graph": "benchmark/18",
+      "ops": 96,
+      "ratio": 0.962643268333161,
+      "calls": 64,
+      "invalid": 16,
+      "seconds": 0.054459583945572376
+     },
+     {
+      "graph": "benchmark/19",
+      "ops": 103,
+      "ratio": 0.9909440165949923,
+      "calls": 20,
+      "invalid": 0,
+      "seconds": 0.04001508327201009
+     },
+     {
+      "graph": "benchmark/20",
+      "ops": 103,
+      "ratio": 0.9214070891561745,
+      "calls": 53,
+      "invalid": 0,
+      "seconds": 0.050095999613404274
+     },
+     {
+      "graph": "benchmark/21",
+      "ops": 152,
+      "ratio": 0.9779764842089278,
+      "calls": 80,
+      "invalid": 8,
+      "seconds": 0.1087265838868916
+     },
+     {
+      "graph": "benchmark/22",
+      "ops": 150,
+      "ratio": 0.9288043001453855,
+      "calls": 75,
+      "invalid": 0,
+      "seconds": 0.09942162502557039
+     },
+     {
+      "graph": "benchmark/23",
+      "ops": 121,
+      "ratio": 0.9536739090896363,
+      "calls": 86,
+      "invalid": 0,
+      "seconds": 0.0906240837648511
+     },
+     {
+      "graph": "benchmark/24",
+      "ops": 112,
+      "ratio": 0.9868499011241838,
+      "calls": 35,
+      "invalid": 0,
+      "seconds": 0.06059470912441611
+     }
+    ]
+   },
+   "tile_only": {
+    "summary": {
+     "ratio": 0.9316729329614498,
+     "worst": 1.0,
+     "calls_per_op": 0.03574468085106383,
+     "ms_per_graph": 16.08536181677329,
+     "by_family": {
+      "official": 0.9316729329614498
+     }
+    },
+    "rows": [
+     {
+      "graph": "benchmark/2",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 1,
+      "invalid": 1,
+      "seconds": 0.0007885419763624668
+     },
+     {
+      "graph": "benchmark/3",
+      "ops": 4,
+      "ratio": 0.6363636363636362,
+      "calls": 3,
+      "invalid": 1,
+      "seconds": 0.0007137078791856766
+     },
+     {
+      "graph": "benchmark/4",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 2,
+      "invalid": 0,
+      "seconds": 0.0006355829536914825
+     },
+     {
+      "graph": "benchmark/6",
+      "ops": 17,
+      "ratio": 0.7777777777777779,
+      "calls": 14,
+      "invalid": 6,
+      "seconds": 0.005060874857008457
+     },
+     {
+      "graph": "benchmark/7",
+      "ops": 15,
+      "ratio": 0.8214285714285715,
+      "calls": 7,
+      "invalid": 1,
+      "seconds": 0.00285545876249671
+     },
+     {
+      "graph": "benchmark/8",
+      "ops": 20,
+      "ratio": 0.6410256410256409,
+      "calls": 15,
+      "invalid": 0,
+      "seconds": 0.004704041872173548
+     },
+     {
+      "graph": "benchmark/10",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.004376291763037443
+     },
+     {
+      "graph": "benchmark/11",
+      "ops": 26,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.0035284999758005142
+     },
+     {
+      "graph": "benchmark/12",
+      "ops": 31,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.004903624765574932
+     },
+     {
+      "graph": "benchmark/14",
+      "ops": 63,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.012457666918635368
+     },
+     {
+      "graph": "benchmark/15",
+      "ops": 61,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.012866207864135504
+     },
+     {
+      "graph": "benchmark/16",
+      "ops": 63,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.01234699971973896
+     },
+     {
+      "graph": "benchmark/18",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.02363595785573125
+     },
+     {
+      "graph": "benchmark/19",
+      "ops": 103,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.025659832637757063
+     },
+     {
+      "graph": "benchmark/20",
+      "ops": 103,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.026190792210400105
+     },
+     {
+      "graph": "benchmark/21",
+      "ops": 152,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.05134954210370779
+     },
+     {
+      "graph": "benchmark/22",
+      "ops": 150,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.04905050015076995
+     },
+     {
+      "graph": "benchmark/23",
+      "ops": 121,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.03452612506225705
+     },
+     {
+      "graph": "benchmark/24",
+      "ops": 112,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.029971625190228224
+     }
+    ]
+   }
+  },
+  "m4merge-seed1": {
+   "full": {
+    "summary": {
+     "ratio": 0.8409423248165094,
+     "worst": 0.9909440165949923,
+     "calls_per_op": 0.6170212765957447,
+     "ms_per_graph": 36.21699996782761,
+     "by_family": {
+      "official": 0.8409423248165094
+     }
+    },
+    "rows": [
+     {
+      "graph": "benchmark/2",
+      "ops": 5,
+      "ratio": 0.7218424479166665,
+      "calls": 3,
+      "invalid": 1,
+      "seconds": 0.0008683330379426479
+     },
+     {
+      "graph": "benchmark/3",
+      "ops": 4,
+      "ratio": 0.6363636363636362,
+      "calls": 2,
+      "invalid": 0,
+      "seconds": 0.0005029160529375076
+     },
+     {
+      "graph": "benchmark/4",
+      "ops": 5,
+      "ratio": 0.8787878787878789,
+      "calls": 3,
+      "invalid": 1,
+      "seconds": 0.0007575000636279583
+     },
+     {
+      "graph": "benchmark/6",
+      "ops": 17,
+      "ratio": 0.7222222222222222,
+      "calls": 14,
+      "invalid": 6,
+      "seconds": 0.004053625278174877
+     },
+     {
+      "graph": "benchmark/7",
+      "ops": 15,
+      "ratio": 0.8214285714285715,
+      "calls": 11,
+      "invalid": 3,
+      "seconds": 0.003071167040616274
+     },
+     {
+      "graph": "benchmark/8",
+      "ops": 20,
+      "ratio": 0.6410256410256409,
+      "calls": 17,
+      "invalid": 1,
+      "seconds": 0.0048989588394761086
+     },
+     {
+      "graph": "benchmark/10",
+      "ops": 28,
+      "ratio": 0.822878228782288,
+      "calls": 16,
+      "invalid": 1,
+      "seconds": 0.006313833873718977
+     },
+     {
+      "graph": "benchmark/11",
+      "ops": 26,
+      "ratio": 0.6944881150714504,
+      "calls": 19,
+      "invalid": 0,
+      "seconds": 0.0063377502374351025
+     },
+     {
+      "graph": "benchmark/12",
+      "ops": 31,
+      "ratio": 0.8064516129032258,
+      "calls": 21,
+      "invalid": 0,
+      "seconds": 0.007288916036486626
+     },
+     {
+      "graph": "benchmark/14",
+      "ops": 63,
+      "ratio": 0.8864174132781985,
+      "calls": 45,
+      "invalid": 0,
+      "seconds": 0.024857666809111834
+     },
+     {
+      "graph": "benchmark/15",
+      "ops": 61,
+      "ratio": 0.8741721854304638,
+      "calls": 31,
+      "invalid": 6,
+      "seconds": 0.021172082982957363
+     },
+     {
+      "graph": "benchmark/16",
+      "ops": 63,
+      "ratio": 0.9030805334216064,
+      "calls": 25,
+      "invalid": 1,
+      "seconds": 0.02013745764270425
+     },
+     {
+      "graph": "benchmark/18",
+      "ops": 96,
+      "ratio": 0.962643268333161,
+      "calls": 64,
+      "invalid": 16,
+      "seconds": 0.053187625017017126
+     },
+     {
+      "graph": "benchmark/19",
+      "ops": 103,
+      "ratio": 0.9909440165949923,
+      "calls": 52,
+      "invalid": 0,
+      "seconds": 0.06781433383002877
+     },
+     {
+      "graph": "benchmark/20",
+      "ops": 103,
+      "ratio": 0.9214070891561745,
+      "calls": 53,
+      "invalid": 0,
+      "seconds": 0.050210332963615656
+     },
+     {
+      "graph": "benchmark/21",
+      "ops": 152,
+      "ratio": 0.9779764842089278,
+      "calls": 104,
+      "invalid": 8,
+      "seconds": 0.13302804203704
+     },
+     {
+      "graph": "benchmark/22",
+      "ops": 150,
+      "ratio": 0.9288043001453855,
+      "calls": 75,
+      "invalid": 0,
+      "seconds": 0.10421233298256993
+     },
+     {
+      "graph": "benchmark/23",
+      "ops": 121,
+      "ratio": 0.9536739090896363,
+      "calls": 87,
+      "invalid": 0,
+      "seconds": 0.08206904167309403
+     },
+     {
+      "graph": "benchmark/24",
+      "ops": 112,
+      "ratio": 0.9868499011241838,
+      "calls": 83,
+      "invalid": 0,
+      "seconds": 0.09734108299016953
+     }
+    ]
+   },
+   "fuse_only": {
+    "summary": {
+     "ratio": 0.8966751269977246,
+     "worst": 1.0,
+     "calls_per_op": 0.48425531914893616,
+     "ms_per_graph": 30.721423461249,
+     "by_family": {
+      "official": 0.8966751269977246
+     }
+    },
+    "rows": [
+     {
+      "graph": "benchmark/2",
+      "ops": 5,
+      "ratio": 0.7218424479166665,
+      "calls": 3,
+      "invalid": 1,
+      "seconds": 0.0008102082647383213
+     },
+     {
+      "graph": "benchmark/3",
+      "ops": 4,
+      "ratio": 1.0,
+      "calls": 2,
+      "invalid": 2,
+      "seconds": 0.0006841248832643032
+     },
+     {
+      "graph": "benchmark/4",
+      "ops": 5,
+      "ratio": 0.8787878787878789,
+      "calls": 3,
+      "invalid": 2,
+      "seconds": 0.000887417234480381
+     },
+     {
+      "graph": "benchmark/6",
+      "ops": 17,
+      "ratio": 0.8333333333333334,
+      "calls": 9,
+      "invalid": 5,
+      "seconds": 0.0035384581424295902
+     },
+     {
+      "graph": "benchmark/7",
+      "ops": 15,
+      "ratio": 1.0,
+      "calls": 4,
+      "invalid": 4,
+      "seconds": 0.0024686669930815697
+     },
+     {
+      "graph": "benchmark/8",
+      "ops": 20,
+      "ratio": 0.982905982905983,
+      "calls": 1,
+      "invalid": 0,
+      "seconds": 0.002427500206977129
+     },
+     {
+      "graph": "benchmark/10",
+      "ops": 28,
+      "ratio": 0.822878228782288,
+      "calls": 10,
+      "invalid": 1,
+      "seconds": 0.00554241705685854
+     },
+     {
+      "graph": "benchmark/11",
+      "ops": 26,
+      "ratio": 0.6944881150714504,
+      "calls": 19,
+      "invalid": 0,
+      "seconds": 0.006571750156581402
+     },
+     {
+      "graph": "benchmark/12",
+      "ops": 31,
+      "ratio": 0.8064516129032258,
+      "calls": 21,
+      "invalid": 0,
+      "seconds": 0.007459624670445919
+     },
+     {
+      "graph": "benchmark/14",
+      "ops": 63,
+      "ratio": 0.8864174132781985,
+      "calls": 44,
+      "invalid": 0,
+      "seconds": 0.024940792005509138
+     },
+     {
+      "graph": "benchmark/15",
+      "ops": 61,
+      "ratio": 0.8741721854304638,
+      "calls": 25,
+      "invalid": 6,
+      "seconds": 0.01964595913887024
+     },
+     {
+      "graph": "benchmark/16",
+      "ops": 63,
+      "ratio": 0.9030805334216064,
+      "calls": 15,
+      "invalid": 1,
+      "seconds": 0.016152916941791773
+     },
+     {
+      "graph": "benchmark/18",
+      "ops": 96,
+      "ratio": 0.962643268333161,
+      "calls": 64,
+      "invalid": 16,
+      "seconds": 0.0547601250000298
+     },
+     {
+      "graph": "benchmark/19",
+      "ops": 103,
+      "ratio": 0.9909440165949923,
+      "calls": 20,
+      "invalid": 0,
+      "seconds": 0.04130391729995608
+     },
+     {
+      "graph": "benchmark/20",
+      "ops": 103,
+      "ratio": 0.9214070891561745,
+      "calls": 53,
+      "invalid": 0,
+      "seconds": 0.05017258320003748
+     },
+     {
+      "graph": "benchmark/21",
+      "ops": 152,
+      "ratio": 0.9779764842089278,
+      "calls": 80,
+      "invalid": 8,
+      "seconds": 0.1115482090972364
+     },
+     {
+      "graph": "benchmark/22",
+      "ops": 150,
+      "ratio": 0.9288043001453855,
+      "calls": 75,
+      "invalid": 0,
+      "seconds": 0.10108858300372958
+     },
+     {
+      "graph": "benchmark/23",
+      "ops": 121,
+      "ratio": 0.9536739090896363,
+      "calls": 86,
+      "invalid": 0,
+      "seconds": 0.07855629222467542
+     },
+     {
+      "graph": "benchmark/24",
+      "ops": 112,
+      "ratio": 0.9868499011241838,
+      "calls": 35,
+      "invalid": 0,
+      "seconds": 0.05514750024303794
+     }
+    ]
+   },
+   "tile_only": {
+    "summary": {
+     "ratio": 0.9316729329614498,
+     "worst": 1.0,
+     "calls_per_op": 0.49957446808510636,
+     "ms_per_graph": 41.69585739605521,
+     "by_family": {
+      "official": 0.9316729329614498
+     }
+    },
+    "rows": [
+     {
+      "graph": "benchmark/2",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 1,
+      "invalid": 1,
+      "seconds": 0.0006755408830940723
+     },
+     {
+      "graph": "benchmark/3",
+      "ops": 4,
+      "ratio": 0.6363636363636362,
+      "calls": 2,
+      "invalid": 0,
+      "seconds": 0.00050400011241436
+     },
+     {
+      "graph": "benchmark/4",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.0006870408542454243
+     },
+     {
+      "graph": "benchmark/6",
+      "ops": 17,
+      "ratio": 0.7777777777777779,
+      "calls": 13,
+      "invalid": 1,
+      "seconds": 0.003719958011060953
+     },
+     {
+      "graph": "benchmark/7",
+      "ops": 15,
+      "ratio": 0.8214285714285715,
+      "calls": 8,
+      "invalid": 0,
+      "seconds": 0.0026659579016268253
+     },
+     {
+      "graph": "benchmark/8",
+      "ops": 20,
+      "ratio": 0.6410256410256409,
+      "calls": 17,
+      "invalid": 1,
+      "seconds": 0.005016916897147894
+     },
+     {
+      "graph": "benchmark/10",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 14,
+      "invalid": 0,
+      "seconds": 0.006544792093336582
+     },
+     {
+      "graph": "benchmark/11",
+      "ops": 26,
+      "ratio": 1.0,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.005634875036776066
+     },
+     {
+      "graph": "benchmark/12",
+      "ops": 31,
+      "ratio": 1.0,
+      "calls": 10,
+      "invalid": 0,
+      "seconds": 0.006342249922454357
+     },
+     {
+      "graph": "benchmark/14",
+      "ops": 63,
+      "ratio": 1.0,
+      "calls": 32,
+      "invalid": 0,
+      "seconds": 0.03077425016090274
+     },
+     {
+      "graph": "benchmark/15",
+      "ops": 61,
+      "ratio": 1.0,
+      "calls": 24,
+      "invalid": 0,
+      "seconds": 0.020881833042949438
+     },
+     {
+      "graph": "benchmark/16",
+      "ops": 63,
+      "ratio": 1.0,
+      "calls": 21,
+      "invalid": 0,
+      "seconds": 0.019976207986474037
+     },
+     {
+      "graph": "benchmark/18",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 64,
+      "invalid": 0,
+      "seconds": 0.06891470775008202
+     },
+     {
+      "graph": "benchmark/19",
+      "ops": 103,
+      "ratio": 1.0,
+      "calls": 36,
+      "invalid": 0,
+      "seconds": 0.059041375294327736
+     },
+     {
+      "graph": "benchmark/20",
+      "ops": 103,
+      "ratio": 1.0,
+      "calls": 50,
+      "invalid": 0,
+      "seconds": 0.07313266722485423
+     },
+     {
+      "graph": "benchmark/21",
+      "ops": 152,
+      "ratio": 1.0,
+      "calls": 104,
+      "invalid": 0,
+      "seconds": 0.18532312475144863
+     },
+     {
+      "graph": "benchmark/22",
+      "ops": 150,
+      "ratio": 1.0,
+      "calls": 60,
+      "invalid": 0,
+      "seconds": 0.11835333425551653
+     },
+     {
+      "graph": "benchmark/23",
+      "ops": 121,
+      "ratio": 1.0,
+      "calls": 62,
+      "invalid": 0,
+      "seconds": 0.09422533307224512
+     },
+     {
+      "graph": "benchmark/24",
+      "ops": 112,
+      "ratio": 1.0,
+      "calls": 56,
+      "invalid": 0,
+      "seconds": 0.08980712527409196
+     }
+    ]
+   }
+  },
+  "m4merge-seed2": {
+   "full": {
+    "summary": {
+     "ratio": 0.8393235733452767,
+     "worst": 0.9868499011241838,
+     "calls_per_op": 0.5965957446808511,
+     "ms_per_graph": 33.69089894879021,
+     "by_family": {
+      "official": 0.8393235733452767
+     }
+    },
+    "rows": [
+     {
+      "graph": "benchmark/2",
+      "ops": 5,
+      "ratio": 0.7218424479166665,
+      "calls": 4,
+      "invalid": 1,
+      "seconds": 0.0009108749218285084
+     },
+     {
+      "graph": "benchmark/3",
+      "ops": 4,
+      "ratio": 0.6363636363636362,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.0005426667630672455
+     },
+     {
+      "graph": "benchmark/4",
+      "ops": 5,
+      "ratio": 0.8787878787878789,
+      "calls": 5,
+      "invalid": 0,
+      "seconds": 0.0007600001990795135
+     },
+     {
+      "graph": "benchmark/6",
+      "ops": 17,
+      "ratio": 0.7777777777777779,
+      "calls": 12,
+      "invalid": 3,
+      "seconds": 0.0038874996826052666
+     },
+     {
+      "graph": "benchmark/7",
+      "ops": 15,
+      "ratio": 0.8214285714285715,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.002908749971538782
+     },
+     {
+      "graph": "benchmark/8",
+      "ops": 20,
+      "ratio": 0.6410256410256409,
+      "calls": 20,
+      "invalid": 1,
+      "seconds": 0.005547832697629929
+     },
+     {
+      "graph": "benchmark/10",
+      "ops": 28,
+      "ratio": 0.822878228782288,
+      "calls": 15,
+      "invalid": 0,
+      "seconds": 0.006892665755003691
+     },
+     {
+      "graph": "benchmark/11",
+      "ops": 26,
+      "ratio": 0.6620714738249994,
+      "calls": 35,
+      "invalid": 6,
+      "seconds": 0.010740750003606081
+     },
+     {
+      "graph": "benchmark/12",
+      "ops": 31,
+      "ratio": 0.815668202764977,
+      "calls": 38,
+      "invalid": 0,
+      "seconds": 0.013977541122585535
+     },
+     {
+      "graph": "benchmark/14",
+      "ops": 63,
+      "ratio": 0.8549506087755571,
+      "calls": 48,
+      "invalid": 4,
+      "seconds": 0.02815141575410962
+     },
+     {
+      "graph": "benchmark/15",
+      "ops": 61,
+      "ratio": 0.8741721854304638,
+      "calls": 37,
+      "invalid": 18,
+      "seconds": 0.02667141705751419
+     },
+     {
+      "graph": "benchmark/16",
+      "ops": 63,
+      "ratio": 0.9004918071548482,
+      "calls": 24,
+      "invalid": 1,
+      "seconds": 0.0221108328551054
+     },
+     {
+      "graph": "benchmark/18",
+      "ops": 96,
+      "ratio": 0.9618123984372302,
+      "calls": 80,
+      "invalid": 32,
+      "seconds": 0.06329733273014426
+     },
+     {
+      "graph": "benchmark/19",
+      "ops": 103,
+      "ratio": 0.9785824404940395,
+      "calls": 25,
+      "invalid": 0,
+      "seconds": 0.04041220899671316
+     },
+     {
+      "graph": "benchmark/20",
+      "ops": 103,
+      "ratio": 0.9166337983262077,
+      "calls": 53,
+      "invalid": 0,
+      "seconds": 0.05016241688281298
+     },
+     {
+      "graph": "benchmark/21",
+      "ops": 152,
+      "ratio": 0.9779764842089278,
+      "calls": 88,
+      "invalid": 8,
+      "seconds": 0.1214048326946795
+     },
+     {
+      "graph": "benchmark/22",
+      "ops": 150,
+      "ratio": 0.9280593572968369,
+      "calls": 75,
+      "invalid": 0,
+      "seconds": 0.1040883339010179
+     },
+     {
+      "graph": "benchmark/23",
+      "ops": 121,
+      "ratio": 0.9386760776193733,
+      "calls": 91,
+      "invalid": 7,
+      "seconds": 0.08267558272928
+     },
+     {
+      "graph": "benchmark/24",
+      "ops": 112,
+      "ratio": 0.9868499011241838,
+      "calls": 41,
+      "invalid": 0,
+      "seconds": 0.054984125308692455
+     }
+    ]
+   },
+   "fuse_only": {
+    "summary": {
+     "ratio": 0.8529837131283113,
+     "worst": 0.9868499011241838,
+     "calls_per_op": 0.6621276595744681,
+     "ms_per_graph": 37.219396914894645,
+     "by_family": {
+      "official": 0.8529837131283113
+     }
+    },
+    "rows": [
+     {
+      "graph": "benchmark/2",
+      "ops": 5,
+      "ratio": 0.7218424479166665,
+      "calls": 4,
+      "invalid": 0,
+      "seconds": 0.000939750112593174
+     },
+     {
+      "graph": "benchmark/3",
+      "ops": 4,
+      "ratio": 0.6363636363636365,
+      "calls": 4,
+      "invalid": 2,
+      "seconds": 0.0007867501117289066
+     },
+     {
+      "graph": "benchmark/4",
+      "ops": 5,
+      "ratio": 0.8787878787878787,
+      "calls": 6,
+      "invalid": 4,
+      "seconds": 0.0011623748578131199
+     },
+     {
+      "graph": "benchmark/6",
+      "ops": 17,
+      "ratio": 0.8055555555555556,
+      "calls": 14,
+      "invalid": 5,
+      "seconds": 0.003933374769985676
+     },
+     {
+      "graph": "benchmark/7",
+      "ops": 15,
+      "ratio": 0.9285714285714286,
+      "calls": 7,
+      "invalid": 5,
+      "seconds": 0.002789124846458435
+     },
+     {
+      "graph": "benchmark/8",
+      "ops": 20,
+      "ratio": 0.7264957264957264,
+      "calls": 20,
+      "invalid": 16,
+      "seconds": 0.006485459394752979
+     },
+     {
+      "graph": "benchmark/10",
+      "ops": 28,
+      "ratio": 0.85239852398524,
+      "calls": 14,
+      "invalid": 3,
+      "seconds": 0.006875582970678806
+     },
+     {
+      "graph": "benchmark/11",
+      "ops": 26,
+      "ratio": 0.6620714738249994,
+      "calls": 34,
+      "invalid": 6,
+      "seconds": 0.010523832868784666
+     },
+     {
+      "graph": "benchmark/12",
+      "ops": 31,
+      "ratio": 0.8064516129032258,
+      "calls": 42,
+      "invalid": 0,
+      "seconds": 0.01495049986988306
+     },
+     {
+      "graph": "benchmark/14",
+      "ops": 63,
+      "ratio": 0.8549506087755571,
+      "calls": 55,
+      "invalid": 10,
+      "seconds": 0.030258750077337027
+     },
+     {
+      "graph": "benchmark/15",
+      "ops": 61,
+      "ratio": 0.8741721854304638,
+      "calls": 37,
+      "invalid": 18,
+      "seconds": 0.02435987489297986
+     },
+     {
+      "graph": "benchmark/16",
+      "ops": 63,
+      "ratio": 0.9004918071548482,
+      "calls": 17,
+      "invalid": 3,
+      "seconds": 0.01768679078668356
+     },
+     {
+      "graph": "benchmark/18",
+      "ops": 96,
+      "ratio": 0.9618123984372302,
+      "calls": 96,
+      "invalid": 48,
+      "seconds": 0.07322162482887506
+     },
+     {
+      "graph": "benchmark/19",
+      "ops": 103,
+      "ratio": 0.9785824404940395,
+      "calls": 34,
+      "invalid": 0,
+      "seconds": 0.04876570822671056
+     },
+     {
+      "graph": "benchmark/20",
+      "ops": 103,
+      "ratio": 0.9166337983262077,
+      "calls": 53,
+      "invalid": 0,
+      "seconds": 0.05023145908489823
+     },
+     {
+      "graph": "benchmark/21",
+      "ops": 152,
+      "ratio": 0.9779764842089278,
+      "calls": 104,
+      "invalid": 24,
+      "seconds": 0.13884487515315413
+     },
+     {
+      "graph": "benchmark/22",
+      "ops": 150,
+      "ratio": 0.9280593572968369,
+      "calls": 75,
+      "invalid": 0,
+      "seconds": 0.11167683266103268
+     },
+     {
+      "graph": "benchmark/23",
+      "ops": 121,
+      "ratio": 0.9386760776193733,
+      "calls": 106,
+      "invalid": 18,
+      "seconds": 0.09736658399924636
+     },
+     {
+      "graph": "benchmark/24",
+      "ops": 112,
+      "ratio": 0.9868499011241838,
+      "calls": 56,
+      "invalid": 9,
+      "seconds": 0.06630929186940193
+     }
+    ]
+   },
+   "tile_only": {
+    "summary": {
+     "ratio": 0.9316729329614498,
+     "worst": 1.0,
+     "calls_per_op": 0.05276595744680851,
+     "ms_per_graph": 16.51301546218364,
+     "by_family": {
+      "official": 0.9316729329614498
+     }
+    },
+    "rows": [
+     {
+      "graph": "benchmark/2",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 4,
+      "invalid": 2,
+      "seconds": 0.0011707921512424946
+     },
+     {
+      "graph": "benchmark/3",
+      "ops": 4,
+      "ratio": 0.6363636363636362,
+      "calls": 3,
+      "invalid": 0,
+      "seconds": 0.0005374159663915634
+     },
+     {
+      "graph": "benchmark/4",
+      "ops": 5,
+      "ratio": 1.0,
+      "calls": 5,
+      "invalid": 0,
+      "seconds": 0.000794833991676569
+     },
+     {
+      "graph": "benchmark/6",
+      "ops": 17,
+      "ratio": 0.7777777777777779,
+      "calls": 12,
+      "invalid": 3,
+      "seconds": 0.0037307501770555973
+     },
+     {
+      "graph": "benchmark/7",
+      "ops": 15,
+      "ratio": 0.8214285714285715,
+      "calls": 7,
+      "invalid": 0,
+      "seconds": 0.002541957888752222
+     },
+     {
+      "graph": "benchmark/8",
+      "ops": 20,
+      "ratio": 0.6410256410256409,
+      "calls": 20,
+      "invalid": 1,
+      "seconds": 0.005411334335803986
+     },
+     {
+      "graph": "benchmark/10",
+      "ops": 28,
+      "ratio": 1.0,
+      "calls": 2,
+      "invalid": 0,
+      "seconds": 0.00423333328217268
+     },
+     {
+      "graph": "benchmark/11",
+      "ops": 26,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.003481708001345396
+     },
+     {
+      "graph": "benchmark/12",
+      "ops": 31,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.004268208052963018
+     },
+     {
+      "graph": "benchmark/14",
+      "ops": 63,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.011946707963943481
+     },
+     {
+      "graph": "benchmark/15",
+      "ops": 61,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.011803833302110434
+     },
+     {
+      "graph": "benchmark/16",
+      "ops": 63,
+      "ratio": 1.0,
+      "calls": 9,
+      "invalid": 0,
+      "seconds": 0.015299417078495026
+     },
+     {
+      "graph": "benchmark/18",
+      "ops": 96,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.023249167017638683
+     },
+     {
+      "graph": "benchmark/19",
+      "ops": 103,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.02537774993106723
+     },
+     {
+      "graph": "benchmark/20",
+      "ops": 103,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.02584241610020399
+     },
+     {
+      "graph": "benchmark/21",
+      "ops": 152,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.05132570909336209
+     },
+     {
+      "graph": "benchmark/22",
+      "ops": 150,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.05090420925989747
+     },
+     {
+      "graph": "benchmark/23",
+      "ops": 121,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.037781958002597094
+     },
+     {
+      "graph": "benchmark/24",
+      "ops": 112,
+      "ratio": 1.0,
+      "calls": 0,
+      "invalid": 0,
+      "seconds": 0.03404579218477011
+     }
+    ]
+   }
+  }
+ }
+}

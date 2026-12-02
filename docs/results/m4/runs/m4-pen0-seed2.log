@@ -1,0 +1,22 @@
+validation greedy reference: 0.7367x baseline, 4.39 calls/op
+epoch 1: validation 0.7903x baseline (greedy 0.7367x), 0.81 calls/op, train calls 24403, 30s
+epoch 2: validation 0.8736x baseline (greedy 0.7367x), 0.59 calls/op, train calls 52957, 61s
+epoch 3: validation 0.8577x baseline (greedy 0.7367x), 0.81 calls/op, train calls 79707, 90s
+epoch 4: validation 0.7325x baseline (greedy 0.7367x), 0.66 calls/op, train calls 107579, 120s
+epoch 5: validation 0.7360x baseline (greedy 0.7367x), 0.66 calls/op, train calls 134225, 150s
+epoch 6: validation 0.7147x baseline (greedy 0.7367x), 0.72 calls/op, train calls 162674, 180s
+epoch 7: validation 0.7518x baseline (greedy 0.7367x), 0.72 calls/op, train calls 190679, 210s
+epoch 8: validation 0.7260x baseline (greedy 0.7367x), 0.61 calls/op, train calls 219451, 241s
+epoch 9: validation 0.7259x baseline (greedy 0.7367x), 0.61 calls/op, train calls 247495, 271s
+epoch 10: validation 0.7243x baseline (greedy 0.7367x), 0.69 calls/op, train calls 277069, 303s
+epoch 11: validation 0.7289x baseline (greedy 0.7367x), 0.81 calls/op, train calls 306584, 335s
+epoch 12: validation 0.7250x baseline (greedy 0.7367x), 0.81 calls/op, train calls 337754, 367s
+epoch 13: validation 0.7372x baseline (greedy 0.7367x), 0.74 calls/op, train calls 367579, 400s
+epoch 14: validation 0.7243x baseline (greedy 0.7367x), 0.68 calls/op, train calls 396727, 432s
+epoch 15: validation 0.7288x baseline (greedy 0.7367x), 0.62 calls/op, train calls 423519, 463s
+epoch 16: validation 0.7339x baseline (greedy 0.7367x), 0.63 calls/op, train calls 449965, 493s
+epoch 17: validation 0.7191x baseline (greedy 0.7367x), 0.66 calls/op, train calls 477497, 524s
+epoch 18: validation 0.7277x baseline (greedy 0.7367x), 0.73 calls/op, train calls 506160, 555s
+epoch 19: validation 0.7358x baseline (greedy 0.7367x), 0.79 calls/op, train calls 536042, 587s
+epoch 20: validation 0.7225x baseline (greedy 0.7367x), 0.60 calls/op, train calls 563773, 616s
+best epoch 6: 0.7147x; saved build/rl/m4-pen0-seed2

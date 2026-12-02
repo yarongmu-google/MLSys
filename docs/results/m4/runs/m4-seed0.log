@@ -1,0 +1,14 @@
+validation greedy reference: 0.7367x baseline, 4.39 calls/op
+epoch 1: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 16492, 22s
+epoch 2: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 16508, 34s
+epoch 3: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 16529, 47s
+epoch 4: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 17834, 60s
+epoch 5: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 24983, 76s
+epoch 6: validation 0.8908x baseline (greedy 0.7367x), 0.26 calls/op, train calls 31025, 92s
+epoch 7: validation 0.8934x baseline (greedy 0.7367x), 0.25 calls/op, train calls 41640, 110s
+epoch 8: validation 0.8925x baseline (greedy 0.7367x), 0.25 calls/op, train calls 55134, 129s
+epoch 9: validation 0.8865x baseline (greedy 0.7367x), 0.25 calls/op, train calls 68197, 148s
+epoch 10: validation 0.8792x baseline (greedy 0.7367x), 0.35 calls/op, train calls 82742, 167s
+epoch 11: validation 0.8753x baseline (greedy 0.7367x), 0.37 calls/op, train calls 100473, 187s
+epoch 12: validation 0.8883x baseline (greedy 0.7367x), 0.31 calls/op, train calls 116088, 207s
+best epoch 11: 0.8753x; saved build/rl/m4-seed0

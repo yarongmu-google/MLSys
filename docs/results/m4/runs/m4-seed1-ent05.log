@@ -1,0 +1,22 @@
+validation greedy reference: 0.7367x baseline, 4.39 calls/op
+epoch 1: validation 1.0001x baseline (greedy 0.7367x), 0.02 calls/op, train calls 28327, 34s
+epoch 2: validation 1.0000x baseline (greedy 0.7367x), 0.00 calls/op, train calls 53657, 112s
+epoch 3: validation 1.0088x baseline (greedy 0.7367x), 0.39 calls/op, train calls 81120, 185s
+epoch 4: validation 0.8589x baseline (greedy 0.7367x), 0.57 calls/op, train calls 108902, 236s
+epoch 5: validation 0.8375x baseline (greedy 0.7367x), 0.74 calls/op, train calls 137079, 298s
+epoch 6: validation 0.7793x baseline (greedy 0.7367x), 0.84 calls/op, train calls 167110, 355s
+epoch 7: validation 0.7581x baseline (greedy 0.7367x), 0.77 calls/op, train calls 195149, 430s
+epoch 8: validation 0.7795x baseline (greedy 0.7367x), 0.86 calls/op, train calls 224591, 466s
+epoch 9: validation 0.7586x baseline (greedy 0.7367x), 0.86 calls/op, train calls 256823, 500s
+epoch 10: validation 0.7803x baseline (greedy 0.7367x), 0.67 calls/op, train calls 287018, 532s
+epoch 11: validation 0.7499x baseline (greedy 0.7367x), 0.64 calls/op, train calls 316638, 565s
+epoch 12: validation 0.7720x baseline (greedy 0.7367x), 0.78 calls/op, train calls 344693, 596s
+epoch 13: validation 0.8140x baseline (greedy 0.7367x), 0.57 calls/op, train calls 373006, 628s
+epoch 14: validation 0.7476x baseline (greedy 0.7367x), 0.60 calls/op, train calls 400829, 659s
+epoch 15: validation 0.7410x baseline (greedy 0.7367x), 0.73 calls/op, train calls 429884, 691s
+epoch 16: validation 0.7406x baseline (greedy 0.7367x), 0.52 calls/op, train calls 462771, 725s
+epoch 17: validation 0.7457x baseline (greedy 0.7367x), 0.73 calls/op, train calls 492231, 757s
+epoch 18: validation 0.7562x baseline (greedy 0.7367x), 0.62 calls/op, train calls 524684, 791s
+epoch 19: validation 0.7498x baseline (greedy 0.7367x), 0.66 calls/op, train calls 553058, 822s
+epoch 20: validation 0.7337x baseline (greedy 0.7367x), 0.68 calls/op, train calls 583280, 853s
+best epoch 20: 0.7337x; saved build/rl/m4-seed1-ent05

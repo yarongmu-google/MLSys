@@ -1,0 +1,22 @@
+validation greedy reference: 0.7367x baseline, 4.39 calls/op
+epoch 1: validation 0.8761x baseline (greedy 0.7367x), 0.41 calls/op, train calls 25929, 30s
+epoch 2: validation 1.0051x baseline (greedy 0.7367x), 0.19 calls/op, train calls 51882, 60s
+epoch 3: validation 1.0004x baseline (greedy 0.7367x), 0.05 calls/op, train calls 72216, 87s
+epoch 4: validation 0.8647x baseline (greedy 0.7367x), 0.59 calls/op, train calls 89644, 113s
+epoch 5: validation 0.8468x baseline (greedy 0.7367x), 0.68 calls/op, train calls 113411, 144s
+epoch 6: validation 0.8379x baseline (greedy 0.7367x), 0.86 calls/op, train calls 144470, 180s
+epoch 7: validation 0.7385x baseline (greedy 0.7367x), 0.68 calls/op, train calls 177450, 216s
+epoch 8: validation 0.8271x baseline (greedy 0.7367x), 0.81 calls/op, train calls 211845, 252s
+epoch 9: validation 0.7497x baseline (greedy 0.7367x), 0.72 calls/op, train calls 244144, 286s
+epoch 10: validation 0.7492x baseline (greedy 0.7367x), 0.74 calls/op, train calls 278024, 324s
+epoch 11: validation 0.7405x baseline (greedy 0.7367x), 0.70 calls/op, train calls 308191, 356s
+epoch 12: validation 0.7358x baseline (greedy 0.7367x), 0.56 calls/op, train calls 335779, 386s
+epoch 13: validation 0.7281x baseline (greedy 0.7367x), 0.63 calls/op, train calls 364426, 418s
+epoch 14: validation 0.8284x baseline (greedy 0.7367x), 0.71 calls/op, train calls 396112, 449s
+epoch 15: validation 0.7503x baseline (greedy 0.7367x), 0.62 calls/op, train calls 425258, 479s
+epoch 16: validation 0.7334x baseline (greedy 0.7367x), 0.58 calls/op, train calls 453626, 510s
+epoch 17: validation 0.7459x baseline (greedy 0.7367x), 0.58 calls/op, train calls 478275, 538s
+epoch 18: validation 0.7416x baseline (greedy 0.7367x), 0.64 calls/op, train calls 503595, 566s
+epoch 19: validation 0.7459x baseline (greedy 0.7367x), 0.63 calls/op, train calls 533025, 597s
+epoch 20: validation 0.7514x baseline (greedy 0.7367x), 0.68 calls/op, train calls 562311, 627s
+best epoch 13: 0.7281x; saved build/rl/m4-critic-seed0
