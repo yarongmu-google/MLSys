@@ -5,7 +5,7 @@ Research checked 2026-11-30. This is an implementation map for the repository's 
 ## Current repository state
 
 - `evaluator/` validates complete schedules and scores them with the pinned VNRC cost model. The default traversal is raster. It supports `subgraphs`, `granularities`, and `tensors_to_retain`.
-- `rl_scheduler/reproducible_experiment.ipynb` contains a fusion-only environment and a joint fusion–tiling environment. The latter has 11 actions: KEEP, five RETILE choices, and five FUSE-with-tile choices. It masks invalid full schedules and trains a separate REINFORCE policy on each benchmark. This is **not** cross-graph transfer.
+- `notebooks/rl_per_benchmark_experiment.ipynb` contains a fusion-only environment and a joint fusion–tiling environment. The latter has 11 actions: KEEP, five RETILE choices, and five FUSE-with-tile choices. It masks invalid full schedules and trains a separate REINFORCE policy on each benchmark. This is **not** cross-graph transfer.
 - The notebook outputs cover benchmark IDs 1, 5, 9, 13, and 17 at 300 episodes per graph. Their final joint-policy latency divided by no-fusion baseline is 1.000, 0.961, 0.931, 0.545, and 0.986 respectively. The fusion-only policy ratios are 0.938, 1.000, 0.931, 0.545, and 0.986. These are recorded notebook results, not freshly rerun measurements; the comparison has one seed and trains and tests on the same graph.
 - The older `rl_scheduler/test.ipynb` exploratory notebook was removed during repository cleanup. Its updated benchmark 17 tile comparison is preserved below; it is separate from the reproducible joint experiment.
 

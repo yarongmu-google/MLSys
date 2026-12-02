@@ -1,6 +1,8 @@
 [project]
 name = "mlsys-graph-scheduling"
 version = "0.1.0"
+description = "CIS4930 Group 10: transferable RL vs tuned search for fusion and tiling on the MLSys 2026 graph-scheduling problem"
+readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
 

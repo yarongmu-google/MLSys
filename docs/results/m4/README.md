@@ -114,7 +114,7 @@ Logs are in `runs/*.log`.
 
 ## 7. M4-GO: adding a GO-style graph encoder (2026-12-01)
 
-Ideas from "Transferable Graph Optimizers for ML Compilers" (Zhou et al., NeurIPS 2020; `docs/`). Every op gets an embedding from **2 GraphSAGE layers** (own features + mean of predecessors + mean of successors, residual) followed by **1 Transformer encoder layer** over all ops in topological order (64-d, 4 heads). The encoder runs once per graph. Each decision reads layer-normed [current-group embedding, next-group embedding, graph mean] plus M4's 21 local features → MLP 213→128→64→11. Everything else is the same as M4: moves, counter, cap, REINFORCE + critic trainer, no penalty for rejected moves, 20 epochs. So the only change is graph context. Not adopted from GO: PPO, and deciding all nodes at once with iterative refinement. Code: `rl_scheduler/go_policy.py`, `--model go`.
+Ideas from "Transferable Graph Optimizers for ML Compilers" (Zhou et al., NeurIPS 2020; `docs/references/`). Every op gets an embedding from **2 GraphSAGE layers** (own features + mean of predecessors + mean of successors, residual) followed by **1 Transformer encoder layer** over all ops in topological order (64-d, 4 heads). The encoder runs once per graph. Each decision reads layer-normed [current-group embedding, next-group embedding, graph mean] plus M4's 21 local features → MLP 213→128→64→11. Everything else is the same as M4: moves, counter, cap, REINFORCE + critic trainer, no penalty for rejected moves, 20 epochs. So the only change is graph context. Not adopted from GO: PPO, and deciding all nodes at once with iterative refinement. Code: `rl_scheduler/go_policy.py`, `--model go`.
 
 | | M4 (local MLP) | M4-GO |
 |---|---|---|

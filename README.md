@@ -1,294 +1,163 @@
-# MLSys graph scheduling project
+# Learning Transferable Graph-Scheduling Policies for Memory-Constrained AI Accelerators
 
-- [Evaluator](evaluator/README.md) for setup, schedule scoring and RL rewards.
-- [Synthetic graph generator](docs/synthetic-generator.md) for training data.
-- [RL experiment](rl_scheduler/reproducible_experiment.ipynb).
-- [Project PDFs](docs/) and [evaluator reports](docs/evaluator/).
+CIS 4930 / 6930 ML for Computer Systems, Fall 2026, Group 10.
 
-## Synthetic workloads
+## Problem
 
-Run from the repository root with [uv](https://docs.astral.sh/uv/), Git, CMake
-and a C++20 compiler.
+An ML workload is a DAG of operations (MatMul, pointwise) that runs on an accelerator with a small
+fast memory. A schedule decides which operations are **fused** into one subgraph and which **tile**
+size `[w, h, k]` each subgraph uses; together they set how much data moves between slow and fast
+memory, and so the latency. The task comes from the
+[MLSys 2026 Graph Scheduling Contest](docs/contest/README.md) (problem statement:
+[docs/contest/PROBLEM.md](docs/contest/PROBLEM.md)).
 
-```sh
-python3 scripts/setup_vnrc.py --backend-only
-uv run python -m generator --output build/synthetic
-bash scripts/check.sh
-```
+We ask whether **one learned policy, trained on synthetic graphs, can pick fusion and tiles on graphs
+it never saw with latency close to a tuned search baseline while using far fewer evaluator calls**.
+Every method plays the same game: the same moves, the same evaluator and the same budget of
+**8 evaluator calls per operation**, counted by one shared counter. Latency is modeled latency from a
+pinned evaluator, not hardware time.
 
-The generator writes 800 training, 100 validation, 100 test, 100 transfer and
-100 hardware graphs by default (seed 4930). Test graphs come from the training
-families; transfer graphs from families that never appear in training; hardware
-graphs from the training families under tighter memory than any other synthetic
-graph (a breakdown, not a transfer claim).
-Of the official benchmarks in [benchmarks/](benchmarks/), the 5 released during
-the contest (1, 5, 9, 13, 17) may be used for training and tuning; the 19
-withheld ones are the final test. See
-[docs/synthetic-generator.md](docs/synthetic-generator.md) for the design.
+## Methods
 
-## Experiments
+| ID | Method | Kind | Code | Details |
+|---|---|---|---|---|
+| M0 | Default: one op per subgraph, native tiles | non-ML | [experiments/methods.py](experiments/methods.py) | — |
+| M1 | Seeded random search over the shared moves, tuned on validation | non-ML | [scheduling/random_search.py](scheduling/random_search.py) | [docs/results/m1](docs/results/m1/README.md) |
+| M2 | Bounded joint greedy (fusion + tiles), shortlist tuned on validation | non-ML, **main baseline** | [scheduling/greedy.py](scheduling/greedy.py) | [docs/results/m2](docs/results/m2/README.md) |
+| M4 | Transferable REINFORCE policy (actor-critic MLP), trained once, run frozen | **ML, ours** | [rl_scheduler/](rl_scheduler/README.md) | [docs/results/m4](docs/results/m4/README.md) |
+| M5 | Port of the Track A winner's beam search, plus its MatMul-chain move | non-ML, contest winner | [scheduling/beam.py](scheduling/beam.py) | [docs/results/m5](docs/results/m5/README.md) |
+| — | Upper bound: M1's search at 10× the cap | reference | [scheduling/random_search.py](scheduling/random_search.py) | [docs/results/m1](docs/results/m1/README.md) |
 
-After generating the dataset, one command runs every method in
-[experiments/main.json](experiments/main.json) on the `official` split (the 19
-withheld benchmarks) and the synthetic `test`, `transfer` and `hardware` splits,
-and regenerates the tables:
+M3 (per-graph REINFORCE) was descoped; its early per-benchmark version is in
+[notebooks/rl_per_benchmark_experiment.ipynb](notebooks/rl_per_benchmark_experiment.ipynb).
 
-```sh
-uv run python -m experiments
-```
+## Data and splits
 
-It writes one row per graph, method and seed to `build/results/results.jsonl` and
-the tables to `build/results/tables.md`. Rerunning skips rows that already exist,
-so delete `build/results/` after changing the config. The config names the
-reference method for latency ratios, the cap (`calls_per_op` × graph ops) and
-each method's seeds and settings. Training or tuning splits are rejected.
+- **Synthetic graphs** from [generator/](generator/) (design: [docs/synthetic-generator.md](docs/synthetic-generator.md)),
+  frozen by seed 4930: 800 `train`, 100 `validation`, 100 `test` (training families),
+  100 `transfer` (two families never seen in training) and 100 `hardware` (training families under
+  tighter memory than any training graph).
+- **Official benchmarks** in [benchmarks/](benchmarks/): the 5 released during the contest
+  (1, 5, 9, 13, 17) may be used for training and tuning; the 19 withheld ones (`official`) are test only.
+- Methods train and tune only on `train`, `validation` and the released 5. The experiment runner
+  refuses to report on those splits ([experiments/splits.py](experiments/splits.py)).
 
-Training follows the contest split. `experiments.splits.problems(dataset, split)`
-yields `(path, family, problem)` for any split. Train on `train` plus `released`
-(benchmarks 1, 5, 9, 13 and 17), and choose hyperparameters and checkpoints on
-`validation` plus `released`. The 19 withheld benchmarks (`official`) are
-test-only. The runner rejects `train`, `validation` and `released`.
+## Install
 
-A method is a function in `experiments/methods.py`, registered in `METHODS`:
-`method(problem, cap, seed, **settings)` returns `{"schedule": ..., "calls": ...}`,
-where `calls` is the number of evaluator calls it made. The runner times it and
-re-scores the schedule itself. A method with offline training adds
-`"training": {"wall_s": ..., "calls": ...}` to its config entry for the
-break-even table. A method entry may also list its own `"splits"` (a subset of
-the config's), for example a reference row that runs only on `official`.
-
-**M5** (`beam` in `METHODS`) is a Python port of the Track A winner's beam search
-([scheduling/beam.py](scheduling/beam.py), #24). It scores every candidate through
-the shared counter. Its sanity check against the winner's own binary and its tuning
-under the cap are in [docs/results/m5](docs/results/m5/README.md); they need
-`python3 scripts/setup_vinci.py` once. `matmul_chains=True` adds the MatMul + pointwise chain
-the winner left commented out (the "M5 + MatMul chains" row; section 6 there).
-
-## RL notebook
-
-The notebook's dependencies are in the `rl` dependency group. Register its kernel
-once, then open the notebook:
+Needs [uv](https://docs.astral.sh/uv/), Python 3.12 (uv fetches it), Git, CMake and a C++20 compiler.
+Tested on Linux and macOS.
 
 ```sh
-uv run --group rl python -m ipykernel install --user --name cis4930-rl --display-name "CIS4930 RL (Python 3.12)"
-uv run --group rl --with jupyterlab jupyter lab rl_scheduler/reproducible_experiment.ipynb
+git clone https://github.com/phuchoang2603/usf-cis4930.git && cd usf-cis4930
+uv sync --group rl                           # Python deps, including torch for M4
+python3 scripts/setup_vnrc.py --backend-only # build the pinned evaluator backend into build/evaluator/
+bash scripts/check.sh                        # run the test suite (76 tests)
 ```
 
-# Important Dates
+## Reproduce the main results table (one command)
 
-| Date | Event |
-| :---- | :---- |
-| 01/22/2026 | Public launch • Call for participation • Open registration • Release starter kit |
-| 02/09/2026 | Release 5 benchmark sets |
-| 04/24/2026 | Track A and Track B submission deadline (11:59 PM PT) — **Closed** |
-| 05/01/2026 | Writeup deadline (11:59 PM PT) — **Closed** |
-| 05/11/2026 | Notify winners |
-| 05/17/2026 \- 05/22/2026 | MLSys 2026 \- award ceremony |
-
-# Results
-
-The contest is closed and winners have been determined. Full top-10 leaderboards (per-benchmark and total scores) plus a Special Innovation Award technique-frequency breakdown are published here:
-
-- [Track A leaderboard](./track_a_dashboard.md)
-- [Track B leaderboard](./track_b_dashboard.md)
-
-When a participant submitted multiple times, only the most recent submission counts. Winning teams have until 2026-07-11 to open-source their solution under MIT/Apache 2.0; code links will be added below as they become available.
-
-## Track A: Systems Engineering — Winners
-
-| Rank | Prize | Team | Score | Code |
-|:---|:---|:---|---:|:---|
-| First Place 🥇 | $10,000 | Vinci | 19.22 | [Code](https://github.com/wenqi-deng/mlsys-2026-graph-scheduler) |
-| Second Place 🥈 | $7,500 | VNRC | 18.52 | [Code](https://github.com/huawei-csl/mlsys-2026-graph-scheduling-vnrc-submission) |
-| Third Place 🥉 | $5,000 | curling-grad | 18.32 | [Code](https://github.com/sohnryang/mlsys2026-graph-scheduling), [Talk](https://www.youtube.com/watch?v=lYm4ULUaUB8) |
-| Special Innovation Award ⭐ | $2,500 | Jag | — | TBD |
-
-## Track B: Agent Reasoning — Winners
-
-| Rank | Prize | Team | Score | Code |
-|:---|:---|:---|---:|:---|
-| First Place 🥇 | $10,000 | TeamKorea | 20.97 | TBD |
-| Second Place 🥈 | $7,500 | Scratchpad | 20.83 | TBD |
-| Third Place 🥉 | $5,000 | Lazy Schedulers | 18.86 | TBD, [Talk](https://drive.google.com/file/d/1Wgn7bn_67C97ONRimvcNeMRvIMBtO9MB/view) |
-| Special Innovation Award ⭐ | $2,500 | iceburge | — | TBD |
-
-Congratulations to all winning teams, and thanks to every participant for an exceptionally strong field of submissions.
-
-# Problem Description
-
-Please see [PROBLEM.md](https://github.com/yarongmu-google/MLSys/blob/main/PROBLEM.md).
-
-# Submission Categories & Format
-
-We are hosting two distinct tracks to celebrate both systems engineering and AI reasoning. Teams may participate in one or both tracks.
-
-## Submission Mechanism
-
-Submissions were accepted via the Official Submission Form. The submission window has closed.
-
-* Deadline: April 24, 2026, 11:59 PM PT (closed).  
-* File Naming: Please name your archive using the format: `TeamName_Track_SubmissionNumber.zip` (e.g., DeepRunners\_TrackA\_1.zip).  
-* Form Settings Note: when uploading, ensure your file is a standard `.zip` archive.
-
-## Track A: Systems Engineering (Human-Written)
-
-This track focuses on the efficiency and robustness of the scheduling algorithm itself.
-
-* Deliverable: A compiled binary executable named `mlsys`.  
-* Interface: your binary must accept two command-line arguments:
-
-```shell
-$ ./mlsys <path_to_input.json> <path_to_output.json>
+```sh
+bash scripts/reproduce.sh
 ```
 
-  * Note: The timeout is enforced by the organizer's harness, not passed as an argument. Your binary simply needs to write the solution file before it gets killed.  
-* Zip Contents:  
-  * `mlsys`: The statically linked binary (must run on Ubuntu 22.04 LTS).  
-  * `source/`: Complete source code (C++/Rust/etc.) for verification.  
-  * `writeup.pdf`: a 2-page summary of your approach.
+It builds the evaluator if needed, generates the frozen dataset, runs every method in
+[experiments/main.json](experiments/main.json) on `official`, `test`, `transfer` and `hardware`, and
+writes `build/results/results.jsonl` (one row per graph × method × seed) and `build/results/tables.md`.
+A full sequential run takes about 3 hours on one core, almost all of it M1 and the 10× upper bound;
+the runner resumes, so an interrupted run picks up where it stopped.
 
-## Track B: Agent Reasoning (AI-Generated)
+The committed run is in [docs/results/main/](docs/results/main/) (3,528 rows, all valid, no method
+over the cap). To re-render its tables from the committed rows in seconds:
 
-This track benchmarks the ability of Gemini-powered Agents to solve scheduling puzzles. To ensure fair comparison, your agent must exclusively utilize the Google Gemini API for its reasoning and generation.
-
-* Deliverable: a Python script named `agent.py`.  
-* Interface: Your script will be executed as follows:
-
-```shell
-$ python3 agent.py <path_to_input.json> <path_to_output.json>
+```sh
+bash scripts/reproduce.sh docs/results/main
 ```
 
-* Environment:  
-  1. The organizers will inject the `GOOGLE_API_KEY` environment variable.  
-  2. Network access is strictly blocked except to the Gemini API endpoint (`generativelanguage.googleapis.com`). Calls to any other LLM provider (OpenAI, Anthropic, etc.) will fail.  
-  3. **Timeout:** Your agent script is strictly limited to **10 minutes** of execution time per benchmark (including all API calls and local processing).
-* Zip Contents:  
-  1. `agent.py`: The entry point script.  
-  2. `requirements.txt`: A list of Python dependencies (e.g., google-genai, numpy).  
-  3. `prompts/`: A folder containing your system prompts, few-shot examples, or agent definitions (required for reproducibility).  
-  4. `writeup.pdf`: A short (1-2 page) summary of your prompting strategy and agent architecture.
+M4 uses the committed checkpoints in `docs/results/m4/runs/` (no retraining). To retrain them, see
+[rl_scheduler/README.md](rl_scheduler/README.md). Each `docs/results/<method>/README.md` has the
+commands for that method's tuning, ablations and extra checks.
 
-Both tracks share the same set of 24 benchmark problems.
+## Results
 
-# Resources and Compute
+Geometric mean of latency ÷ M0 default on the same graph (lower is better), from
+[docs/results/main/results.jsonl](docs/results/main/results.jsonl). Seeds: M1 and M4 have 3, the
+rest are deterministic. Medians, interquartile ranges, a per-family and per-size breakdown and the
+worst graph per method are in [docs/results/main/tables.md](docs/results/main/tables.md).
 
-To ensure fair play and broad accessibility, this contest is designed to be Zero Cost for all participants.
+| Method | official (19) | transfer (100) | hardware (100) | test (100) | calls / op (official) |
+|---|---|---|---|---|---|
+| M0 default | 1.000 | 1.000 | 1.000 | 1.000 | 0.02 |
+| M1 random search | 0.926 | 0.847 | 0.924 | 0.873 | 8.00 |
+| M2 tuned greedy | 0.829 | 0.769 | 0.706 | 0.767 | 2.41 |
+| **M4 transferable RL (ours)** | 0.839 | 0.789 | 0.720 | 0.780 | **0.66** |
+| M5 beam | 0.835 | 0.752 | 0.765 | 0.851 | 0.91 |
+| M5 + MatMul chains | **0.793** | **0.719** | 0.770 | 0.804 | 0.88 |
+| M5 original, uncapped (reference) | 0.838 | — | — | — | 12.00 |
+| Upper bound (10× cap) | 0.826 | 0.767 | **0.703** | 0.767 | 79.22 |
 
-For Track A (Systems):
+Main findings:
 
-* Standard Hardware: since the problem is a specialized graph scheduling puzzle (JSON-to-JSON), no special hardware is required for the solution itself. A standard laptop or free Colab CPU instance is sufficient to run the `mlsys` binary and generate schedules.
+- **Is it better?** No on latency: frozen M4 is within about 1–3% of tuned greedy on every held-out
+  split, including the 19 withheld benchmarks and the unseen families. It uses about **3.6× fewer
+  evaluator calls** (0.66 vs 2.41 calls/op on `official`).
+- **Ceiling.** At 10× the cap, search improves on greedy by under 0.5%, and exhaustive search on
+  ≤ 8-op graphs ([docs/results/m4/optimality_gap.txt](docs/results/m4/optimality_gap.txt)) finds
+  greedy at or near the optimum. The only clear gain comes from a move outside the shared move
+  space (M5's MatMul chains).
+- **Why / ablation.** Fusion-only vs tile-only greedy ([docs/results/m2](docs/results/m2/README.md))
+  shows most of the gain comes from fusion. M4 feature and architecture variants (merge features,
+  GO-style graph encoder) are in [docs/results/m4](docs/results/m4/README.md).
+- **Where it fails.** M4's worst case is a 4-op pointwise graph under very high memory pressure
+  (2.4× greedy's latency); per-family results are in the breakdown table.
+- **Transfer.** M4 holds its gap to greedy on unseen families, the withheld benchmarks, tighter
+  memory, and 300–1000-op graphs far larger than any training graph
+  ([docs/results/m4/large_graphs.json](docs/results/m4/large_graphs.json)).
+- **Cost.** Training takes 655 s and 536,787 evaluator calls. Saving 11 ms of online time per graph
+  against greedy, it breaks even after about **58,500 graphs** (cost table in
+  [docs/results/main/tables.md](docs/results/main/tables.md)).
 
-For Track B (Agents):
+## Repository layout
 
-* Free Intelligence: participants are encouraged to use Gemini 2.5 Flash via Google AI Studio. A free API key can be obtained at [aistudio.google.com/apikey](https://aistudio.google.com/apikey). The free tier is sufficient for developing and testing agentic schedulers.
+```
+benchmarks/          24 official contest graphs (+ mermaid diagrams)
+evaluator/           Python wrapper around the pinned C++ latency model (README inside)
+generator/           synthetic graph families and the frozen dataset splits
+scheduling/          shared moves and counter (actions.py, counter.py), M1, M2, M5
+rl_scheduler/        M4: environment, policies, training, evaluation (README inside)
+experiments/         runner, method registry, splits, tables; main.json is the main config
+scripts/             reproduce.sh, setup, tuning and one-off analysis scripts
+tests/               unit tests (bash scripts/check.sh)
+notebooks/           walkthrough of the shared game; early per-benchmark RL experiment
+docs/results/        main/ = main table; m1, m2, m4, m5 = per-method tuning, ablations and logs
+docs/evaluator/      evaluator validation against the contest spec
+docs/contest/        upstream contest README, PROBLEM.md, mlsys.h, leaderboards
+docs/research/       literature notes; docs/references/ holds the GO paper
+docs/proposal.pdf    project proposal
+```
 
-# Getting Started
+`build/` and `external/` are generated (dataset, evaluator build, cloned reference solvers) and are
+not committed.
 
-To help you get started, we have released several C++ files in [this repository](https://github.com/yarongmu-google/MLSys) that define the basic problem and solution classes, along with various utilities. You are under no obligation to use these source codes.
+## Team and contributions
 
-| File | Description |
-| :---- | :---- |
-| [mlsys.h](https://github.com/yarongmu-google/MLSys/blob/main/mlsys.h) | Defines the Problem and Solution classes, along with methods for file I/O and solution evaluation. |
+| Member | GitHub | Contributions |
+|---|---|---|
+| Hoang Nam Tran | [@hoangnam310](https://github.com/hoangnam310) | Shared scheduling interface, moves and counter (#6); M2 greedy and gain attribution (#15, taken over from Binh); M4 transferable RL, ablations and large-graph check (#6) |
+| Xuan Phuc Hoang | [@phuchoang2603](https://github.com/phuchoang2603) | Evaluator setup and validation; synthetic generator and frozen splits (#5, #18); experiment runner and main results table (#10, #11) |
+| Hai Binh Tran | [@binh0401](https://github.com/binh0401) | Evaluator verification (#4); M5 port of the contest winner's beam search, sanity check and tuning (#24) |
+| Quynh Giang Ho | [@Shepe1304](https://github.com/Shepe1304) | M0 default and M1 random search, greedy tuning, upper-bound reference (#7, #16) |
 
-Please don't hesitate reaching out to the Contest Organizers if you encounter any trouble getting these materials to work.
+All four wrote the report and presentation (#19). Numbers are GitHub issues in this repository.
 
-# Benchmarks
+## AI use
 
-The contest involved twenty-four industrial benchmarks; five were released in advance for participants to test against, and the remaining nineteen were withheld for evaluation. All twenty-four are now public in [`benchmarks/`](./benchmarks/).
+We used AI coding assistants, including Claude Code, to write and refactor code, run experiments
+and draft documentation. Every result in this repository comes from code in this repository run on
+the committed configs; team members reviewed the code and checked the numbers.
 
-**Note on Timeouts:** The timeouts listed below apply strictly to **Track A (Systems)**. For **Track B (Agents)**, a fixed timeout of **10 minutes** is applied to every benchmark to accommodate LLM inference latency.
+## License and credits
 
-| Benchmark Name | \# Nodes | \# Edges | Timeout | Released during contest? |
-| :---- | :---- | :---- | :---- | :---- |
-| [mlsys-2026-1](./benchmarks/mlsys-2026-1.json) | 5 | 9 | 2 second(s) | Yes |
-| [mlsys-2026-2](./benchmarks/mlsys-2026-2.json) | 5 | 7 | 2 second(s) |  |
-| [mlsys-2026-3](./benchmarks/mlsys-2026-3.json) | 4 | 6 | 2 second(s) |  |
-| [mlsys-2026-4](./benchmarks/mlsys-2026-4.json) | 5 | 10 | 2 second(s) |  |
-| [mlsys-2026-5](./benchmarks/mlsys-2026-5.json) | 19 | 34 | 5 second(s) | Yes |
-| [mlsys-2026-6](./benchmarks/mlsys-2026-6.json) | 17 | 29 | 5 second(s) |  |
-| [mlsys-2026-7](./benchmarks/mlsys-2026-7.json) | 15 | 21 | 5 second(s) |  |
-| [mlsys-2026-8](./benchmarks/mlsys-2026-8.json) | 20 | 37 | 5 second(s) |  |
-| [mlsys-2026-9](./benchmarks/mlsys-2026-9.json) | 32 | 56 | 15 second(s) | Yes |
-| [mlsys-2026-10](./benchmarks/mlsys-2026-10.json) | 28 | 47 | 15 seconds(s) |  |
-| [mlsys-2026-11](./benchmarks/mlsys-2026-11.json) | 26 | 38 | 15 seconds(s) |  |
-| [mlsys-2026-12](./benchmarks/mlsys-2026-12.json) | 31 | 46 | 15 seconds(s) |  |
-| [mlsys-2026-13](./benchmarks/mlsys-2026-13.json) | 63 | 126 | 30 seconds(s) | Yes |
-| [mlsys-2026-14](./benchmarks/mlsys-2026-14.json) | 63 | 96 | 30 seconds(s) |  |
-| [mlsys-2026-15](./benchmarks/mlsys-2026-15.json) | 61 | 97 | 30 seconds(s) |  |
-| [mlsys-2026-16](./benchmarks/mlsys-2026-16.json) | 63 | 85 | 30 seconds(s) |  |
-| [mlsys-2026-17](./benchmarks/mlsys-2026-17.json) | 103 | 198 | 60 seconds(s) | Yes |
-| [mlsys-2026-18](./benchmarks/mlsys-2026-18.json) | 96 | 176 | 60 seconds(s) |  |
-| [mlsys-2026-19](./benchmarks/mlsys-2026-19.json) | 103 | 154 | 60 seconds(s) |  |
-| [mlsys-2026-20](./benchmarks/mlsys-2026-20.json) | 103 | 178 | 60 seconds(s) |  |
-| [mlsys-2026-21](./benchmarks/mlsys-2026-21.json) | 152 | 280 | 120 seconds(s) |  |
-| [mlsys-2026-22](./benchmarks/mlsys-2026-22.json) | 150 | 240 | 120 seconds(s) |  |
-| [mlsys-2026-23](./benchmarks/mlsys-2026-23.json) | 121 | 186 | 120 seconds(s) |  |
-| [mlsys-2026-24](./benchmarks/mlsys-2026-24.json) | 112 | 192 | 120 seconds(s) |  |
-
-All twenty-four benchmarks (released-at-launch + previously-withheld) are now public in [`benchmarks/`](./benchmarks/). Each benchmark also has a `mermaid/` companion diagram for quick visualization.
-
-# Evaluation and Scoring
-
-The contest organizers will execute each team's binary across the nineteen withheld benchmarks on a dedicated 8-core Linux workstation with 32GB of RAM. Rankings will be established by calculating the total number of points per team, where points are derived by normalizing cost values against the best submitted solution.
-
-For example, assume the following raw costs:
-
-| Team | Benchmark X | Benchmark Y | Benchmark Z |
-| :---- | :---- | :---- | :---- |
-| Team A | cost: 100 | cost: 500 | cost: 800 |
-| Team B | cost: 300 | cost: 200 | cost: 900 |
-| Team C | cost: 600 | cost: 700 | cost: 400 |
-| Min. Team Cost | cost: 100 | cost: 200 | cost: 400 |
-
-The points that a team earns for a particular benchmark is then equal to min\_team\_cost / team\_cost
-
-| Team | Benchmark X | Benchmark Y | Benchmark Z | Total Points | Ranking |
-| :---- | :---- | :---- | :---- | :---- | :---- |
-| Team A | 1.000 points | 0.400 points | 0.500 points | 1.900 points | First Place 🥇 |
-| Team B | 0.333 points | 1.000 points | 0.444 points | 1.778 points | Second Place 🥈 |
-| Team C | 0.167 points | 0.286 points | 1.000 points | 1.452 points | Third Place 🥉 |
-
-# Prizes and Awards
-
-Thanks to our sponsor Google, we are offering a $50,000 Total Prize Pool, split evenly between the two tracks to encourage diversity in approaches.
-
-| Track | Gold (1st) | Silver (2nd) | Bronze (3rd) | Special Innovation Award |
-| :---- | :---- | :---- | :---- | :---- |
-| Track A: Systems | $10,000 | $7,500 | $5,000 | $2,500 |
-| Track B: Agents | $10,000 | $7,500 | $5,000 | $2,500 |
-
-Award Rules:
-
-1. Open Source: To be eligible for cash prizes, winning teams must open-source their solution (code or agent prompts) under an MIT/Apache 2.0 license within 2 months of the award.  
-2. One Prize Per Team: A single team can compete in both tracks but may only claim the highest monetary prize earned across tracks (the unclaimed prize passes to the next rank).  
-3. Agent Reproducibility: For Track B, the organizers will re-run your agent 3 times. The median score will be used to mitigate non-deterministic LLM outputs.
-
-# Presentations
-
-Teams who win the gold awards will be invited to present a \~10 minute informal overview of their approach at a special session held during the conference days. Presentations will be linked from the main MLSys competition website.
-
-# Contest Eligibility
-
-All are welcome to participate in the contest \-- including teams from academia, industry, and elsewhere \-- with the exception of the Contest Organizers and employees of the Contest Sponsor. Individuals are prohibited from participating in multiple teams. In order to be eligible for prizes, contestants must commit to releasing an open-source version of their implementation 1 month after winning (allowing teams sufficient time to write & submit papers detailing their approach).
-
-# Frequently Asked Questions
-
-To raise a question, please create an issue in this repository, or feel free to reach out to the contest organizers directly.
-
-# Reference Materials
-
-[ASPLOS 2025 contest track](https://github.com/asplos-contest/2025/blob/main/IOPDDL.md), which is a prequel of this problem.   
-[Tensor processing primitives: a programming abstraction for efficiency and portability in deep learning workloads (2021)](https://dl.acm.org/doi/pdf/10.1145/3458817.3476206)  
-[Apollo: Automatic Partition-based Operator Fusion through Layer by Layer Optimization (2022)](https://proceedings.mlsys.org/paper_files/paper/2022/file/e175e8a86d28d935be4f43719651f86d-Paper.pdf)  
-[Optimus: An Operator Fusion Framework for Deep Neural Networks (2022)](https://dl.acm.org/doi/pdf/10.1145/3520142)  
-[FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness (2022](https://openreview.net/pdf?id=H4DqfPSibmx)  
-[Operator Fusion in XLA: Analysis and Evaluation (2023)](https://arxiv.org/pdf/2301.13062)  
-[How Much Can We Gain From Tensor Kernel Fusion on GPUs? (2024)](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10551817)
-
-# Contest Organizers
-
-Yarong Mu ([ymu@google.com](mailto:ymu@google.com)) & Weiren Yu ([weirenyu@google.com](mailto:weirenyu@google.com))
-
-# Contest Sponsor
-
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/500px-Google_2015_logo.svg.png" width="120">
+Apache 2.0 ([LICENSE](LICENSE)), inherited from the contest repository. The evaluator backend is
+built from the pinned [VNRC submission](https://github.com/huawei-csl/mlsys-2026-graph-scheduling-vnrc-submission)
+and M5 ports [Team Vinci's solver](https://github.com/wenqi-deng/mlsys-2026-graph-scheduler)
+(Apache 2.0); both are fetched at pinned commits by the setup scripts, not vendored.

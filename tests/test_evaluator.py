@@ -31,7 +31,7 @@ def plan(groups=None, retain=None):
 
 
 def official_examples():
-    text = (ROOT / "PROBLEM.md").read_text().split("## Examples", 1)[1]
+    text = (ROOT / "docs" / "contest" / "PROBLEM.md").read_text().split("## Examples", 1)[1]
     problem, label = None, ""
     for match in re.finditer(r"^### (Example[^\n]+)|^#### (Strategy[^\n]+)|```json\s*\n(.*?)```",
                              text, re.M | re.S):
@@ -248,7 +248,7 @@ class EvaluatorTests(unittest.TestCase):
     def test_cli_distinguishes_backend_failure_from_invalid_action(self):
         from evaluator.__main__ import main
         output = io.StringIO()
-        with patch("sys.argv", ["evaluator", str(ROOT / "example_problem.json")]), \
+        with patch("sys.argv", ["evaluator", str(ROOT / "docs" / "contest" / "example_problem.json")]), \
              patch("evaluator.__main__.Evaluator", side_effect=RuntimeError("backend failure")), \
              contextlib.redirect_stdout(output):
             self.assertEqual(main(), 1)
@@ -306,7 +306,7 @@ class EvaluatorTests(unittest.TestCase):
             json.dumps(result, allow_nan=False)
 
     def test_cli_machine_readable_success_and_failure(self):
-        problem = ROOT / "example_problem.json"
+        problem = ROOT / "docs" / "contest" / "example_problem.json"
         good = subprocess.run([sys.executable, "-m", "evaluator", str(problem)],
                               cwd=ROOT, text=True, capture_output=True)
         self.assertEqual(good.returncode, 0, good.stderr + good.stdout)

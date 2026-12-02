@@ -66,7 +66,7 @@ calls/op.
 ## Held-out results (experiments runner, cap 8 × ops)
 
 All 3,528 rows are valid, and no capped method went over the cap. The full runner output is
-[runner_tables.md](runner_tables.md) and the raw rows are [results.jsonl](results.jsonl). Note that the
+[../main/tables.md](../main/tables.md) and the raw rows are [../main/results.jsonl](../main/results.jsonl). Note that the
 runner's tables use M2 as the reference. The tables below use latency ÷ **M0 default** on the same
 graph (the report's Table 2 convention).
 
@@ -136,6 +136,6 @@ uv run --group rl python -m experiments                    # all methods in expe
 ```
 
 The runner is sequential. For these results it was split into per-(split, method, graph-chunk) configs
-run in parallel on 12 cores, then the rows were merged into one `results.jsonl` in the runner's order,
+run in parallel on 12 cores, then the rows were merged into one `docs/results/main/results.jsonl` in the runner's order,
 and the tables were re-rendered with the plain runner (it resumes, so it only re-renders). Each row
 depends only on its graph, method, settings and seed, not on run order.

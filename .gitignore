@@ -22,3 +22,11 @@ __pycache__/
 
 # uv
 .venv/
+
+# Course deliverables and local working folders (kept out of the repo on purpose)
+/final-report/
+/final-report-figures/
+/epic-update/
+/giang-handoff/
+/CIS4930_*
+~$*

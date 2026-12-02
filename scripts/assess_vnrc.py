@@ -69,7 +69,7 @@ class Assessment:
                     result=result, non_json_stdout=bool(p.stdout.strip()) and result is None)
 
     def examples(self):
-        text = (ROOT / "PROBLEM.md").read_text().split("## Examples", 1)[1]
+        text = (ROOT / "docs" / "contest" / "PROBLEM.md").read_text().split("## Examples", 1)[1]
         current, example, strategy, rows = None, "", "", []
         for match in re.finditer(r"^### (Example[^\n]+)|^#### (Strategy[^\n]+)|```json\s*\n(.*?)```",
                                  text, re.M | re.S):

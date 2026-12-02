@@ -10,7 +10,7 @@ from scheduling.beam import beam_search, original_settings
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = json.loads((ROOT / "tests/fixtures/sample_graph.json").read_text())
 
-# Example 3 of the contest problem (PROBLEM.md): a diamond of three pointwise ops.
+# Example 3 of the contest problem (docs/contest/PROBLEM.md): a diamond of three pointwise ops.
 EXAMPLE3 = dict(widths=[128] * 4, heights=[128] * 4, inputs=[[0], [1], [1, 2]], outputs=[[1], [2], [3]],
                 base_costs=[1500] * 3, op_types=["Pointwise"] * 3, fast_memory_capacity=50000,
                 slow_memory_bandwidth=10, native_granularity=[128, 128])
