@@ -68,7 +68,7 @@ class ExperimentTests(unittest.TestCase):
         cap = 8 * len(problem["op_types"])
         with Evaluator(problem) as evaluator:
             baseline = evaluator.baseline()["schedule"]
-        names = ["default", "greedy"]
+        names = ["default", "random", "greedy"]
         try:
             import torch  # noqa: F401  (M4 needs the optional `rl` group)
             names.append("rl")
@@ -81,6 +81,20 @@ class ExperimentTests(unittest.TestCase):
                 self.assertEqual(check_rules(problem, result["schedule"], baseline), [])
                 with Evaluator(problem) as evaluator:
                     self.assertTrue(evaluator.evaluate(result["schedule"])["valid"])
+
+    def test_upper_bound_uses_its_larger_cap_and_beats_the_methods(self):
+        from scheduling import check_rules
+        from evaluator import Evaluator
+        problem = json.loads(Path("tests/fixtures/sample_graph.json").read_text())["problem"]
+        cap = 8 * len(problem["op_types"])
+        result = METHODS["upper_bound"](problem, cap, 0)
+        self.assertLessEqual(result["calls"], 10 * cap)
+        with Evaluator(problem) as evaluator:
+            baseline = evaluator.baseline()["schedule"]
+            latency = lambda r: evaluator.evaluate(r["schedule"])["total_latency"]
+            self.assertEqual(check_rules(problem, result["schedule"], baseline), [])
+            for name in ("default", "random", "greedy"):
+                self.assertLessEqual(latency(result), latency(METHODS[name](problem, cap, 0)))
 
     @patch.dict(METHODS, halved=halved)
     def test_a_method_can_run_on_some_splits_only(self):
