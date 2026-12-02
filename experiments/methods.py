@@ -2,7 +2,10 @@ from functools import lru_cache
 
 from evaluator import Evaluator
 from scheduling import CountedEvaluator
+from scheduling.beam import beam_search
 from scheduling.greedy import greedy as greedy_pass
+
+UNCAPPED = 10**12
 
 
 def _plain(schedule):
@@ -37,4 +40,16 @@ def rl(problem, cap, seed, run="m4merge-seed{seed}", safe=True):
     return dict(schedule=_plain(result["schedule"]), calls=result["calls"])
 
 
-METHODS = dict(default=default, greedy=greedy, rl=rl)
+def beam(problem, cap, seed, uncapped=False, **settings):
+    """M5: the Track A winner's beam search, ported (scheduling/beam.py, #24). Deterministic, so seed is unused.
+
+    settings: beam_width and candidate_limit (the two knobs tuned under the cap;
+    omitted = their original size-dependent values), or any other original
+    setting by name. uncapped=True ignores the cap: the reference row only.
+    """
+    with Evaluator(problem) as evaluator:
+        result = beam_search(problem, CountedEvaluator(evaluator, UNCAPPED if uncapped else cap), **settings)
+    return dict(schedule=_plain(result["schedule"]), calls=result["calls"])
+
+
+METHODS = dict(default=default, greedy=greedy, rl=rl, beam=beam)

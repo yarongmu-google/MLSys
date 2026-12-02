@@ -54,7 +54,14 @@ A method is a function in `experiments/methods.py`, registered in `METHODS`:
 where `calls` is the number of evaluator calls it made. The runner times it and
 re-scores the schedule itself. A method with offline training adds
 `"training": {"wall_s": ..., "calls": ...}` to its config entry for the
-break-even table.
+break-even table. A method entry may also list its own `"splits"` (a subset of
+the config's), for example a reference row that runs only on `official`.
+
+**M5** (`beam` in `METHODS`) is a Python port of the Track A winner's beam search
+([scheduling/beam.py](scheduling/beam.py), #24). It scores every candidate through
+the shared counter. Its sanity check against the winner's own binary and its tuning
+under the cap are in [docs/results/m5](docs/results/m5/README.md); they need
+`python3 scripts/setup_vinci.py` once.
 
 ## RL notebook
 

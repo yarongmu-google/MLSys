@@ -22,6 +22,9 @@ def load_config(path):
         raise ValueError(f"reference {config['reference']!r} is not a configured method")
     if empty := [m["name"] for m in config["methods"] if not m["seeds"]]:
         raise ValueError(f"methods without seeds: {empty}")
+    # A method may run on only some of the config's splits (e.g. a reference row).
+    if outside := [m["name"] for m in config["methods"] if not set(m.get("splits", config["splits"])) <= set(config["splits"])]:
+        raise ValueError(f"method splits must be among the config's splits: {outside}")
     return config
 
 
@@ -62,6 +65,8 @@ def run(config, output):
                 pressure = memory_pressure(problem)
                 cap = config["calls_per_op"] * operations
                 for method in config["methods"]:
+                    if split not in method.get("splits", config["splits"]):
+                        continue
                     for seed in method["seeds"]:
                         row = dict(split=split, path=path, method=method["name"], seed=seed)
                         if _key(row) in done:
