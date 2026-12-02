@@ -60,13 +60,23 @@ Changes for this project:
      before the limit. And where their code throws when no candidate in any
      state can be placed, this one keeps going down the lists until one can.
      Neither matters at their default limit of 48 on our tuning graphs.
+
+Option (not in their submission): matmul_chains=True turns their commented-out
+MatMul + pointwise chain back on (a MatMul extended by linear pointwise ops, up
+to `max_chain_len`, generated with the other linear candidates). Its tile search
+is the one they use for a single MatMul: (w, h) by area, largest first, the
+largest k that fits, and the fastest choice within the first area that fits.
+Their evaluator has a separate path for these chains that tries every (w, h)
+and k; under the cap that path spends the budget before the search finishes,
+so it is not used. Off by default, so `beam` is the faithful port; the runner
+registers the option as its own row ("M5 + MatMul chains").
 """
 from dataclasses import dataclass
 import math
 import time
 
 BUDGET_EXHAUSTED = "budget_exhausted"   # the code scheduling.counter returns past the cap
-SINGLE, CHAIN, CONE, RECOMPUTE = 0, 1, 3, 4   # their CandidateType values
+SINGLE, CHAIN, MATMUL_CHAIN, CONE, RECOMPUTE = 0, 1, 2, 3, 4   # their CandidateType values
 
 ORIGINAL = dict(beam_width=8, candidate_limit=48, max_candidate_ops=6, max_chain_len=16,
                 max_recompute_depth=2, max_retained_outputs=2, max_search_steps=512)
@@ -181,7 +191,8 @@ class BeamSearch:
     filter_before_limit = True   # change 5; their code applies the resident check after the limit
     rescue = True                # change 5; their code throws when no candidate can be placed
 
-    def __init__(self, problem, counter, settings, traversal="raster"):
+    def __init__(self, problem, counter, settings, traversal="raster", matmul_chains=False):
+        self.matmul_chains = matmul_chains
         self.g = _Graph(problem)
         self.p, self.counter, self.cfg, self.traversal = problem, counter, settings, traversal
         baseline = counter.evaluator.baseline()["schedule"]
@@ -233,8 +244,9 @@ class BeamSearch:
                 continue
             ops = [op]
             out.append(_Candidate(SINGLE, op, (op,), False))
-            if g.matmul[op]:
+            if g.matmul[op] and not self.matmul_chains:
                 continue
+            kind = MATMUL_CHAIN if g.matmul[op] else CHAIN
             while len(ops) < self.cfg["max_chain_len"]:
                 tail = ops[-1]
                 if len(g.succ[tail]) != 1:
@@ -243,7 +255,7 @@ class BeamSearch:
                 if not self._extendable(st, ops, nxt):
                     break
                 ops.append(nxt)
-                out.append(_Candidate(CHAIN, nxt, tuple(ops), False))
+                out.append(_Candidate(kind, nxt, tuple(ops), False))
         return out
 
     def _extendable(self, st, ops, nxt):
@@ -462,7 +474,7 @@ class BeamSearch:
             k_choices = _halvings(min([max(1, native_w)] + [g.inner_dim(op) for op in cand.ops if g.matmul[op]]))
         single_matmul = len(cand.ops) == 1 and has_matmul
         best, area = None, None
-        if single_matmul or not has_matmul:
+        if single_matmul or not has_matmul or cand.kind == MATMUL_CHAIN:
             for w, h in spatial:
                 if area is not None and w * h != area and best is not None:
                     return best
@@ -475,7 +487,7 @@ class BeamSearch:
                         best = found
                     break                      # the first feasible k is the largest
             return best
-        for w, h in spatial:                   # mixed candidates: never generated
+        for w, h in spatial:                   # other mixed candidates: never generated
             for k in k_choices:
                 found = self.at_granularity(st, cand, (w, h, k), boundary, has_matmul)
                 if found is not None and (best is None or found[0] < best[0]):
@@ -537,13 +549,15 @@ class BeamSearch:
         return complete, stuck, steps
 
 
-def beam_search(problem, counter, *, beam_width=None, candidate_limit=None, traversal="raster", **overrides):
+def beam_search(problem, counter, *, beam_width=None, candidate_limit=None, traversal="raster",
+                matmul_chains=False, **overrides):
     """Run M5 through `counter` (a CountedEvaluator). Returns a result dict.
 
     beam_width, candidate_limit: the two knobs tuned under the cap (None keeps the
     original size-dependent value). Other original settings can be overridden by
     name (max_candidate_ops, max_chain_len, max_recompute_depth,
-    max_retained_outputs, max_search_steps).
+    max_retained_outputs, max_search_steps). matmul_chains: see the module
+    docstring (off = their submission).
     """
     settings = original_settings(len(problem["op_types"]))
     for name, value in dict(overrides, beam_width=beam_width, candidate_limit=candidate_limit).items():
@@ -557,7 +571,9 @@ def beam_search(problem, counter, *, beam_width=None, candidate_limit=None, trav
     if traversal not in ("raster", "snake"):
         raise ValueError('traversal must be "raster" or "snake"')
     started = time.perf_counter()
-    search = BeamSearch(problem, counter, settings, traversal)
+    if type(matmul_chains) is not bool:
+        raise ValueError("matmul_chains must be True or False")
+    search = BeamSearch(problem, counter, settings, traversal, matmul_chains)
     complete, stuck, exhausted = None, False, False
     try:
         complete, stuck, steps = search.run()
@@ -572,5 +588,7 @@ def beam_search(problem, counter, *, beam_width=None, candidate_limit=None, trav
                 recomputed_ops=sum(len(g) for g in schedule["subgraphs"]) - len(problem["op_types"]),
                 retained=sum(len(r) for r in schedule["tensors_to_retain"]),
                 invalid_codes=search.invalid_codes, completion_failures=search.completion_failures,
-                stranding_cones=search.stranding_cones, settings=dict(settings, traversal=traversal),
+                stranding_cones=search.stranding_cones,
+                matmul_groups=sum(len(g) > 1 and any(search.g.matmul[op] for op in g) for g in schedule["subgraphs"]),
+                settings=dict(settings, traversal=traversal, matmul_chains=matmul_chains),
                 seconds=time.perf_counter() - started, **counter.summary())

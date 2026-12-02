@@ -10,6 +10,7 @@
      "settings": {"run": "m4merge-seed{seed}", "safe": true},
      "training": {"wall_s": 655, "calls": 536787}},
     {"name": "M5 beam", "method": "beam", "seeds": [0], "settings": {"beam_width": 1, "candidate_limit": 1}},
+    {"name": "M5 + MatMul chains", "method": "beam", "seeds": [0], "settings": {"beam_width": 1, "candidate_limit": 1, "matmul_chains": true}},
     {"name": "M5 original, uncapped (reference)", "method": "beam", "seeds": [0], "settings": {"uncapped": true},
      "splits": ["official"]}
   ]

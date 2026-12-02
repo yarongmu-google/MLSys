@@ -61,7 +61,8 @@ the config's), for example a reference row that runs only on `official`.
 ([scheduling/beam.py](scheduling/beam.py), #24). It scores every candidate through
 the shared counter. Its sanity check against the winner's own binary and its tuning
 under the cap are in [docs/results/m5](docs/results/m5/README.md); they need
-`python3 scripts/setup_vinci.py` once.
+`python3 scripts/setup_vinci.py` once. `matmul_chains=True` adds the MatMul + pointwise chain
+the winner left commented out (the "M5 + MatMul chains" row; section 6 there).
 
 ## RL notebook
 
