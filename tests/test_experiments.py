@@ -96,6 +96,20 @@ class ExperimentTests(unittest.TestCase):
             for name in ("default", "random", "greedy"):
                 self.assertLessEqual(latency(result), latency(METHODS[name](problem, cap, 0)))
 
+    @patch.dict(METHODS, halved=halved)
+    def test_a_method_can_run_on_some_splits_only(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            write_dataset(root / "dataset", 3, COUNTS)
+            config = self.config(root, methods=[dict(name="M0", method="default", seeds=[0]),
+                                                dict(name="ref", method="halved", seeds=[0], splits=["official"])])
+            rows = run(config, root / "results")
+            self.assertEqual({row["split"] for row in rows if row["method"] == "ref"}, {"official"})
+            self.assertEqual(sum(row["method"] == "ref" for row in rows), 19)
+            self.assertEqual(sum(row["method"] == "M0" for row in rows), 19 + 12)
+            with self.assertRaisesRegex(ValueError, "method splits"):
+                self.config(root, methods=[dict(name="M0", method="default", seeds=[0], splits=["train"])])
+
     def test_training_and_tuning_splits_are_rejected(self):
         with TemporaryDirectory() as temporary:
             for split in ("train", "validation", "released"):

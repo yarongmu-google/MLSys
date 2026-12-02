@@ -1,0 +1,13 @@
+{
+  "dataset": "build/synthetic",
+  "splits": ["official", "test", "transfer", "hardware"],
+  "calls_per_op": 8,
+  "reference": "M0 default",
+  "methods": [
+    {"name": "M0 default", "method": "default", "seeds": [0]},
+    {"name": "M2 tuned greedy", "method": "greedy", "seeds": [0], "settings": {"shortlist": 3}},
+    {"name": "M5 beam", "method": "beam", "seeds": [0], "settings": {"beam_width": 1, "candidate_limit": 1}},
+    {"name": "M5 + MatMul chains", "method": "beam", "seeds": [0], "settings": {"beam_width": 1, "candidate_limit": 1, "matmul_chains": true}},
+    {"name": "M5 original, uncapped (reference)", "method": "beam", "seeds": [0], "settings": {"uncapped": true}, "splits": ["official"]}
+  ]
+}
