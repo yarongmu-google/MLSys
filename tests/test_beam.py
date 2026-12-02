@@ -23,6 +23,11 @@ GRID = dict(widths=[256, 256], heights=[256, 256], inputs=[[0]], outputs=[[1]], 
             op_types=["Pointwise"], fast_memory_capacity=50000, slow_memory_bandwidth=10,
             native_granularity=[128, 128])
 
+# A MatMul followed by two pointwise ops: 0 = MatMul(t0, t1) -> t2, 1 = op(t2) -> t3, 2 = op(t3) -> t4.
+MATMUL_CHAIN = dict(widths=[128] * 5, heights=[128] * 5, inputs=[[0, 1], [2], [3]], outputs=[[2], [3], [4]],
+                    base_costs=[100, 10, 10], op_types=["MatMul", "Pointwise", "Pointwise"],
+                    fast_memory_capacity=70000, slow_memory_bandwidth=10, native_granularity=[128, 128])
+
 
 def schedule(groups, retain, tiles=None, **extra):
     return dict(subgraphs=groups, granularities=tiles or [[128, 128, 1]] * len(groups),
@@ -132,6 +137,26 @@ class BeamTests(unittest.TestCase):
             self.assertTrue(ev.evaluate(result["schedule"])["valid"])
         self.assertLess(result["latency"], 4638.4)    # beats the example's best strategy (C)
         self.assertEqual(result["schedule"]["subgraphs"], [[0, 1, 2]])
+
+    def test_matmul_chains_are_off_by_default(self):
+        with Evaluator(MATMUL_CHAIN) as ev:
+            # Without retention, the only way to keep t2 out of slow memory is to fuse the MatMul.
+            plain = beam_search(MATMUL_CHAIN, CountedEvaluator(ev, 10**9), max_retained_outputs=0)
+            chained = beam_search(MATMUL_CHAIN, CountedEvaluator(ev, 10**9), max_retained_outputs=0,
+                                  matmul_chains=True)
+            self.assertTrue(ev.evaluate(chained["schedule"])["valid"])
+        self.assertEqual(plain["matmul_groups"], 0)
+        self.assertFalse(plain["settings"]["matmul_chains"])
+        self.assertEqual(chained["matmul_groups"], 1)
+        self.assertEqual(chained["schedule"]["subgraphs"], [[0, 1, 2]])
+        self.assertLess(chained["latency"], plain["latency"])
+
+    def test_matmul_chains_stay_under_the_cap(self):
+        cap = default_cap(self.problem)
+        result = self.run_beam(cap=cap, beam_width=1, candidate_limit=1, matmul_chains=True)
+        self.assertTrue(result["settings"]["matmul_chains"])
+        with self.assertRaises(ValueError):
+            beam_search(self.problem, CountedEvaluator(self.ev, 10), matmul_chains="yes")
 
     def test_original_settings_follow_graph_size(self):
         self.assertEqual(original_settings(50)["beam_width"], 8)

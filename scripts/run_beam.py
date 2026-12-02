@@ -3,6 +3,7 @@
     python3 scripts/setup_vinci.py                    # once: their binary + simulator bridge
     python3 scripts/run_beam.py sanity                # uncapped, released benchmarks
     python3 scripts/run_beam.py tune --jobs 8         # capped grid, validation + released
+    python3 scripts/run_beam.py tune --jobs 8 --matmul-chains   # the same grid for M5 + MatMul chains
 
 sanity: on the 5 released benchmarks (1, 5, 9, 13, 17), without a cap:
   binary       their own solver: its latency under their simulator and under ours
@@ -14,7 +15,8 @@ sanity: on the 5 released benchmarks (1, 5, 9, 13, 17), without a cap:
 tune: beam_width x candidate_limit at the shared cap (8 x ops) on the validation
 split and the released benchmarks; records every setting tried and its calls.
 
-Writes docs/results/m5/sanity.json and docs/results/m5/tuning.json.
+Writes docs/results/m5/sanity.json and docs/results/m5/tuning.json
+(tuning-matmul-chains.json with --matmul-chains).
 """
 import argparse
 import ctypes
@@ -200,13 +202,14 @@ def sanity(tie_orders):
 # --- tune --------------------------------------------------------------------
 
 def tune_graph(job):
-    (path, family, problem), calls_per_op = job
+    (path, family, problem), calls_per_op, matmul_chains = job
     ops = len(problem["op_types"])
     rows = []
     with Evaluator(problem) as ev:
         for beam in (None, *BEAMS):
             for limit in ((None,) if beam is None else LIMITS):
-                r = beam_search(problem, CountedEvaluator(ev, calls_per_op * ops), beam_width=beam, candidate_limit=limit)
+                r = beam_search(problem, CountedEvaluator(ev, calls_per_op * ops), beam_width=beam, candidate_limit=limit,
+                                matmul_chains=matmul_chains)
                 assert ev.evaluate(r["schedule"])["valid"], (path, beam, limit)
                 rows.append(dict(setting="original" if beam is None else f"beam {beam} x {limit}", beam_width=beam,
                                  candidate_limit=limit, path=path, ops=ops,
@@ -217,9 +220,9 @@ def tune_graph(job):
     return rows
 
 
-def tune(jobs, calls_per_op, limit):
+def tune(jobs, calls_per_op, limit, matmul_chains=False):
     graphs = list(problems(ROOT / "build/synthetic", "validation"))[:limit] + list(problems(ROOT, RELEASED))
-    work = [(graph, calls_per_op) for graph in graphs]
+    work = [(graph, calls_per_op, matmul_chains) for graph in graphs]
     if jobs > 1:
         with Pool(jobs) as pool:
             rows = [row for graph_rows in pool.imap(tune_graph, work) for row in graph_rows]
@@ -245,8 +248,9 @@ def tune(jobs, calls_per_op, limit):
                             calls_spent=sum(r["calls"] for r in group)))
     chosen = min((s for s in summary if s["beam_width"] is not None), key=lambda s: (s["ratio"], s["calls_per_op"]))
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "tuning.json").write_text(json.dumps(dict(
-        calls_per_op=calls_per_op, graphs=len(graphs), chosen=chosen["setting"],
+    out = OUT / ("tuning-matmul-chains.json" if matmul_chains else "tuning.json")
+    out.write_text(json.dumps(dict(
+        calls_per_op=calls_per_op, matmul_chains=matmul_chains, graphs=len(graphs), chosen=chosen["setting"],
         total_calls_spent=sum(r["calls"] for r in rows), summary=summary, rows=rows), indent=1) + "\n")
     print(f"cap = {calls_per_op} x ops, {len(graphs)} graphs (validation + released); ratio = geomean latency / baseline\n")
     print(f"{'setting':<14} {'ratio':>7} {'valid.':>7} {'released':>8} {'worst':>6} {'calls/op':>8} "
@@ -257,7 +261,7 @@ def tune(jobs, calls_per_op, limit):
               f"{s['stuck']:>6.0%} {s['ms_per_graph']:>8.0f}")
     print(f"\nchosen: {chosen['setting']} (lowest geomean ratio, then fewest calls); "
           f"tuning spent {sum(r['calls'] for r in rows):,} evaluator calls")
-    print(f"wrote {(OUT / 'tuning.json').relative_to(ROOT)}")
+    print(f"wrote {out.relative_to(ROOT)}")
 
 
 def main(argv=None):
@@ -269,11 +273,12 @@ def main(argv=None):
     t.add_argument("--jobs", type=int, default=1)
     t.add_argument("--calls-per-op", type=int, default=8)
     t.add_argument("--limit", type=int, default=None, help="only the first N validation graphs")
+    t.add_argument("--matmul-chains", action="store_true", help="tune M5 + MatMul chains instead")
     args = parser.parse_args(argv)
     if args.command == "sanity":
         sanity(args.tie_orders)
     else:
-        tune(args.jobs, args.calls_per_op, args.limit)
+        tune(args.jobs, args.calls_per_op, args.limit, args.matmul_chains)
 
 
 if __name__ == "__main__":

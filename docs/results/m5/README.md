@@ -94,6 +94,29 @@ Per graph, M5 beats M2 on 6 / 29 / 33 / 14 graphs and loses on 12 / 67 / 63 / 72
 - **M5 is cheap.** It uses 0.7–1.0 calls per op, close to M4's frozen pass, against 1.9–2.6 for M2. On the 19 withheld benchmarks it ties M4 (0.835x vs 0.836–0.841x) at a similar budget.
 - Our evaluator's latencies differ from the cost model the contest was won on (section 3), so this is not a claim about how the winning entry scores in the contest.
 
+## 6. M5 + MatMul chains (our extension, 2026-12-02)
+
+Why M5 trails M2: on the tuning graphs M2 drops from 0.766x to 0.909x without fusion, and it forms 1,202 fused groups that contain a MatMul, a kind of group M5 never makes. The winner's code never fuses a MatMul (their MatMul + pointwise chain is commented out in `candidate_generator.cpp`, although their report lists it). Turning it back on with their mixed-candidate tile search (every (w, h) and k) spends the budget: 0.912x, cut by the cap on 86 of 105 tuning graphs.
+
+`matmul_chains=True` (`scheduling/beam.py`, off by default) turns the chain back on and gives it the tile search they use for a single MatMul: (w, h) by area, largest first, the largest k that fits, the fastest choice within the first area that fits. Registered as **M5 + MatMul chains** in `experiments/main.json`. This is not the winner's submission; `M5 beam` stays the faithful port.
+
+**Tuning** (`python3 scripts/run_beam.py tune --jobs 8 --matmul-chains`, `tuning-matmul-chains.json`, same grid, graphs and cap as section 4, 487,261 calls): beam 1 × 1 is again best, **0.7999x** at 0.99 calls per op, finishing on 99% of graphs (M5 1 × 1: 0.8295x; M2: 0.7661x). Wider settings are worse, as in section 4; the original settings give 0.8654x and are cut by the cap on 49% of graphs.
+
+**Held-out, run once** (same command as section 5; the runner kept the existing rows and added 319, all valid, none over the cap). Geometric mean ratio to M0, calls per op in parentheses:
+
+| Split | M2 tuned greedy | M5 beam | **M5 + MatMul chains** | vs M2 per graph: wins / losses, median |
+|---|---|---|---|---|
+| official (19 withheld) | 0.829x (2.41) | 0.835x (0.91) | **0.793x** (0.88) | 6 / 11, 1.011 |
+| test | **0.767x** (2.32) | 0.851x (0.81) | 0.804x (0.87) | 41 / 51, 1.005 |
+| transfer | 0.769x (1.94) | 0.752x (0.70) | **0.719x** (0.73) | 49 / 47, 1.000 |
+| hardware | **0.706x** (2.59) | 0.765x (1.00) | 0.770x (1.49) | 23 / 71, 1.071 |
+
+By family (test + transfer + hardware, geometric mean): M5 + MatMul chains beats M2 on attention (0.788 vs 0.839), pointwise_dag (0.656 vs 0.704) and mixed (0.782 vs 0.785), and trails on fanout (0.763 vs 0.751), residual_mlp (0.740 vs 0.710) and gated_mlp (0.868 vs 0.702).
+
+- **On the 19 withheld benchmarks it is the best method so far** by geometric mean (0.793x vs M2 0.829x and M4 0.836–0.841x), at about a third of M2's calls. M2 still wins on more of those graphs (11 vs 6): the mean comes from a few large wins.
+- **Gated MLP is the remaining gap.** About 30% of M2's MatMul fusions put two or three MatMuls in one group (351 of 1,202 on the tuning graphs); a MatMul + pointwise chain cannot, so M5 + MatMul chains is no better than M5 there.
+- **Hardware split:** under tight memory the chains help little and M2 keeps a clear lead.
+
 ## Reproduce
 
 ```bash
@@ -102,5 +125,6 @@ python3 -m generator --output build/synthetic          # the frozen dataset
 python3 scripts/setup_vinci.py                         # their binary + simulator bridge (sanity only)
 python3 scripts/run_beam.py sanity                     # section 3
 python3 scripts/run_beam.py tune --jobs 8              # section 4
+python3 scripts/run_beam.py tune --jobs 8 --matmul-chains   # section 6
 python3 -m experiments --config docs/results/m5/config.json --output docs/results/m5/heldout   # section 5
 ```
