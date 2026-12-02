@@ -3,6 +3,7 @@ from functools import lru_cache
 from evaluator import Evaluator
 from scheduling import CountedEvaluator
 from scheduling.greedy import greedy as greedy_pass
+from scheduling.random_search import random_search, upper_bound as upper_bound_search
 
 
 def _plain(schedule):
@@ -24,6 +25,23 @@ def greedy(problem, cap, seed, shortlist=3, allowed=None):
     return dict(schedule=_plain(result["schedule"]), calls=result["calls"])
 
 
+def random(problem, cap, seed, check="step", keep=1, retile=1, fuse=1):
+    """M1: seeded random rollouts over the shared moves (scheduling/random_search.py), best valid wins."""
+    with Evaluator(problem) as evaluator:
+        result = random_search(problem, CountedEvaluator(evaluator, cap), seed=seed, check=check,
+                               keep=keep, retile=retile, fuse=fuse)
+    return dict(schedule=_plain(result["schedule"]), calls=result["calls"])
+
+
+def upper_bound(problem, cap, seed, multiplier=10, epsilon=0.1):
+    """Reference ceiling, not a competing method: greedy at every shortlist plus mutation search,
+    with `multiplier` x the common cap. Its calls exceed the cap by design."""
+    with Evaluator(problem) as evaluator:
+        result = upper_bound_search(problem, CountedEvaluator(evaluator, multiplier * cap), seed=seed,
+                                    epsilon=epsilon)
+    return dict(schedule=_plain(result["schedule"]), calls=result["calls"])
+
+
 @lru_cache(maxsize=None)
 def _policy(run):
     from rl_scheduler import load          # torch lives in the optional `rl` dependency group
@@ -37,4 +55,4 @@ def rl(problem, cap, seed, run="m4merge-seed{seed}", safe=True):
     return dict(schedule=_plain(result["schedule"]), calls=result["calls"])
 
 
-METHODS = dict(default=default, greedy=greedy, rl=rl)
+METHODS = dict(default=default, random=random, greedy=greedy, rl=rl, upper_bound=upper_bound)
