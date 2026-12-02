@@ -1,0 +1,252 @@
+[
+ {
+  "benchmark": 1,
+  "ops": 5,
+  "baseline_latency": 419430.4,
+  "binary": {
+   "own_latency": 471500.80000000016,
+   "ours_snake": 1.0,
+   "ours_raster": 1.0,
+   "subgraphs": 5,
+   "retained": 0,
+   "recomputed": 0
+  },
+  "port_their_rules": {
+   "identical": true,
+   "matching_subgraphs": 5,
+   "subgraphs": 5,
+   "own_latency": 471500.80000000016,
+   "own_latency_gap": 0.0,
+   "tie_orders": 20,
+   "gap_min": 0.0,
+   "gap_max": 0.0,
+   "orders_matching_latency": 20,
+   "orders_identical": 20,
+   "orders_same_subgraphs": 20
+  },
+  "m5_snake": {
+   "ratio": 1.0,
+   "calls": 3,
+   "invalid": 0,
+   "subgraphs": 5,
+   "retained": 0,
+   "recomputed_ops": 0,
+   "seconds": 0.001406498999998007,
+   "stranding_cones": 0
+  },
+  "m5_raster": {
+   "ratio": 1.0,
+   "calls": 0,
+   "invalid": 0,
+   "subgraphs": 5,
+   "retained": 0,
+   "recomputed_ops": 0,
+   "seconds": 0.0004666000000099757,
+   "stranding_cones": 0
+  },
+  "m2_k3_cap8": {
+   "ratio": 0.875,
+   "calls": 15
+  }
+ },
+ {
+  "benchmark": 5,
+  "ops": 19,
+  "baseline_latency": 1336516.266666666,
+  "binary": {
+   "own_latency": 961194.6666666662,
+   "ours_snake": 0.7191791754723129,
+   "ours_raster": 0.7191791754723129,
+   "subgraphs": 16,
+   "retained": 0,
+   "recomputed": 0
+  },
+  "port_their_rules": {
+   "identical": false,
+   "matching_subgraphs": 0,
+   "subgraphs": 14,
+   "own_latency": 926242.1333333328,
+   "own_latency_gap": -0.036363636363636376,
+   "tie_orders": 20,
+   "gap_min": -0.036363636363636376,
+   "gap_max": -1.1102230246251565e-16,
+   "orders_matching_latency": 12,
+   "orders_identical": 0,
+   "orders_same_subgraphs": 3
+  },
+  "m5_snake": {
+   "ratio": 0.6930272054551377,
+   "calls": 920,
+   "invalid": 536,
+   "subgraphs": 14,
+   "retained": 0,
+   "recomputed_ops": 0,
+   "seconds": 0.8642026790000017,
+   "stranding_cones": 0
+  },
+  "m5_raster": {
+   "ratio": 0.6930272054551377,
+   "calls": 920,
+   "invalid": 536,
+   "subgraphs": 14,
+   "retained": 0,
+   "recomputed_ops": 0,
+   "seconds": 0.7790513810000022,
+   "stranding_cones": 0
+  },
+  "m2_k3_cap8": {
+   "ratio": 0.7453311454894879,
+   "calls": 42
+  }
+ },
+ {
+  "benchmark": 9,
+  "ops": 32,
+  "baseline_latency": 48318382.08,
+  "binary": {
+   "own_latency": 167530987.51999998,
+   "ours_snake": 1.0,
+   "ours_raster": 1.0,
+   "subgraphs": 32,
+   "retained": 0,
+   "recomputed": 0
+  },
+  "port_their_rules": {
+   "identical": true,
+   "matching_subgraphs": 32,
+   "subgraphs": 32,
+   "own_latency": 167530987.51999998,
+   "own_latency_gap": 0.0,
+   "tie_orders": 20,
+   "gap_min": 0.0,
+   "gap_max": 0.0,
+   "orders_matching_latency": 20,
+   "orders_identical": 20,
+   "orders_same_subgraphs": 20
+  },
+  "m5_snake": {
+   "ratio": 1.0,
+   "calls": 16,
+   "invalid": 0,
+   "subgraphs": 32,
+   "retained": 0,
+   "recomputed_ops": 0,
+   "seconds": 0.060710114999992015,
+   "stranding_cones": 0
+  },
+  "m5_raster": {
+   "ratio": 1.0,
+   "calls": 0,
+   "invalid": 0,
+   "subgraphs": 32,
+   "retained": 0,
+   "recomputed_ops": 0,
+   "seconds": 0.00877000199999145,
+   "stranding_cones": 0
+  },
+  "m2_k3_cap8": {
+   "ratio": 0.9305555555555555,
+   "calls": 80
+  }
+ },
+ {
+  "benchmark": 13,
+  "ops": 63,
+  "baseline_latency": 22165913.599999968,
+  "binary": {
+   "own_latency": 166408847.36,
+   "ours_snake": 0.9997339049449336,
+   "ours_raster": 0.9997339049449336,
+   "subgraphs": 60,
+   "retained": 6,
+   "recomputed": 0
+  },
+  "port_their_rules": {
+   "identical": false,
+   "matching_subgraphs": 1,
+   "subgraphs": 62,
+   "own_latency": 166414090.24,
+   "own_latency_gap": 3.1506017156957e-05,
+   "tie_orders": 20,
+   "gap_min": -1.5753008578145433e-05,
+   "gap_max": -3.938252143953491e-06,
+   "orders_matching_latency": 0,
+   "orders_identical": 0,
+   "orders_same_subgraphs": 0
+  },
+  "m5_snake": {
+   "ratio": 0.7497819498854322,
+   "calls": 2244,
+   "invalid": 101,
+   "subgraphs": 63,
+   "retained": 31,
+   "recomputed_ops": 0,
+   "seconds": 2.673030127000004,
+   "stranding_cones": 0
+  },
+  "m5_raster": {
+   "ratio": 0.7497819498854322,
+   "calls": 2018,
+   "invalid": 101,
+   "subgraphs": 63,
+   "retained": 31,
+   "recomputed_ops": 0,
+   "seconds": 2.3236982359999843,
+   "stranding_cones": 0
+  },
+  "m2_k3_cap8": {
+   "ratio": 0.5454505137112872,
+   "calls": 158
+  }
+ },
+ {
+  "benchmark": 17,
+  "ops": 103,
+  "baseline_latency": 5081850.880000006,
+  "binary": {
+   "own_latency": 46386493.44,
+   "ours_snake": 0.9891068350277905,
+   "ours_raster": 0.9891068350277905,
+   "subgraphs": 101,
+   "retained": 15,
+   "recomputed": 0
+  },
+  "port_their_rules": {
+   "identical": false,
+   "matching_subgraphs": 5,
+   "subgraphs": 102,
+   "own_latency": 46386493.44000001,
+   "own_latency_gap": 2.220446049250313e-16,
+   "tie_orders": 20,
+   "gap_min": -0.0003390780124462589,
+   "gap_max": 0.00011302600414930808,
+   "orders_matching_latency": 3,
+   "orders_identical": 0,
+   "orders_same_subgraphs": 0
+  },
+  "m5_snake": {
+   "ratio": 0.9870434608266174,
+   "calls": 12227,
+   "invalid": 4,
+   "subgraphs": 101,
+   "retained": 17,
+   "recomputed_ops": 0,
+   "seconds": 29.39585634299999,
+   "stranding_cones": 0
+  },
+  "m5_raster": {
+   "ratio": 0.9870434608266174,
+   "calls": 11751,
+   "invalid": 4,
+   "subgraphs": 101,
+   "retained": 17,
+   "recomputed_ops": 0,
+   "seconds": 26.87449827100005,
+   "stranding_cones": 0
+  },
+  "m2_k3_cap8": {
+   "ratio": 0.9862324177446142,
+   "calls": 214
+  }
+ }
+]
